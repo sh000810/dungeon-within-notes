@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark" data-font="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《地牢深處 Dungeon Within》繁體中文完整更新日誌 (v0.7.0 ～ v0.8.1)</title>
+  <meta name="description" content="GameCoaster《地牢深處 Dungeon Within》官方日文 Release Notes 繁體中文完整翻譯，完整收錄 v0.7.0 開發者筆記至 v0.8.1 Build 229。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0b12;
+      --bg-elev: #141220;
+      --bg-card: #171525;
+      --bg-card-hover: #1d1a2e;
+      --bg-subtle: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(226, 180, 84, 0.32);
+      --text: #ece9f6;
+      --text-muted: #a49eb8;
+      --text-dim: #756f8a;
+      --gold: #e5b85c;
+      --gold-soft: rgba(229, 184, 92, 0.14);
+      --crimson: #f43f5e;
+      --crimson-soft: rgba(244, 63, 94, 0.14);
+      --violet: #a855f7;
+      --violet-soft: rgba(168, 85, 247, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --tag-bg: rgba(168, 85, 247, 0.14);
+      --tag-border: rgba(168, 85, 247, 0.34);
+      --tag-text: #d8b4fe;
+      --code-bg: rgba(229, 184, 92, 0.12);
+      --code-text: #f6d58b;
+      --val-bg: rgba(45, 212, 191, 0.13);
+      --val-text: #5eead4;
+      --mark-bg: #facc15;
+      --mark-text: #111827;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --radius: 14px;
+      --font-size-base: 15.5px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f3ec;
+      --bg-elev: #efeae0;
+      --bg-card: #ffffff;
+      --bg-card-hover: #fbf9f4;
+      --bg-subtle: rgba(30, 22, 50, 0.035);
+      --border: rgba(38, 28, 60, 0.12);
+      --border-strong: rgba(176, 118, 18, 0.4);
+      --text: #1e1a2b;
+      --text-muted: #58516b;
+      --text-dim: #7f7894;
+      --gold: #a86f0b;
+      --gold-soft: rgba(180, 122, 16, 0.12);
+      --crimson: #be123c;
+      --crimson-soft: rgba(190, 18, 60, 0.1);
+      --violet: #7e22ce;
+      --violet-soft: rgba(126, 34, 206, 0.1);
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.1);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.1);
+      --tag-bg: rgba(126, 34, 206, 0.08);
+      --tag-border: rgba(126, 34, 206, 0.24);
+      --tag-text: #6b21a8;
+      --code-bg: rgba(168, 111, 11, 0.1);
+      --code-text: #854d0e;
+      --val-bg: rgba(15, 118, 110, 0.1);
+      --val-text: #0f766e;
+      --shadow: 0 8px 24px rgba(32, 24, 56, 0.08);
+    }
+
+    html[data-font="large"] {
+      --font-size-base: 17.5px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: var(--font-size-base);
+      line-height: 1.75;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(ellipse 80% 40% at 20% -5%, rgba(168, 85, 247, 0.12), transparent 60%),
+        radial-gradient(ellipse 70% 35% at 85% 0%, rgba(229, 184, 92, 0.09), transparent 55%);
+      background-attachment: fixed;
+    }
+    html[data-theme="light"] body {
+      background-image:
+        radial-gradient(ellipse 80% 40% at 20% -5%, rgba(126, 34, 206, 0.06), transparent 60%),
+        radial-gradient(ellipse 70% 35% at 85% 0%, rgba(180, 122, 16, 0.07), transparent 55%);
+    }
+
+    /* Reading progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--violet), var(--gold), var(--crimson));
+      z-index: 200;
+      transition: width 0.08s linear;
+    }
+
+    /* Hero */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(20, 18, 32, 0.72), transparent);
+      padding: 44px 24px 32px;
+    }
+    html[data-theme="light"] .hero {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), transparent);
+    }
+    .hero-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: "Noto Serif TC", "Noto Sans TC", serif;
+      font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+      line-height: 1.25;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(135deg, var(--gold), #f5d68a 55%, var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    html[data-theme="light"] .hero h1 .accent {
+      background: linear-gradient(135deg, #9a6307, #7e22ce);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      max-width: 780px;
+      font-size: 0.96rem;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .stat-pill strong { color: var(--text); }
+    .stat-pill a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .stat-pill a:hover { text-decoration: underline; }
+
+    /* Sticky Toolbar */
+    .toolbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(12, 11, 18, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+    html[data-theme="light"] .toolbar-wrap {
+      background: rgba(246, 243, 236, 0.88);
+    }
+    .toolbar {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      min-width: 220px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 76px 9px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      display: none;
+    }
+    .search-clear.visible { display: inline-block; }
+    .search-count {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tool-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+    .btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .cat-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .cat-pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .cat-pill.active {
+      background: var(--violet-soft);
+      border-color: var(--violet);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Main Grid */
+    .layout {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 24px 24px 80px;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    /* Sidebar Timeline */
+    .sidebar {
+      position: sticky;
+      top: 124px;
+      max-height: calc(100vh - 144px);
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 10px;
+      box-shadow: var(--shadow);
+      scrollbar-width: thin;
+    }
+    .sidebar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 8px 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .nav-item {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .nav-item:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+    .nav-item.active {
+      background: var(--gold-soft);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .nav-item.is-read .nav-ver::after {
+      content: " ✓";
+      color: var(--teal);
+      font-size: 0.8em;
+    }
+    .nav-item.hidden-by-filter { display: none; }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .nav-ver {
+      font-weight: 700;
+      font-size: 0.88rem;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+    }
+    .nav-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .nav-dot.badge-major { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+    .nav-dot.badge-patch { background: var(--violet); }
+    .nav-dot.badge-hotfix { background: var(--teal); }
+    .nav-dot.badge-devnote { background: var(--crimson); }
+
+    /* Version Cards */
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+    .ver-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 132px;
+      transition: border-color 0.2s;
+    }
+    .ver-card:hover {
+      border-color: rgba(229, 184, 92, 0.24);
+    }
+    .ver-card.hidden-by-filter { display: none; }
+
+    .ver-head {
+      padding: 20px 24px 18px;
+      cursor: pointer;
+      user-select: none;
+      background: linear-gradient(180deg, rgba(255,255,255,0.025), transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .ver-card.collapsed .ver-head { border-bottom-color: transparent; }
+    .ver-head-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .ver-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .ver-num {
+      font-family: "JetBrains Mono", "Noto Serif TC", monospace;
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .ver-build {
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .badge-major {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+    }
+    .badge-patch {
+      background: var(--violet-soft);
+      color: var(--tag-text);
+      border: 1px solid var(--tag-border);
+    }
+    .badge-hotfix {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+    }
+    .badge-devnote {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    .ver-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ver-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .read-btn.is-read {
+      background: var(--teal-soft);
+      border-color: rgba(45, 212, 191, 0.4);
+      color: var(--teal);
+      font-weight: 700;
+    }
+    .chevron-btn { padding: 4px 6px; }
+    .chev { transition: transform 0.2s ease; }
+    .ver-card.collapsed .chev { transform: rotate(-90deg); }
+
+    .ver-summary {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .ver-body {
+      display: block;
+    }
+    .ver-card.collapsed .ver-body {
+      display: none;
+    }
+    .ver-body-inner {
+      padding: 20px 26px 26px;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 14px 18px;
+      border-radius: 11px;
+      margin: 0 0 20px;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      background: var(--bg-subtle);
+    }
+    .callout:last-child { margin-bottom: 0; margin-top: 20px; }
+    .callout-warn {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+    .callout-info {
+      border-left-color: var(--violet);
+      background: var(--violet-soft);
+    }
+    .callout-note {
+      border-left-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .callout p { margin: 6px 0; font-size: 0.92rem; }
+    .callout ul { margin: 6px 0 2px; padding-left: 20px; }
+    .callout li { margin: 4px 0; font-size: 0.92rem; }
+
+    /* Sections inside version body */
+    .sec {
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .sec:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .sec.hidden-by-cat { display: none; }
+
+    .sec h3 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec h4 {
+      margin: 18px 0 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      padding-left: 10px;
+      border-left: 3px solid var(--violet);
+    }
+    .sec p { margin: 0 0 10px; color: var(--text-muted); font-size: 0.93rem; }
+    .sec ul {
+      margin: 6px 0 10px;
+      padding-left: 22px;
+    }
+    .sec li {
+      margin: 6px 0;
+    }
+    .sec li > ul {
+      margin-top: 5px;
+      margin-bottom: 6px;
+      padding-left: 20px;
+      color: var(--text);
+    }
+    .sec strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Inline Tokens */
+    .tag {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--tag-text);
+      font-weight: 600;
+      font-size: 0.92em;
+      white-space: nowrap;
+    }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.86em;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-weight: 600;
+    }
+    .val-change {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--val-bg);
+      color: var(--val-text);
+      font-weight: 700;
+      font-size: 0.93em;
+    }
+    mark.hl {
+      background: var(--mark-bg);
+      color: var(--mark-text);
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 520px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-subtle); }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 56px 24px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+    .empty-state.visible { display: block; }
+    .empty-state h3 { margin: 0 0 8px; color: var(--text); }
+
+    /* Floating controls */
+    .fab-group {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 150;
+    }
+    .fab {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--gold);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .fab:hover { transform: translateY(-2px); background: var(--bg-card-hover); }
+    #mobile-nav-btn { display: none; }
+
+    /* Mobile Drawer Overlay */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 170;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 18px 14px 80px;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 280px;
+        max-height: 100vh;
+        border-radius: 0 16px 16px 0;
+        z-index: 180;
+        transform: translateX(-105%);
+        transition: transform 0.22s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      #mobile-nav-btn { display: flex; }
+      .toolbar { padding: 10px 14px; }
+      .hero { padding: 28px 14px 22px; }
+      .ver-head { padding: 16px 16px 14px; }
+      .ver-body-inner { padding: 16px 16px 20px; }
+      .ver-num { font-size: 1.18rem; }
+      .tag { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">⚔️ GAMECOASTER · OFFICIAL RELEASE NOTES ZH-TW</div>
+      <h1>《地牢深處 <span class="accent">Dungeon Within</span>》完整更新日誌</h1>
+      <p class="hero-desc">依據官方日文 Notion Release Notes 全文精校翻譯為繁體中文，完整收錄自 <strong>v0.7.0 開發者筆記</strong>、<strong>v0.7.0 Build 208</strong> 一路至 <strong>v0.8.1 Build 229</strong> 的所有新系統、魔物超越、六大魔王昇天改版、即時戰鬥重製與細節修正。</p>
+      <div class="hero-stats">
+        <span class="stat-pill">📚 完整收錄 <strong>13 篇</strong>（12 版本 ＋ 1 篇前瞻筆記）</span>
+        <span class="stat-pill">🗓️ 時間軸 <strong>2026/10/16 — 2026/11/27</strong></span>
+        <span class="stat-pill">✅ 已讀進度 <strong id="read-progress">0 / 13</strong></span>
+        <span class="stat-pill">🔗 <a href="https://gamecoaster.notion.site/Release-Note-JP-32e4966ac9c3801e92d7f4e6d00462bb" target="_blank" rel="noopener noreferrer">官方日文 Notion 原頁 ↗</a></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="search-input" placeholder="搜尋關鍵字（例如：自動指揮、奧斯特亞、超越、黃金橡果、遺骨…）按 / 聚焦" autocomplete="off">
+          <button class="search-clear" id="search-clear" onclick="clearSearch()">清除</button>
+        </div>
+        <span class="search-count" id="search-count"></span>
+        <div class="tool-controls">
+          <button class="btn" id="sort-btn" onclick="toggleSort()" title="切換版本排序">⇅ 最新優先</button>
+          <button class="btn" onclick="setAllCollapsed(false)">全部展開</button>
+          <button class="btn" onclick="setAllCollapsed(true)">全部收合</button>
+          <button class="btn" id="font-btn" onclick="toggleFont()" title="切換字體大小">A+</button>
+          <button class="btn" id="theme-btn" onclick="toggleTheme()" title="切換深色／淺色閱讀模式">☀️ 淺色</button>
+        </div>
+      </div>
+      <div class="cat-bar" id="cat-bar">
+        <button class="cat-pill active" data-cat="all" onclick="setCategory('all')">📋 全部分類</button>
+        <button class="cat-pill" data-cat="new" onclick="setCategory('new')">✨ 新增內容</button>
+        <button class="cat-pill" data-cat="combat" onclick="setCategory('combat')">⚔️ 戰鬥與狀態</button>
+        <button class="cat-pill" data-cat="lord" onclick="setCategory('lord')">👑 魔王與權能</button>
+        <button class="cat-pill" data-cat="monster" onclick="setCategory('monster')">👾 魔物與超越</button>
+        <button class="cat-pill" data-cat="facility" onclick="setCategory('facility')">🏰 設施・魔神・遺物</button>
+        <button class="cat-pill" data-cat="system" onclick="setCategory('system')">🛠️ 系統與便利性</button>
+        <button class="cat-pill" data-cat="fix" onclick="setCategory('fix')">🐛 錯誤修正</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <span>版本時間軸</span>
+        <span id="sidebar-count">13 篇</span>
+      </div>
+      <nav class="nav-list" id="nav-list">
+
+        <a class="nav-item" href="#v0-8-1" data-nav-id="v0-8-1" data-index="0" onclick="jumpTo('v0-8-1', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.8.1</span>
+            <span class="nav-dot badge-patch"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 229</span>
+            <span class="nav-date">11-27</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#v0-8-0" data-nav-id="v0-8-0" data-index="1" onclick="jumpTo('v0-8-0', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.8.0</span>
+            <span class="nav-dot badge-major"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 227</span>
+            <span class="nav-date">11-26</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#v0-7-8" data-nav-id="v0-7-8" data-index="2" onclick="jumpTo('v0-7-8', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.7.8</span>
+            <span class="nav-dot badge-patch"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 224</span>
+            <span class="nav-date">11-18</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#v0-7-7" data-nav-id="v0-7-7" data-index="3" onclick="jumpTo('v0-7-7', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.7.7</span>
+            <span class="nav-dot badge-patch"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 223</span>
+            <span class="nav-date">11-16</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#v0-7-6" data-nav-id="v0-7-6" data-index="4" onclick="jumpTo('v0-7-6', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.7.6</span>
+            <span class="nav-dot badge-patch"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 222</span>
+            <span class="nav-date">11-13</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#v0-7-5" data-nav-id="v0-7-5" data-index="5" onclick="jumpTo('v0-7-5', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.7.5</span>
+            <span class="nav-dot badge-patch"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 221</span>
+            <span class="nav-date">11-11</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#v0-7-4" data-nav-id="v0-7-4" data-index="6" onclick="jumpTo('v0-7-4', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.7.4</span>
+            <span class="nav-dot badge-major"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 220</span>
+            <span class="nav-date">11-10</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#v0-7-3" data-nav-id="v0-7-3" data-index="7" onclick="jumpTo('v0-7-3', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.7.3</span>
+            <span class="nav-dot badge-patch"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 219</span>
+            <span class="nav-date">11-09</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#v0-7-2-217" data-nav-id="v0-7-2-217" data-index="8" onclick="jumpTo('v0-7-2-217', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.7.2</span>
+            <span class="nav-dot badge-hotfix"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 217</span>
+            <span class="nav-date">11-07</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#v0-7-2-216" data-nav-id="v0-7-2-216" data-index="9" onclick="jumpTo('v0-7-2-216', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.7.2</span>
+            <span class="nav-dot badge-major"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 216</span>
+            <span class="nav-date">11-06</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#v0-7-1" data-nav-id="v0-7-1" data-index="10" onclick="jumpTo('v0-7-1', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.7.1</span>
+            <span class="nav-dot badge-patch"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 212</span>
+            <span class="nav-date">10-30</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#v0-7-0" data-nav-id="v0-7-0" data-index="11" onclick="jumpTo('v0-7-0', event)">
+          <div class="nav-row">
+            <span class="nav-ver">v0.7.0</span>
+            <span class="nav-dot badge-major"></span>
+          </div>
+          <div class="nav-sub">
+            <span>Build 208 (+209)</span>
+            <span class="nav-date">10-29</span>
+          </div>
+        </a>
+
+        <a class="nav-item" href="#dev-0-7-0" data-nav-id="dev-0-7-0" data-index="12" onclick="jumpTo('dev-0-7-0', event)">
+          <div class="nav-row">
+            <span class="nav-ver">開發者筆記</span>
+            <span class="nav-dot badge-devnote"></span>
+          </div>
+          <div class="nav-sub">
+            <span>v0.7.0 改版前瞻</span>
+            <span class="nav-date">10-16</span>
+          </div>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="feed" id="feed">
+
+      <article class="ver-card" id="v0-8-1" data-index="0" data-date="2026-11-27" data-cats="system fix monster">
+        <header class="ver-head" onclick="toggleCard('v0-8-1', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.8.1</span>
+              <span class="ver-build">Build 229</span>
+              <span class="badge badge-patch">最新 · 安全強化</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-11-27</span>
+              <button class="icon-btn read-btn" data-read-id="v0-8-1" onclick="toggleRead('v0-8-1')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/4254966ac9c380af8563d3101fbe150c" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-8-1')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">新增自動指揮首次啟動警告與刻印設施／書籤魔物防誤刪安全暫停；戰術教範清單上限擴增至 200 筆並支援魔王／權能名稱搜尋；改善地牢設計圖座標自動補正與同步；修正超越魔物 10 等級判定與 iOS iCloud 帳號驗證。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <div class="callout callout-info">
+  <div class="callout-title">📌 更新概要</div>
+  <ul>
+    <li>首次執行<strong>自動指揮</strong>時新增<strong>自動指揮警告</strong>確認視窗，並強化<strong>記憶方舟</strong>刻印設施與<strong>書籤</strong>魔物的保護及安全暫停功能。</li>
+    <li>補強<strong>戰術教範</strong>的權能選擇規則、清單上限（<span class="val-change">80 筆 → 200 筆</span>）與搜尋功能，並改善地牢尺寸變化及變更設定時的<strong>地牢設計圖</strong>同步穩定性。</li>
+    <li>修正超越魔物（10 等級）判定與漸層效果、iOS 的 iCloud 帳號驗證處理等其他錯誤。</li>
+  </ul>
+</div>
+
+<section class="sec" data-cat="system">
+  <h3>🛡️ 自動指揮安全裝置與改善</h3>
+  <p>本次更新強化<strong>自動指揮</strong>首次啟動提示以及<strong>記憶方舟</strong>刻印／<strong>書籤</strong>魔物保護，並提升<strong>戰術教範</strong>與<strong>地牢設計圖</strong>的選擇與同步穩定性。</p>
+
+  <h4>⚠️ 自動指揮警告與保護功能強化</h4>
+  <ul>
+    <li>首次執行<strong>自動指揮</strong>（含 HUD 開關與省電模式啟動）時，新增說明功能尚未完全定型可能導致魔物／設施遺失或資料損毀風險的<strong>自動指揮警告</strong>確認視窗，須同意後方可執行。</li>
+    <li>修正手動遊玩時疊放 2×2 大型設施或取消配置（出售）未配置設施時，亦能正常顯示<strong>記憶方舟</strong>刻印設施保護警告。</li>
+    <li><strong>自動指揮</strong>期間封鎖刻印設施遭到一般替換、2×2 覆蓋放置、刻印設施互吃升階、設施組合作為素材、升階素材消耗或任意出售；若無安全可配置空間，則安全暫停<strong>自動指揮</strong>。</li>
+    <li>將<strong>書籤</strong>魔物保護狀態正確反映於<strong>自動指揮</strong>魔物保護選項，並於說明中明記<strong>安息處</strong>解體保護。即使關閉保護選項，書籤、變種與刻印魔物於<strong>安息處</strong>解體排序仍會排在普通魔物之後。</li>
+    <li>改善<strong>安息處</strong>解體清單與魔物移除事件清單中將書籤魔物排於後方；在移除或變形魔物的事件中，若無未受保護對象則不觸碰受保護個體並安全暫停<strong>自動指揮</strong>。</li>
+    <li>修正於遊戲內詳細畫面變更<strong>記憶方舟</strong>刻印魔物的鎖定／書籤狀態時，立即同步寫入方舟存檔。</li>
+  </ul>
+
+  <h4>📘 戰術教範與地牢設計圖改善</h4>
+  <ul>
+    <li>在選擇權能專精化前的權能選擇階段即套用<strong>戰術教範</strong>的排除與優先規則：避開所有專精化皆遭排除的權能，優先選擇具備第 1 優先專精化的權能。</li>
+    <li>將<strong>戰術教範</strong>清單顯示上限由 <span class="val-change">80 筆 → 200 筆</span> 擴大，避免後期權能專精化遭截斷；專精化項目同步並列所屬魔王與權能名稱，並支援以魔王名／權能名搜尋。</li>
+    <li>修正<strong>戰術教範</strong>卡片／事件規則重複保存導致排除與優先變更遭忽略，以及保存設定時與執行中的<strong>自動指揮</strong>設定不一致的問題。</li>
+    <li>縱向地圖由 3 列擴張至 4 列、5 列時，自動補正<strong>地牢設計圖</strong>座標偏移，並將空格與碎片方塊座標納入設計圖保存尺寸計算。</li>
+    <li>變更<strong>自動指揮</strong>設定或進入節點樹時重新同步<strong>地牢設計圖</strong>，並修正補登新結算刻印單位／設施時不重複登錄。</li>
+    <li>於<strong>記憶祭壇</strong>優先召喚能安全配置於目前地圖尺寸的<strong>記憶方舟</strong>設施與<strong>地牢設計圖</strong>核心房單位順序；當欲配置刻印單位為 0 隻時維持既有單位配置。</li>
+    <li>封鎖<strong>自動指揮</strong>自動確認返回標題、刻印、鎖定、放棄等重大確認視窗；於<strong>卡片選擇助手</strong>無法確定選擇時，透過取消或關閉安全推進下一步。</li>
+    <li>修正商店與<strong>安息處</strong>重複嘗試已失敗購買／行動的問題；開啟<strong>安息處</strong>重複訓練選項時，雖包含已強化魔物，仍永遠優先選擇未強化魔物進行首次精煉。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="fix monster">
+  <h3>🐛 其他錯誤修正</h3>
+  <ul>
+    <li>修正超越魔物（10 等級）被誤判為原等級並列入<strong>記憶方舟</strong>召集對象與各等級清單的錯誤，使其正確判定為超越等級（10 等級）並自清單排除無效刻印。</li>
+    <li>修正單位配置畫面中超越魔物的漸層視覺效果看似未套用的問題。</li>
+    <li>防止 iOS 環境因 Game Center 驗證延遲或屬性對應遺漏導致 iCloud 雲端儲存／還原帳號驗證失敗，並改善為區分「帳號本人未確認錯誤」與「帳號變更錯誤」處理。</li>
+  </ul>
+</section>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="v0-8-0" data-index="1" data-date="2026-11-26" data-cats="new monster lord combat facility system fix">
+        <header class="ver-head" onclick="toggleCard('v0-8-0', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.8.0</span>
+              <span class="ver-build">Build 227</span>
+              <span class="badge badge-major">超大型改版</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-11-26</span>
+              <button class="icon-btn read-btn" data-read-id="v0-8-0" onclick="toggleRead('v0-8-0')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/4244966ac9c38012b7cddb48b66e1f53" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-8-0')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">新增「自動指揮」與 OLED 省電模式、9 種 2 等級魔物 10 階超越形態與 36 種專屬部件、戰鬥累計傷害摘要 UI、究極權能特寫動畫、10 種神話氣質、能力值傳播改為單純相加，以及六大魔王昇天與設施／前綴／氣質／狀態全面百分比化大改版！</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <div class="callout callout-info">
+  <div class="callout-title">📌 更新概要</div>
+  <ul>
+    <li><strong>自動指揮 ＆ OLED 省電模式：</strong>新增可自動化探索、戰鬥與聖所管理的 10 階段解鎖任務、戰術教範、<strong>地牢設計圖</strong>與省電模式。</li>
+    <li><strong>2 等級魔物超越 ＆ 全新 UI／演出：</strong>導入 9 種 2 等級魔物的 10 等級超越形態與 36 種專屬部件、<strong>戰鬥累計傷害摘要 UI</strong>、究極權能特寫演出及異色配色擴充。</li>
+    <li><strong>神話等級氣質 ＆ 能力值傳播改編：</strong>新增 10 種<strong>神話</strong>等級氣質並上修 4 種傳說氣質，同時將魔物能力值傳播統一改為單純相加。</li>
+    <li><strong>大規模平衡改編：</strong>翻新六大魔王昇天效果，以及設施、前綴、既有氣質與共通戰鬥狀態的百分比倍率結構，並調整<strong>神話英雄們</strong>、無限關卡獎勵與<strong>黃金橡果</strong>。</li>
+    <li><strong>圖鑑藝廊 ＆ 便利性／錯誤修正：</strong>新增<strong>圖鑑</strong>、<strong>魔王居室</strong>、<strong>魔王選擇</strong>專用藝廊、所有能力值與判定標籤顯示，並修正覺醒與造型預覽錯誤。</li>
+  </ul>
+</div>
+
+<section class="sec" data-cat="new system">
+  <h3>✨ 新增功能</h3>
+  <p>新增<strong>自動指揮</strong>、2 等級魔物超越、<strong>戰鬥累計傷害摘要 UI</strong>、究極權能特寫等全新便利性與戰鬥內容。</p>
+
+  <h4>🤖 自動指揮</h4>
+  <p>新增涵蓋地牢探索、戰鬥、獎勵選擇至聖所管理的全自動<strong>自動指揮</strong>系統與全 10 階段解鎖任務。為防誤操作，開始時一律預設停用，並具備選單開閉暫停、卡頓安全停止與 <strong>OLED 省電模式</strong>等保護機制。</p>
+  <ul>
+    <li>可透過遊戲內開關小工具啟閉<strong>自動指揮</strong>，自動執行節點移動、戰鬥、究極技能施放與獎勵選擇。
+      <ul>
+        <li>支援一鍵預設組、設定分享碼及依裝置獨立保存設定。</li>
+        <li>開啟設定、資訊、圖鑑等選單時會自動暫停並於關閉後恢復；若進度停滯超過 12 秒以上將安全停止。</li>
+      </ul>
+    </li>
+    <li>於<strong>魔界任務</strong>第 2 個分頁新增從<strong>自動指揮 第 1 階段</strong>至<strong>第 10 階段</strong>的依序解鎖任務：
+      <ul>
+        <li>從第 1 階段核心自動化起，依序解鎖：安息處（第 2 階段）、商人／寶物（第 3 階段）、事件／魔物聖所（第 4 階段）、戰術教範（第 5 階段）、記憶收集／<strong>記憶祭壇</strong>自動刻印（第 6 階段）、<strong>地牢設計圖</strong>欄位擴充（第 7～10 階段，1 → 2 → 3 → 5 個）。</li>
+        <li>完成各階段將依序發放 <code>50 / 60 / 70 / 80 / 100 / 120 / 150 / 180 / 220 / 300</code> 獎勵。</li>
+      </ul>
+    </li>
+    <li>可自訂<strong>戰術教範</strong>（8 大分類、7 種卡片與 23 種事件的優先順序／停止規則）、安息處與魔物聖所自動化（指定執行順序、合成等級預設 1～6 等級、升階機率目標預設 100%、祭品上限預設 5 等級，以及變種／刻印／鎖定／最愛保護）及<strong>地牢設計圖</strong>保存與還原（依支配力還原前／後衛格位，並在支配力變動時重新排列刻印單位）。</li>
+    <li>新增可在自動指揮期間單擊或依自動切換計時器進入的 <strong>OLED 省電模式</strong>：省電畫面為全黑背景，僅顯示 7 種貨幣與獲得魔物狀況，並套用防休眠、靜音與畫面最佳化；滑動解鎖或遇暫停、結束、敗北時將自動還原原設定。</li>
+  </ul>
+
+  <h4>🧬 2 等級魔物超越與專屬部件</h4>
+  <p>於<strong>記憶方舟</strong>開放超越許可階級至 2 等級，新增 9 種 2 等級魔物的超越形態（10 等級）、36 種專屬部件與相關狀態效果。配合部分超越部件效果，改善為區分基本攻擊與主行動觸發判定，並可在所有能力值視窗檢視<strong>承受遠程傷害率</strong>等新屬性。</p>
+  <ul>
+    <li><strong>食屍鬼</strong>（<strong>屍體晚宴</strong>、<strong>活屍爆裂</strong>、<strong>腐敗追蹤</strong>、<strong>骨髓奪取</strong>）：敵人死亡時引發連鎖屍爆造成自然範圍傷害，以自然傷害易傷與削減臨時 HP 壓迫戰場的不死種族範圍／減益手。</li>
+    <li><strong>死亡士兵</strong>（<strong>亡者前衛</strong>、<strong>黑旗進軍</strong>、<strong>葬送甲冑</strong>、<strong>亡者軍法</strong>）：配合前衛我方基本攻擊提供 HP 回復與攻擊機會回復，以挑釁與<strong>死亡印記</strong>穩固前線的不死種族坦克／輔助。</li>
+    <li><strong>骸骨戰馬</strong>（<strong>黃泉先鋒</strong>、<strong>冥途往復</strong>、<strong>霧氣鬃毛</strong>、<strong>翻湧鐵蹄</strong>）：提升地牢內全體不死種族先攻值與死靈傷害，並以貫穿後衛衝鋒、倒地、物理無效化與阻斷敵人反應行動攪亂戰局的機動協同角。</li>
+    <li><strong>吸血鬼裔</strong>（<strong>血杯誓約</strong>、<strong>赤紅聖餐</strong>、<strong>滿溢聖杯</strong>、<strong>血之祝杯</strong>）：依魅力強化我方死靈傷害與基本攻擊傷害，並對我方基本攻擊做出反應追加死靈傷害的<strong>鮮血烙印</strong>與自我成長型火力協同角。</li>
+    <li><strong>夢境元素</strong>（<strong>夢幻狩場</strong>、<strong>深眠之波</strong>、<strong>夢幻帷幕</strong>、<strong>剎那之夢</strong>）：放大全體我方對睡眠等精神異常狀態敵人造成的傷害，以範圍睡眠與防禦效果掌控戰局的精靈種族控場／輔助。</li>
+    <li><strong>寧芙</strong>（<strong>花之庭園</strong>、<strong>薔薇聖域</strong>、<strong>傷口綻放之花</strong>、<strong>第二之春</strong>）：與我方基本攻擊連動，提供 HP 回復與額外基本攻擊機會的精靈種族治療／輔助。</li>
+    <li><strong>嫩芽士兵</strong>（<strong>根鬚城壁</strong>、<strong>分裂荊棘槍</strong>、<strong>成長之根</strong>、<strong>盾花綻放</strong>）：以根鬚與盾花穩固前衛防線，並以荊棘槍反擊牽制的精靈種族防禦角。</li>
+    <li><strong>鷹身女妖</strong>（<strong>風暴獵手</strong>、<strong>俯衝狩獵</strong>、<strong>強烈氣流</strong>、<strong>高空飛行</strong>）：與基本攻擊以外的主行動連動，擊退前衛敵人使其倒地，以空中機動壓迫前線的野獸種族控場／輸出角。</li>
+    <li><strong>猛虎</strong>（<strong>山林獵物</strong>、<strong>虎斑狩獵</strong>、<strong>致命獠牙</strong>、<strong>山林咆哮</strong>）：敵人 HP 降至特定門檻以下時阻斷治療，並以強力單體攻擊收尾的野獸種族處決特化角。</li>
+  </ul>
+
+  <h4>📊 戰鬥累計傷害摘要 UI</h4>
+  <p>為讓玩家一眼掌握戰鬥中魔王、權能、設施、魔物與全域效果的實際貢獻以檢視配置與流派，新增<strong>戰鬥累計傷害摘要 UI</strong>。</p>
+  <ul>
+    <li>統計包含臨時 HP 與即死傷害在內、排除溢出傷害與非傷害效果的實際傷害量，並依魔王、權能（整合專精化）、魔王房、設施、配置魔物及全域效果（遺物／昇天／魔神）分類顯示。</li>
+    <li>於戰鬥勝利前自動顯示（可於設定切換開關，預設開啟），亦可於戰鬥獎勵畫面的<strong>傷害量</strong>按鈕或敗北重試畫面再次查閱。</li>
+    <li>將魔王／權能、地牢（以房間為單位的設施與配置魔物）與其他共三大群組排成左右兩欄均衡版面，搭配放大圖示、雙層量條、詳細提示框與前三名依序高亮演出，在各種螢幕比例下皆免捲動即可一覽比較。</li>
+  </ul>
+
+  <h4>🎬 究極權能特寫演出與異色色彩擴充</h4>
+  <ul>
+    <li>新增反映六大魔王各造型（基礎、月紗／婚紗、Q 版）與 12 種究極權能專屬主題色的斜向斬擊特寫演出：
+      <ul>
+        <li>演出期間戰鬥會暫停，播放專屬音效並略微降低背景音樂音量；演出結束或透過點擊／按下 <code>Space</code> 鍵跳過後即刻恢復原速施放究極權能。</li>
+        <li>設定畫面新增<strong>究極權能特寫</strong>開關選項。</li>
+      </ul>
+    </li>
+    <li>異色配色表現由原先以 3 色替換為主，擴充至<strong>最多 8 色替換與最多 8 色保護色指定</strong>，讓各魔物配色更細緻鮮明；並確保套用負面濾鏡時保留保護色，強化行動裝置的顯色精準度。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="monster">
+  <h3>🌟 魔物氣質與成長</h3>
+  <h4>👑 神話等級氣質與氣質系統翻新</h4>
+  <p>將魔物達成記憶等級 29 時的後期成長目標延伸至最高階的<strong>神話</strong>氣質，提供突破屬性抗性／免疫及壓縮支配力的手段（<strong>無形王冠</strong>），同時上修既有 4 種傳說氣質。</p>
+  <ul>
+    <li>新增<strong>神話</strong>氣質階級（支配力 <code>4.8</code>、傳承成本 2 倍），並為各階級的氣質圖示與階級文字套用專屬色彩以提升辨識度。</li>
+    <li>新增 <strong>10 種全新神話等級氣質</strong>：
+      <ul>
+        <li><strong>9 種屬性特化氣質</strong>（物理 +15% <strong>破碎化身</strong>、火焰 +20% <strong>業火之主</strong>、冰冷 +20% <strong>絕對零度</strong>、雷電 +20% <strong>天罰雷帝</strong>、自然 +20% <strong>太古掠食者</strong>、光輝 +20% <strong>太陽審判者</strong>、死靈 +20% <strong>終末死神</strong>、力場 +20% <strong>次元切斷者</strong>、精神 +20% <strong>狂氣君主</strong>）：提供對應 9 大屬性造成傷害提升與無視目標抗性／免疫效果，套用種族範圍依氣質而異。</li>
+        <li><strong>無形王冠：</strong>支配力消耗減少 30%（乘算），且 6 大主要能力值永久 <code>+4</code>。</li>
+      </ul>
+    </li>
+    <li>記憶等級 1 的基礎氣質出現機率由 <span class="val-change">10% → 20%</span> 提高，並將等級 29 效果由增加出現機率切換為解鎖<strong>神話</strong>氣質（維持滿級時合計 100% 出現機率）；同步修正記憶階段氣質機率畫面顯示與實際套用數值一致。</li>
+    <li><span class="tag">交織血統</span>（重骰氣質）支援由傳說氣質昇階至神話氣質及神話階級內重骰；試煉難度敵人亦將開始出現神話氣質（不含<strong>無形王冠</strong>）。</li>
+    <li>上修既有 4 種傳說等級氣質：
+      <ul>
+        <li><strong>幸運氣息：</strong>新增全檢定加成 <code>+2</code>（維持大失敗反轉）</li>
+        <li><strong>完美個體：</strong>全主要能力值 <span class="val-change">+3 → +4</span>，新增最大 HP <code>+8%</code></li>
+        <li><strong>原始冠軍：</strong>力量 <span class="val-change">+8 → +16</span>（維持體質 <code>+8</code>）</li>
+        <li><strong>大魔導師之魂：</strong>魅力 <span class="val-change">+6 → +8</span>、法術豁免難度 <span class="val-change">+2 → +3</span>（維持智力 <code>+4</code>、感知 <code>+4</code>）</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4>📐 魔物能力值傳播與超越改善</h4>
+  <ul>
+    <li>為使魔物能力值傳播與設施規則一致且更直觀，移除原本「自身修正值與魔王修正值取較低者僅採半數」的規則，改為<strong>兩者修正值單純直接相加</strong>（維持最大 HP 傳播）。</li>
+    <li>配合新版傳播規則，同步更新 5 項相關教學（<strong>傷害骰</strong>、<strong>能力修正值</strong>、<strong>能力值傳播</strong>、<strong>支配力超標懲罰</strong>、<strong>魔王</strong>）與魔王能力值提示框。</li>
+    <li>超越過程中，普通魔物亦會轉為變種並以較高階級的氣質覆蓋，避免養成資源損失。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="lord combat facility">
+  <h3>⚖️ 平衡調整</h3>
+  <h4>👑 六大魔王昇天效果與成長改編</h4>
+  <p>將過去侷限於魔王房或魔王單體的昇天效果擴展至地牢內所有我方與交戰中所有敵人，並透過解除資源上限、導入保底保護線與下調<strong>蕾雅</strong>榮譽經驗需求，強化後期流派穩定度與各魔王特色協同。</p>
+  <ul>
+    <li><strong>奧斯特亞</strong>
+      <ul>
+        <li><strong>遺骨回收：</strong>移除每 1 個遺骨的臨時 HP 獲得量（+6%），改將最大 HP 增幅由 <span class="val-change">6% → 10%</span> 上修。入侵開始時遺骨即以最大 HP 狀態開場，戰鬥中因遺骨增加的最大 HP 不再轉為目前 HP 回復，而是轉化為累積型<strong>臨時 HP</strong>（以最大 HP 為上限）。</li>
+        <li><strong>遺骨壁壘：</strong>獲得遺骨時的 HP 回復由固定 8 改為已損失 HP 的 <strong>0.8%</strong>（最多 5 層，4%）（維持獲得最大 HP 6% 臨時 HP）。</li>
+        <li><strong>遺骨增幅：</strong>移除遺骨最大 HP +30% 增幅，變更為全體我方臨時 HP 獲得量提升 <strong>50%</strong>（最多 6 層，<code>+300%</code>）。</li>
+      </ul>
+    </li>
+    <li><strong>德斯波尼亞</strong>
+      <ul>
+        <li>侵蝕基礎規則：侵蝕的感知豁免難度由固定 <code>12</code> 變更為 <strong><code>12 + 魔王感知修正值</code></strong>。</li>
+        <li><strong>深淵同化：</strong>由侵蝕敵人死亡時僅魔王獨享的永久層數（上限 10 層，每層最大 HP +8%、死靈／精神傷害 +5%），改為魔王與全體我方共享持續 8 秒的層數（上限 <strong>50 層</strong>），每層獲得最大 HP +2% 與死靈／精神傷害 +2%。</li>
+        <li><strong>深淵迴響：</strong>權能裝填時，對所有處於侵蝕狀態的敵人造成 <code>2d6 + 魔王感知修正值</code> 死靈傷害，並依目標每 1 層侵蝕追加 <code>1d6</code> 死靈傷害。</li>
+        <li><strong>死靈波動：</strong>每 4 秒對地牢內所有交戰中的敵人賦予 2 層侵蝕與 <code>2d8 + 魔王感知修正值</code> 死靈傷害，並追加使侵蝕敵人承受死靈傷害提高 <strong>15%</strong> 的效果。</li>
+        <li><strong>深淵爆發：</strong>於基礎 <code>4d10 + 魔王感知</code> 傷害上，追加目標每 1 層侵蝕使爆炸傷害增幅 <strong>+10%</strong>，且每次觸發於該次入侵獲得魔王感知 <code>+1</code> 層（基礎每 20 秒減 1，層數越高衰減越快）；敵人死亡時的基礎觸發次數亦由 <span class="val-change">1 次 → 2 次</span>（冷卻 5 秒）。</li>
+        <li><strong>深淵爆發強化・深淵增幅・死靈強化：</strong><strong>深淵爆發強化</strong>擴散觸發時將適用範圍擴大至相鄰房間的我方；<strong>深淵增幅</strong>追加魔王感知 <code>+2</code>（維持爆炸傷害 +50%）；<strong>死靈強化</strong>由我方死靈傷害 +8% 上修為死靈與精神傷害 <strong>+10%</strong> 並追加全體我方最大 HP <strong>+5%</strong>。</li>
+        <li><strong>死亡與愉悅・死之糧：</strong>兩項效果的適用對象變更為深淵爆發範圍內的我方。<strong>死亡與愉悅</strong>於追加 1 次行動機會（各我方冷卻 5 秒維持）外新增回復已損 HP <strong>6%</strong>；<strong>死之糧</strong>由持續 12 秒／上限 20 層／每層 +5% 調整為持續至入侵結束／上限 <strong>25 層</strong>／每層傷害骰傷害與最大 HP <strong>+4%</strong>。</li>
+        <li><strong>侵蝕增幅・無盡侵蝕：</strong><strong>侵蝕增幅</strong>追加目標每 1 層侵蝕承受來自所有我方的全傷害 <strong>+1%</strong>（維持侵蝕傷害 +100%）；<strong>無盡侵蝕</strong>追加全體我方傷害骰傷害 <strong>+8%</strong>（維持侵蝕最大層數 +5）。</li>
+      </ul>
+    </li>
+    <li><strong>昆特莎</strong>
+      <ul>
+        <li><strong>三元結晶學與三元結晶學強化：</strong>進入非戰鬥節點時獲得對應屬性<strong>元素結晶</strong>由固定 1 顆上修為 <strong>1～3 顆</strong>，推進關卡時的衰減率由 <span class="val-change">50% → 30%</span> 緩和（無條件捨去，維持各屬性最高持有量 50% 無條件進位保護線）。<strong>三元結晶學強化</strong>由關卡開始隨機 1 屬性 +1 改為火焰、冰冷、雷電結晶各獲得 <strong>+1 顆</strong>。</li>
+        <li><strong>結晶萃取・元素鍊成術：</strong><strong>結晶萃取</strong>觸發條件由寶箱節點變更為每關首次進入非戰鬥節點，額外獲得火／冰／雷結晶各 <strong>+1 顆</strong>（維持上限 3 層）；<strong>元素鍊成術</strong>造訪安息處時最多持有元素結晶額外獲得量由 <span class="val-change">+1 → +2 顆</span>（維持上限 3 層）。</li>
+        <li><strong>元素增幅・結晶化輸出（3 種）：</strong><strong>元素增幅</strong>的我方火／冰／雷傷害增幅由 <span class="val-change">+6% → +8%</span> 上修；<strong>結晶化輸出：火焰／冰冷／雷電</strong>觸發門檻由每 10 顆緩和至每 <strong>8 顆</strong>元素結晶，持有上限由 <span class="val-change">2 層 → 3 層</span> 提高。</li>
+      </ul>
+    </li>
+    <li><strong>奧拉</strong>
+      <ul>
+        <li><strong>完美盛開：</strong>適用範圍由魔王與魔王房我方擴大至地牢內所有我方，盛開期間除物理抗性外，全承受傷害由固定 -8 改為 <strong>-20%</strong>，最大 HP 由 <span class="val-change">+100% → +50%</span> 調整。</li>
+        <li><strong>太陽庭園：</strong>觸發目標由魔王房橫排敵人擴大至地牢內交戰中所有敵人，除傷害與 2 秒<strong>致盲</strong>外，新增賦予持續 30 秒的新狀態<strong>太陽烙印</strong> 1 層（上限 10 層，每層承受光輝傷害 <code>+2%</code>）。</li>
+        <li><strong>完美循環：</strong>由<strong>奧拉</strong>獨享擴大至全體我方，物理／光輝基礎傷害骰 <code>+1</code> 顆（<strong>奧拉</strong>為 <code>+3</code> 顆），且全體我方最大 HP 增加魔王魅力修正值的 <strong>8 倍</strong>（原本為<strong>奧拉</strong> 16 倍）。</li>
+        <li><strong>自然聖物箱：</strong>解除<strong>自然贈禮</strong>持有上限，安息處獲得量由固定 4 個上修為 <strong>4～6 個</strong>；每個效果由最大 HP 與受治療量 +15% 拆分為<strong>最大 HP +12%、受治療量 +6%</strong>，關卡移動衰減率由 <span class="val-change">50% → 30%</span> 緩和（無條件捨去，維持本輪最高持有量 50% 無條件進位保護線）。</li>
+        <li><strong>自然贈禮強化・豐饒之器・光之結實：</strong><strong>自然贈禮強化</strong>門檻由每 10 個縮短為每 <strong>8 個</strong>自然贈禮提供傷害骰傷害 +8%；<strong>豐饒之器</strong>由上限 +2（最多 10 層）改為每關首次造訪安息處額外獲得<strong>自然贈禮</strong> +1（最多 5 層）；<strong>光之結實</strong>由每 3 個光輝傷害 +15% 改為物理與光輝傷害 <strong>+12%</strong>。</li>
+        <li><strong>儲備加護與上限調整：</strong><strong>儲備加護</strong>由每 2 個調整為每 <strong>4 個</strong>自然贈禮提供 AC 與全豁免 +1，上限由 <span class="val-change">2 → 1</span>；<strong>豐饒增幅</strong>上限由 <span class="val-change">3 → 2 層</span>，<strong>自然恩寵</strong>上限由 <span class="val-change">8 → 4 層</span> 縮小。</li>
+      </ul>
+    </li>
+    <li><strong>札莉亞</strong>
+      <ul>
+        <li><strong>血之遠征：</strong>解除<strong>狂氣</strong>持有上限，推進關卡雖仍減少 50%，但新增不低於本輪最高持有量 <strong>50%（無條件進位）</strong>的保護線。</li>
+        <li><strong>渴望韁繩與上限調整：</strong><strong>渴望韁繩</strong>由提高上限（最多 10 層）改為每關首次通關戰鬥額外獲得<strong>狂氣</strong> <code>+3（×層數）</code>（最多 5 層）；<strong>沸騰執念</strong>上限 <span class="val-change">3 → 2 層</span>、<strong>狂亂頂點</strong>上限 <span class="val-change">8 → 4 層</span> 縮小。</li>
+      </ul>
+    </li>
+    <li><strong>蕾雅</strong>
+      <ul>
+        <li>榮譽經驗值改編：需求區間調降至 <code>10 / 16 / 22 / 30 / 40 / 50 / 62 / 76 / 90</code>（11 級起固定 <code>100</code>），上修擊殺敵人經驗（普通 +3、頭目 +10）並新增設施擊殺經驗值。</li>
+        <li><strong>勇猛之冠：</strong>適用對象由<strong>蕾雅</strong>獨享擴大至魔王與全體我方，每層<strong>勇猛</strong>效果由物理／雷電傷害 +5%、最大 HP +8% 調整為<strong>物理／雷電傷害 +3%、最大 HP +4%</strong>。</li>
+        <li><strong>王雷進軍：</strong>觸發對象由橫排敵人擴大至地牢內所有交戰中的敵人，不消耗<strong>勇猛</strong>且每 5 秒造成 <code>2d8 + 力量</code> 及每層<strong>蕾雅</strong>的<strong>勇猛</strong> <code>+1d4</code> 額外雷電傷害，並賦予持續 30 秒的新狀態<strong>雷電烙印</strong> 1 層（上限 10 層，每層承受雷電傷害 <code>+2%</code>）。</li>
+        <li><strong>雷霆巨神：</strong>調整為賦予全體我方物理／雷電基礎傷害骰 <code>+1</code> 顆（<strong>蕾雅</strong>為 <code>+3</code> 顆）與雷電抗性（<strong>蕾雅</strong>含物理抗性）。</li>
+        <li><strong>雷電強化・勇猛之傲：</strong><strong>雷電強化</strong>由雷電傷害 +10% 改為物理與雷電傷害 <strong>+8%</strong>；<strong>勇猛之傲</strong>每級榮譽等級提供的勇猛臨時 HP 獲得增幅由 <span class="val-change">+8% → +10%</span> 上修。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4>🏗️ 設施、前綴、既有氣質與共通戰鬥狀態倍率刷新</h4>
+  <p>為解決後期與無限關卡中固定數值及小型骰子效果式微的問題，並減輕不利我方的狩獵場懲罰，將設施（18 種）、設施前綴（13 種）、既有魔物氣質（9 種）與共通戰鬥狀態（5 種）一併改為百分比（%）與能力值比例成長結構。</p>
+  <ul>
+    <li><strong>設施與狩獵場（18 種）</strong>
+      <ul>
+        <li><strong>整備室</strong>移除基礎耐久度，改為加算提升相鄰設施傷害骰傷害 <code>+(8% + 體質×1%)</code>；<strong>休息室</strong>套用最大支配力 <code>+(16 + 魅力×2)</code> 及 <code>+4%</code> 整體補正。</li>
+        <li><strong>不淨祭壇</strong>由入侵開始發動一次，改為每 8 秒對上下左右相鄰房間我方魔物賦予 <code>最大 HP 12% + 體質修正值×0.5%</code> 臨時 HP。</li>
+        <li><strong>腐蝕沼澤、虛空迴廊、熾熱熔爐、重力室</strong>等 4 種屬性增幅狩獵場，由敵我雙向增傷／懲罰轉為區域內我方屬性傷害加算增益為主（<strong>腐蝕沼澤</strong>套用敵人受治療 -50% 與依感知提升我方自然傷害；<strong>重力室</strong>修正為僅對敵人敏捷檢定賦予劣勢並修正誤套用效果）。</li>
+        <li><strong>狂亂之穴</strong>改為僅我方行動時獲得 1 層<strong>狂亂</strong>與近戰傷害 <code>+(8% + 魅力×1%)</code> 及每層狂亂 <code>+4%</code>（上限 10 層）；<strong>高台望樓</strong>改為後衛遠程傷害 <code>+(12% + 敏捷×1%)</code>、前衛承受傷害 <code>+8%</code>；其餘含<strong>盾牆</strong>在內的狩獵場亦套用 AC 加成或百分比減傷等能力比例結構。</li>
+      </ul>
+    </li>
+    <li><strong>設施前綴（13 種）：</strong>將固定減傷與小型骰子治療／傷害全面改為最大 HP 比例治療與百分比為主：
+      <ul>
+        <li><strong>再生：</strong>全我方治療 <code>1d4</code> → 每 5 秒治療配置我方最大 HP 的 <strong>1.5%</strong></li>
+        <li><strong>要塞化・聖域：</strong>物理／法術減傷 +2 → 配置我方承受物理／非物理傷害 <strong>-4%</strong></li>
+        <li><strong>狂戰士之地：</strong>近戰傷害 +2、AC -1 → 近戰傷害 <strong>+6%</strong>、承受傷害 <strong>+4%</strong></li>
+        <li><strong>決戰堡壘：</strong>每 8 秒臨時 HP、戰鬥結束回復 <code>1d8</code> → 每 4 秒依最大 HP 賦予臨時 HP、戰鬥結束依最大 HP 回復</li>
+        <li><strong>荊棘：</strong>敵人進入區域受 <code>1d4</code> 傷害 → 設施造成物理傷害 <strong>+6%</strong></li>
+      </ul>
+    </li>
+    <li><strong>既有魔物氣質（9 種）：</strong>全面改為百分比導向：
+      <ul>
+        <li><strong>厚鱗：</strong>物理減傷 +2 → 承受物理傷害 <strong>-8%</strong></li>
+        <li><strong>元素被膜：</strong>法術減傷 +2 → 承受非物理傷害（8 種元素／法術屬性）<strong>-6%</strong></li>
+        <li><strong>再生黏膜・猛毒腺：</strong>回復 <code>1d8</code> → 依最大 HP 百分比回復；近戰命中附加 <code>1d4</code> → 造成自然傷害 <strong>+8%</strong></li>
+      </ul>
+    </li>
+    <li><strong>共通戰鬥狀態效果（5 種）：</strong>
+      <ul>
+        <li><strong>狂亂：</strong>每層固定近戰增傷 → 每層近戰傷害 <strong>+4%</strong>。</li>
+        <li><strong>神聖之力：</strong>下次命中附帶每層 <code>1d8</code> 光輝傷害並解除 → 下次攻擊傷害骰傷害每層 <strong>+5%</strong>，於造成傷害的行動結束時解除。</li>
+        <li><strong>潮濕：</strong>承受雷電增傷由智力修正（+每層 <code>1d4</code>）→ 每層 <strong>1.5%（+智力修正×0.5%）</strong>（維持雷電易傷、火焰抗性、遠程劣勢）。</li>
+        <li><strong>血之怒：</strong>每層物理增傷由固定 1 → <strong>1.5%</strong>（維持每 5 層暴擊範圍 +1）。</li>
+        <li><strong>反擊：</strong>受擊反彈 <code>1d8 (+力量修正)</code> 物理傷害後解除 → 受到傷害時解除並獲得<strong>反擊準備</strong>狀態，使下次攻擊傷害骰傷害提升 <strong>20%（+力量修正×2%）</strong>（造成傷害行動結束時解除）。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4>🏛️ 神話英雄們 — 神話效果</h4>
+  <ul>
+    <li>修正<strong>神話英雄們</strong>戰役中 5 種神話（<strong>群體</strong>、<strong>巨人之王</strong>、<strong>獨尊</strong>、<strong>命運調律者</strong>、<strong>戰鬥機械</strong>）的戰鬥錯誤並上修階段性能：</li>
+    <li>將<strong>群體</strong>第 4 階段全傷害加成修正為與說明一致的全檢定加成；修正<strong>巨人之王</strong>傳說階級同隊巨大化維持錯誤，以及<strong>戰鬥機械</strong>累計擊殺回復、先制行動待機時間、行動次數消耗與冷卻刷新錯誤。</li>
+    <li>修正<strong>命運調律者</strong>投射物爆炸及豁免失敗時低骰面（1～最高 6）觸發大失敗／暴擊的問題，並修正存活效果上限（4 次）、衰減與回復 20% HP 處理。</li>
+    <li>上修<strong>獨尊</strong>、<strong>巨人之王</strong>、<strong>命運調律者</strong>、<strong>戰鬥機械</strong>第 1～4 階段性能，並為<strong>戰鬥機械</strong>第 4 階段新增每執行一定次數主行動／基本行動即回復主行動與基本攻擊機會的效果。</li>
+  </ul>
+
+  <h4>♾️ 無限關卡獎勵與農夫特性</h4>
+  <ul>
+    <li>將無限關卡的深淵墨水與記憶碎片通關加成改編為與試煉數值連動的 <strong>25%～125%</strong>，且為防止無限區間（第 9 關起）額外獲取與未配置待機單位重複乘算，分離為僅套用於第 1～8 關結算量與最終配置單位／設施結算量。</li>
+    <li>移除中頭目固定掉落<strong>心象羊皮紙</strong>，改於擊敗最終頭目時依試煉數值比例一次發放（最少 1 張）；於<strong>記憶祭壇</strong>出現的 4 的倍數關卡（12、16、20…）則發放 <strong>2 倍</strong>。</li>
+    <li>無限關卡農夫特性<strong>面對強者的膽識</strong>由全傷害減免（普通 50%、菁英 60%，每次交戰結束減 5%／4%）改為限定<strong>承受物理傷害減免</strong>（普通 60%、菁英 75%），且交戰中每 8 秒降低 <strong>15%</strong>（最低 0%，脫戰重置）。</li>
+  </ul>
+
+  <h4>⚔️ 戰鬥規則與遺物調整</h4>
+  <ul>
+    <li>為統一普通攻擊與暴擊判定並避免雙重擲骰，需進行命中檢定的權能投射物亦可觸發暴擊判定與演出，並修正暴擊雙重擲骰。</li>
+    <li><strong>封鎖祝福</strong>為緩和過度壓制反應行動，將發動週期由 <span class="val-change">11 秒／3 秒 → 16 秒／12 秒</span> 延長，改為隨機消耗全體我方 1 個可用反應；若所有反應皆在冷卻中，則重置最接近就緒的反應冷卻。</li>
+    <li>遺物<strong>黃金橡果</strong>與拉塔托斯克超越能力<strong>黃金橡果</strong>由開戰賦予增益改為常駐能力值結構：
+      <ul>
+        <li>每 1 顆提供全能力值 <code>+2</code>、最大 HP <code>+10</code>，套用倍率為：魔王 <strong>1 倍</strong>（含傳播之非野獸我方／設施 1 倍）、我方野獸魔物 <strong>1 倍</strong>（含傳播合計 <strong>2 倍</strong>）、持有超越能力<strong>黃金橡果</strong>的單位 <strong>3 倍</strong>（含傳播合計 <strong>4 倍</strong>）。</li>
+        <li>配合簡化固定傷害計算為直接參照能力修正值並僅加算額外魔王能力倍率部分。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="system">
+  <h3>🎨 畫面、操作與便利性改善</h3>
+  <h4>🖼️ 圖鑑、藝廊與造型畫面改善</h4>
+  <ul>
+    <li>於<strong>圖鑑</strong>、<strong>魔王居室</strong>與<strong>魔王選擇</strong>畫面新增不影響出戰設定與組合的純瀏覽<strong>藝廊與動作播放功能</strong>（<strong>魔王選擇</strong>以目前預覽造型（含未解鎖）為準；<strong>魔王居室</strong>對已解鎖魔王以最後遊玩造型為準）。</li>
+    <li>整理圖鑑藝廊圖示與版面，選擇動作時高亮目前按鈕；<strong>圖鑑</strong>頂欄顯示單位名稱，並於無須圖示的造型／藝廊畫面隱藏空白標題圖示。</li>
+    <li>調整<strong>圖鑑</strong>變種畫面，將剩餘變種點數顯示於變種研究區專屬位置。</li>
+  </ul>
+  <h4>🖥️ 畫面、操作與說明整備</h4>
+  <ul>
+    <li>所有能力值畫面新增<strong>承受遠程傷害率</strong>、力場傷害量與力場貫穿欄位；戰鬥中開啟時亦同步顯示目前持有精髓量（圖鑑除外）。</li>
+    <li>單位配置、道具欄選擇與圖鑑超越分頁中，超越魔物小卡背景套用<strong>黃色漸層</strong>，與普通魔物一目了然區分。</li>
+    <li><strong>記憶方舟</strong>的數字快捷鍵（1～6）改為對應畫面上方已啟用的分頁順序（自動跳過未解鎖分頁）。</li>
+    <li>統一<strong>魔界任務</strong>與<strong>圖鑑 &gt; 權能</strong>分頁的排序，與<strong>魔王居室</strong>一致。</li>
+    <li>權能投射物提示框新增依發射方式顯示判定標籤（碰撞型為<strong>命中檢定</strong>、其餘為<strong>豁免</strong>）。</li>
+    <li>修改與其他技能／增益撞名的名稱（技能<strong>霜之裂隙</strong>、烏加魯技能／減益<strong>風暴憤怒</strong>）。</li>
+    <li>補上<strong>暗影捕食</strong>遺漏的豁免條件並移除與實際效果不符的層數文字；修復昇級<strong>王雷進軍</strong>與<strong>太陽庭園</strong>遺漏的基礎層數（1）顯示。</li>
+    <li>修正英文提示框部分單字／圖示異常、部分氣質提示框屬性名重複及部分錯字漏字。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="fix">
+  <h3>🐛 錯誤修正</h3>
+  <ul>
+    <li>修正保管於<strong>記憶方舟</strong>的魔物事後提升覺醒階段時，HP 覺醒值未能正確反映的問題。</li>
+    <li>修正造型選擇（藝廊）畫面中勇者防禦動作特效重疊顯示的問題。</li>
+    <li>修正於<strong>圖鑑</strong>檢視造型後，<strong>記憶方舟</strong>造型設定按鈕消失的問題。</li>
+    <li>修正造型預覽時依目前所選造型（而非目前裝備造型）正確呈現變種／異色色彩。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="new system fix">
+  <h3>🔧 Build 227 追加變更與熱修（iOS v0.8.1）</h3>
+  <p>擴充<strong>自動指揮</strong>魔物收集選項，並修正戰鬥中開啟配置畫面導致卡死及設定／<strong>戰術教範</strong>／事件畫面異常。</p>
+  <ul>
+    <li>於<strong>自動指揮</strong>新增<strong>優先獲得魔物等級</strong>（1～9 等級）與篩選條件（<strong>僅優先可超越魔物</strong>、<strong>僅優先精髓未滿魔物</strong>）：
+      <ul>
+        <li>可選擇<strong>優先等級運用方針</strong>：<strong>僅獲得</strong>、<strong>超越養成</strong>（優先同種升階與固有部件、保留代表 1 隻＋升階所需、滿階時於<strong>記憶祭壇</strong>自動刻印）、<strong>精髓收集</strong>（優先未持有、於安息處最優先循環訓練與萃取），並可保存至設定分享碼。</li>
+      </ul>
+    </li>
+    <li>修正執行自動指揮途中於戰鬥畫面開啟配置畫面導致戰鬥永久卡死或權能速度下降的錯誤；同時改善為手動開啟配置、道具欄、純瀏覽地牢或組合畫面時，自動指揮將禮讓操作權。</li>
+    <li>整理<strong>戰術教範</strong>重複的祝福分類（7 分類、23 種事件，自動相容舊存檔與分享碼），修正<strong>女神祝福</strong>名稱異常與權能優先序未生效問題。</li>
+    <li>修正自動指揮設定畫面的魔王特性圖示遺漏、二選一事件多餘第 3 按鈕、鎖定中設計圖詳情顯示、搜尋／篩選筆數與 5 國語言顯示異常。</li>
+    <li>修正反覆開啟或快速關閉事件畫面時選項按鈕偏移的問題。</li>
+  </ul>
+</section>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="v0-7-8" data-index="2" data-date="2026-11-18" data-cats="combat monster system fix">
+        <header class="ver-head" onclick="toggleCard('v0-7-8', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.7.8</span>
+              <span class="ver-build">Build 224</span>
+              <span class="badge badge-patch">無限關卡重調</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-11-18</span>
+              <button class="icon-btn read-btn" data-read-id="v0-7-8" onclick="toggleRead('v0-7-8')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/41c4966ac9c38043a7c2d85765468748" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-7-8')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">大砍無限關卡敵人臨時 HP 效率約 66%，同時每過 1 關提升勇者傷害骰傷害 +8%；調整魔物超越成本為 1 變種點數 + 6,000 原魔物精髓，開放精髓上限至 9,999；修正 Mac Apple Silicon 閃退與魔王脫離配置問題。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <div class="callout callout-info">
+  <div class="callout-title">💡 更新重點</div>
+  <p>本次更新大幅削減在<strong>無限關卡</strong>（<span class="tag">永恆之戰</span>）中賦予敵人過度續戰力的<strong>臨時 HP</strong> 相關能力，同時調整為隨關卡推進提高勇者交戰火力；此外同步調整魔物<span class="tag">超越</span>成本、開放<strong>精髓</strong>追加持有，並修正多項戰鬥判定與 UI 錯誤。</p>
+</div>
+
+<section class="sec" data-cat="combat">
+  <h3>⚔️ 無限關卡平衡改編</h3>
+  <ul>
+    <li>大幅削弱在<strong>無限關卡</strong>（<span class="tag">永恆之戰</span>）提供極高續戰力的敵人<strong>臨時 HP</strong> 能力，並調整為隨關卡推進提升敵人的交戰能力（主要為傷害量）。</li>
+    <li>每通關 1 關<strong>無限關卡</strong>，後續出現的所有勇者之<strong>傷害骰傷害</strong>將逐關提升 <strong>+8%</strong>。</li>
+  </ul>
+  <h4>🛡️ 下修敵人臨時 HP</h4>
+  <ul>
+    <li>透過延長發動間隔並減少單次賦予量，將<strong>無限關卡</strong>敵人獲取或賦予的<strong>臨時 HP</strong> 效率<strong>每單位時間大幅削減約 66%</strong>（以下所有數值皆以受效單位的<strong>最大 HP</strong> 為基準）：</li>
+    <li><strong><span class="tag">權能吸收幕</span></strong>（套用於自身）：兩名勇者的再發動冷卻均由 <span class="val-change">3 秒 → 5 秒</span> 延長：
+      <ul>
+        <li><strong>魔術師拉比：</strong>獲得臨時 HP 由 <span class="val-change">25% → 13%</span> 減少</li>
+        <li><strong>菁英魔術師拉比：</strong>獲得臨時 HP 由 <span class="val-change">40% → 20%</span> 減少</li>
+      </ul>
+    </li>
+    <li><strong><span class="tag">無盡祈禱</span></strong>（套用於同房間友軍）：調整臨時 HP 賦予量與週期：
+      <ul>
+        <li><strong>修道士露米：</strong>由 <span class="val-change">每 6 秒 10% → 每 9 秒 5%</span></li>
+        <li><strong>菁英修道士露米：</strong>由 <span class="val-change">每 7 秒 15% → 每 10 秒 8%</span></li>
+      </ul>
+    </li>
+    <li><strong><span class="tag">不枯草原</span></strong>（<strong>繁榮使徒：永恆</strong>，套用於同房間友軍）：由 <span class="val-change">每 10 秒 20% → 每 15 秒 10%</span>。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="monster">
+  <h3>👾 魔物成長與成就調整</h3>
+  <ul>
+    <li>將魔物<span class="tag">超越</span>所需的<strong>變種點數</strong>由 <span class="val-change">3 點 → 1 點</span> 降低，並於成本追加<strong>原魔物精髓 6,000 個</strong>；可在<span class="tag">超越條件</span>畫面查看目前持有精髓與所需精髓。</li>
+    <li>即使記憶、<strong>覺醒</strong>與<strong>訓練</strong>全數完成，各魔物仍可持續額外收集<strong>精髓</strong>，上限最高 <strong>9,999 個</strong>。</li>
+    <li>成就<span class="tag">榮譽的犧牲</span>達成條件變更為<strong>解體 9 等級魔物</strong>時達成。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="fix combat">
+  <h3>🏰 戰鬥與地牢錯誤修正</h3>
+  <ul>
+    <li>修正連鎖傷害處理期間遺漏死亡判定導致戰鬥無法結束的問題；即使死亡效果處理中途發生錯誤，討伐與戰鬥結束判定仍可正常繼續。</li>
+    <li>修正如<span class="tag">不死之軀</span>般承受致命傷以 HP 1 撐住的效果，不受治療量補正或<span class="tag">治療阻礙</span>影響。</li>
+    <li>修正作為<span class="tag">組合</span>素材使用的設施，其週期發動能力可依該設施冷卻各自獨立發動，並於提示框顯示各能力的基礎冷卻時間。</li>
+    <li>修正因<span class="tag">遺忘之災</span>導致<span class="tag">擴張王座</span>格位減少而使<strong>魔王</strong>脫離配置的問題：原本位於擴張格位的魔王將移至魔王房後衛基本格，讀取魔王已脫離的舊存檔時亦會重新配置至該格。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="fix system">
+  <h3>🖥️ 畫面顯示與說明改善</h3>
+  <ul>
+    <li><strong>（iOS）</strong>修正於 Apple Silicon 晶片 Mac 啟動應用程式後立即閃退的問題。</li>
+    <li>調整畫面右側具備瀏海裝置上的魔物配置畫面縮放按鈕位置，避免遭到遮擋。</li>
+    <li>修正<span class="tag">魔物聖所</span>篩選畫面與<span class="tag">記憶方舟</span>更名畫面可透過裝置返回鍵關閉。</li>
+    <li>於<span class="tag">深淵帷幕</span>的說明中補上所賦予的狀態效果名稱<span class="tag">隱形</span>。</li>
+    <li>修正日文提示框中<span class="tag">無法移動</span>誤顯示為韓文的問題。</li>
+  </ul>
+</section>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="v0-7-7" data-index="3" data-date="2026-11-16" data-cats="combat lord system fix">
+        <header class="ver-head" onclick="toggleCard('v0-7-7', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.7.7</span>
+              <span class="ver-build">Build 223</span>
+              <span class="badge badge-patch">戰鬥加速改編</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-11-16</span>
+              <button class="icon-btn read-btn" data-read-id="v0-7-7" onclick="toggleRead('v0-7-7')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/41a4966ac9c38047a539f283eecfa9bd" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-7-7')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">全面加速戰鬥節奏（基本攻擊冷卻 6 秒→4 秒，其餘能力與週期縮短為約 2/3）；魔王特性類別上限 4→5；全面重調四位魔王權能與專精化的補正屬性；擴大 PC 版鍵盤操作支援。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <div class="callout callout-info">
+  <div class="callout-title">💡 v0.7.7 更新公告</div>
+  <p>本次更新將<strong>基本攻擊</strong>與各項能力的冷卻時間及週期觸發間隔全面縮短為原本的<strong>約 2/3</strong>，帶來更加明快的戰鬥節奏，並重新改編各魔王<strong>權能</strong>與<strong>專精化</strong>的傷害補正能力值。同時擴大 Google Play Games（PC）環境的<strong>鍵盤操作支援畫面</strong>，並修正多項戰鬥與顯示錯誤。</p>
+</div>
+
+<section class="sec" data-cat="combat lord">
+  <h3>⚔️ 戰鬥節奏改編與平衡調整</h3>
+  <ul>
+    <li>將我方與敵方的<strong>基本攻擊</strong>冷卻時間由 <span class="val-change">6 秒 → 4 秒</span> 縮短。</li>
+    <li>將基本攻擊以外能力的<strong>冷卻時間</strong>與部分效果的<strong>週期觸發間隔</strong>縮短為原本的<strong>約 2/3</strong>（全面套用於魔物／勇者能力、設施、<span class="tag">魔王特性</span>、昇天、遺物、魔神效果、<span class="tag">女神祝福</span>等）。</li>
+    <li>選取<span class="tag">魔王特性</span>時，最多可持有的類別上限由 <span class="val-change">4 個 → 5 個</span> 提高。</li>
+    <li>修正<span class="tag">禁止</span>某項<span class="tag">魔王特性</span>時，連同該類別其他特性一併被禁止的問題。</li>
+    <li>修正敵人死亡瞬間因承受額外傷害而復活導致戰鬥無法結束的問題（此現象過去較常發生於遊玩<strong>蕾雅</strong>時）。</li>
+    <li>修正權能<span class="tag">火柱</span>的首段爆炸傷害量能正確顯示於詳細說明中。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="lord">
+  <h3>👑 魔王權能與專精化補正能力值調整</h3>
+  <ul>
+    <li><strong>奧拉</strong>
+      <ul>
+        <li><span class="tag">光輝之箭</span>・<span class="tag">陽光射線</span>：傷害補正能力由 <span class="val-change">魅力 → 敏捷</span>。</li>
+        <li><span class="tag">花種爆發</span>・<span class="tag">太陽光束</span>：傷害補正能力由 <span class="val-change">感知 → 敏捷</span>。</li>
+        <li>專精化<span class="tag">光輝妖精</span>・<span class="tag">陽光爆發</span>・<span class="tag">審判之雨</span>：額外傷害補正能力由 <span class="val-change">魅力 → 敏捷</span>。</li>
+      </ul>
+    </li>
+    <li><strong>札莉亞</strong>
+      <ul>
+        <li><span class="tag">利刃彈</span>・<span class="tag">血之風暴</span>・<span class="tag">沸騰之血</span>・<span class="tag">交叉斬擊</span>・<span class="tag">刃之地獄</span>：傷害補正能力由 <span class="val-change">力量 → 敏捷</span>。</li>
+        <li>專精化<span class="tag">殘酷殘影</span>・<span class="tag">血風破裂</span>・<span class="tag">荊棘束縛</span>・<span class="tag">血液爆發</span>・<span class="tag">鎖鏈破裂</span>：額外傷害補正能力由 <span class="val-change">力量 → 敏捷</span>。</li>
+      </ul>
+    </li>
+    <li><strong>奧斯特亞</strong>
+      <ul>
+        <li><span class="tag">迴旋斧</span>・<span class="tag">白骨炸彈</span>・<span class="tag">內爆</span>・<span class="tag">骨片霰彈</span>・<span class="tag">白骨風暴</span>：傷害補正能力由 <span class="val-change">感知 → 體質</span>。</li>
+        <li>專精化<span class="tag">深部粉碎</span>・<span class="tag">骨折傳播</span>・<span class="tag">粉碎迴旋</span>・<span class="tag">骨片破裂</span>：額外傷害補正能力由 <span class="val-change">感知 → 體質</span>。</li>
+      </ul>
+    </li>
+    <li><strong>昆特莎</strong>
+      <ul>
+        <li><span class="tag">火柱</span>・<span class="tag">冰冷爆發</span>・<span class="tag">連鎖閃電</span>：傷害補正能力由 <span class="val-change">魅力 → 智力</span>。</li>
+        <li>專精化<span class="tag">冰封大地</span>・<span class="tag">凝縮閃電</span>：額外傷害補正能力由 <span class="val-change">魅力 → 智力</span>。</li>
+        <li>複合屬性權能<span class="tag">三元彈</span>・<span class="tag">三元衛星</span>・<span class="tag">超元素爆發</span>與專精化<span class="tag">元素破裂</span>：依屬性分別套用不同補正能力（<strong>火焰</strong>：<span class="val-change">魅力 → 智力</span> ／ <strong>冰冷</strong>：<span class="val-change">魅力 → 感知</span> ／ <strong>雷電</strong>：維持<strong>魅力</strong>）。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="system">
+  <h3>⌨️ 擴大鍵盤操作支援（Google Play Games PC）</h3>
+  <ul>
+    <li>於 Google Play Games（PC）環境下，擴大支援鍵盤操作的畫面如下：</li>
+    <li><strong>數字鍵 <code>1～6</code>：</strong>可切換<span class="tag">魔界任務</span>、<span class="tag">圖鑑</span>、遊戲內<span class="tag">死亡記憶</span>的分頁，或選擇<span class="tag">收藏品</span>、欲裝備部件、造型與<strong>戰役</strong>。</li>
+    <li><strong>上下方向鍵（<code>↑</code>／<code>↓</code>）或 <code>W</code>・<code>S</code>：</strong>可上下移動<span class="tag">魔界任務</span>與<span class="tag">建築所</span>清單（長按可連續捲動）。</li>
+    <li><strong>左右方向鍵（<code>←</code>／<code>→</code>）或 <code>A</code>・<code>D</code>：</strong>可切換<span class="tag">圖鑑</span>與遊戲內<span class="tag">死亡記憶</span>的分類。</li>
+    <li><strong><code>Enter</code> 鍵：</strong>可用於確認／取消<span class="tag">收藏品</span>選擇、確認造型與命名設定、確認魔物<span class="tag">萃取</span>／<span class="tag">合成</span>結果及確認<strong>戰役</strong>設定。</li>
+    <li><strong>魔神對話操作：</strong>與<strong>魔神</strong>對話時可按 <code>Enter</code> 鍵推進對話，並以<strong>數字鍵</strong>選擇贈送／收下禮物動作及欲領取的<strong>魔神贈禮</strong>。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="system fix">
+  <h3>🖥️ 畫面顯示與說明改善</h3>
+  <ul>
+    <li>在<span class="tag">記憶方舟</span>上方顯示持有的<span class="tag">記憶碎片</span>數量，並可透過提示框查看<span class="tag">超越</span>所需<span class="tag">記憶碎片</span>與<strong>變種點數</strong>說明。</li>
+    <li>若<span class="tag">記憶方舟</span>中沒有可穿戴部件的魔物，<span class="tag">部件保管</span>中的<span class="tag">裝備</span>按鈕將變為停用，並調整<span class="tag">部件裝備</span>畫面上方按鈕的排列順序。</li>
+    <li>移除<span class="tag">組合</span>畫面上方的選單按鈕，解決選單重複開啟的問題。</li>
+    <li>修正部分地牢背景物件與勇者入口重疊導致入口不易辨識的問題。</li>
+    <li>修正隨機<strong>血統</strong>變更效果的說明文，明確標示所選魔物將轉變為隨機魔物。</li>
+  </ul>
+</section>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="v0-7-6" data-index="4" data-date="2026-11-13" data-cats="lord combat system fix">
+        <header class="ver-head" onclick="toggleCard('v0-7-6', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.7.6</span>
+              <span class="ver-build">Build 222</span>
+              <span class="badge badge-patch">魔王昇天強化</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-11-13</span>
+              <button class="icon-btn read-btn" data-read-id="v0-7-6" onclick="toggleRead('v0-7-6')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/4174966ac9c3802f9ae2eba57b232a83" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-7-6')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">上修五大魔王（德斯波尼亞、蕾雅、奧拉、札莉亞、昆特莎）多項昇天數值；大幅下調無限關卡敵人最大 HP 成長曲線（第 30 關減幅約 40%）；修正奧斯特亞體質／遺骨判定與重複特典商品驗證機制。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <div class="callout callout-info">
+  <div class="callout-title">💡 v0.7.6 更新公告</div>
+  <p>本次更新針對<strong>魔王昇天</strong>進行效果與數值調整、緩和<strong>無限關卡</strong>（<span class="tag">永恆之戰</span>）敵人最大 HP 成長幅度、修正戰鬥中魔王<strong>體質</strong>與<span class="tag">遺骨</span>能力值判定錯誤，並改善持有重複特典商品時的<strong>購買權限判定與復原處理</strong>。同時修正即時戰鬥資訊、<span class="tag">道具欄</span>、<span class="tag">魔界任務</span>、<span class="tag">記憶方舟</span>等畫面顯示錯誤。</p>
+</div>
+
+<section class="sec" data-cat="lord">
+  <h3>👑 魔王昇天平衡調整</h3>
+  <ul>
+    <li><strong>德斯波尼亞</strong>
+      <ul>
+        <li><span class="tag">深淵同化</span>：每層死靈／精神傷害加成由 <span class="val-change">固定 +2 → +5%</span> 變更。</li>
+        <li><span class="tag">深淵增幅</span>：<span class="tag">深淵爆發</span>傷害量增幅由 <span class="val-change">25% → 50%</span> 提高。</li>
+        <li><span class="tag">深淵爆發強化</span>：對相鄰所有敵人造成傷害的機率每階段由 <span class="val-change">3% → 4%</span> 提高。</li>
+      </ul>
+    </li>
+    <li><strong>蕾雅</strong>
+      <ul>
+        <li><span class="tag">勇猛之冠</span>：每層<span class="tag">勇猛</span>的物理／雷電傷害加成由 <span class="val-change">固定 +2 → +5%</span> 變更。</li>
+        <li><span class="tag">榮譽威光</span>：每級<span class="tag">榮譽等級</span>的 HP 與傷害骰傷害增幅由 <span class="val-change">7% → 8%</span> 提高。</li>
+        <li><span class="tag">榮譽等級強化</span>：榮譽經驗值獲得量增幅每階段由 <span class="val-change">8% → 15%</span> 提高。</li>
+      </ul>
+    </li>
+    <li><strong>奧拉</strong>
+      <ul>
+        <li><span class="tag">自然聖物箱</span>：輪迴開始時獲得<span class="tag">自然贈禮</span>由 <span class="val-change">2 個 → 3 個</span>，造訪<span class="tag">安息處</span>時獲得量由 <span class="val-change">3 個 → 4 個</span> 提高。</li>
+        <li><span class="tag">光之結實</span>：由持有 3 個以上<span class="tag">自然贈禮</span>時光輝傷害 +12%，變更為<strong>每持有 3 個<span class="tag">自然贈禮</span>光輝傷害 +15%</strong>。</li>
+        <li><span class="tag">大地加護</span>：由持有 3 個以上<span class="tag">自然贈禮</span>時設施耐久度與解除難度（DC）+2，變更為<strong>每持有 3 個<span class="tag">自然贈禮</span>各增加 2 點</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>札莉亞</strong>
+      <ul>
+        <li><span class="tag">血之遠征</span>：每 1 點<span class="tag">狂氣</span>的傷害骰與<span class="tag">出血</span>傷害增幅由 <span class="val-change">6% → 8%</span> 提高。</li>
+        <li><span class="tag">血之刻印</span>：討伐關卡頭目永久獲得的主要能力值加成由「每 10 點<span class="tag">狂氣</span> +3」變更為「<strong>每 5 點<span class="tag">狂氣</span> +1</strong>」，且最大取得層數由 <span class="val-change">2 次 → 1 次</span> 調整。</li>
+      </ul>
+    </li>
+    <li><strong>昆特莎</strong>
+      <ul>
+        <li><span class="tag">三元結晶學</span>：每 1 顆<span class="tag">元素結晶</span>對應元素傷害增幅由 <span class="val-change">8% → 10%</span> 提高。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="combat fix">
+  <h3>⚔️ 無限關卡與戰鬥錯誤修正</h3>
+  <ul>
+    <li>調降每通關 1 關<strong>無限關卡</strong>（<span class="tag">永恆之戰</span>）後，後續敵人<strong>最大 HP</strong> 的成長比例：
+      <ul>
+        <li>與以往相比，以無限<strong>第 10 關</strong>為基準<strong>降低約 15%</strong>、<strong>第 20 關約 30%</strong>、<strong>第 30 關約 40%</strong>，關卡越往後降幅越大。</li>
+      </ul>
+    </li>
+    <li>修正<strong>一般戰鬥獎勵包</strong>（<span class="tag">一般獎勵包</span>）的單次選項清單中重複出現相同設施的問題。</li>
+    <li>修正奧斯特亞的<span class="tag">骨之重壓</span>等提升魔王<strong>體質</strong>的部件或增益未能充分反映，導致戰鬥中傷害與<strong>最大 HP</strong> 加成偏低的問題。</li>
+    <li>修正獲得、變更層數或結束<strong>體質</strong>增益時，我方加成能立即正確更新，變更後當下的攻擊也會套用正確傷害。</li>
+    <li>補強多重效果同時疊加時的處理順序，避免增益重複套用或獲得<span class="tag">遺骨</span>時的 HP 增量遺漏。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="system">
+  <h3>🔐 購買驗證與復原改善</h3>
+  <ul>
+    <li>改善購買權限判定：即使某項內購商品退款或解除驗證，只要<strong>已驗證持有提供相同特典的另一商品，仍可繼續使用該特典</strong>（適用於魔物成長、季票特典與額外戰鬥倍速）。</li>
+    <li>先前誤遭限制的魔物<strong>覺醒／訓練</strong>階段及保留中的<strong>精髓</strong>，只要在已驗證對應階級商品的狀態下讀取存檔或執行<span class="tag">恢復購買</span>，即可恢復正常使用。</li>
+    <li>購買驗證提示訊息變更為以<strong>全螢幕訊息</strong>顯示。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="fix system">
+  <h3>🖥️ 畫面顯示與提示框修正</h3>
+  <ul>
+    <li>修正即時戰鬥資訊與暫停狀態下顯示變更前舊能力值的問題。</li>
+    <li>修正來自多個來源的<strong>傷害減免</strong>效果未能正確加總並反映於即時戰鬥資訊畫面的問題。</li>
+    <li>修正<strong>支配力</strong>超標狀態下，<span class="tag">道具欄</span>預覽加成計算錯誤的問題。</li>
+    <li>在<span class="tag">道具欄</span>魔物資訊畫面選擇<strong>魔王</strong>時，新增顯示<strong>魔王種族</strong>。</li>
+    <li><span class="tag">魔界任務</span>的各魔王專屬任務說明新增標示<strong>對象魔王名稱</strong>；點擊獎勵圖示即可查看獎勵貨幣名稱與詳細說明。</li>
+    <li><strong>遊玩資訊</strong>畫面的<span class="tag">女神祝福</span>圖示改為格狀排列，修正數量超過一定門檻時無法完整顯示的問題。</li>
+    <li>修正保存於<span class="tag">記憶方舟</span>中的魔物，其可達滿值的能力亦會以<strong>強調色</strong>標示。</li>
+    <li>修正部分部件圖片顯示錯誤與其他圖像顯示異常。</li>
+  </ul>
+</section>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="v0-7-5" data-index="5" data-date="2026-11-11" data-cats="combat monster system fix">
+        <header class="ver-head" onclick="toggleCard('v0-7-5', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.7.5</span>
+              <span class="ver-build">Build 221</span>
+              <span class="badge badge-patch">系統改編</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-11-11</span>
+              <button class="icon-btn read-btn" data-read-id="v0-7-5" onclick="toggleRead('v0-7-5')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/4154966ac9c380d38cd5ce3895078e49" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-7-5')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">減少第 8 關與無限關卡敵人數；新增 3 種屬性減傷女神祝福並改編［進軍祝福］；統合魔物共用能力值效率（高亮顯示頂標潛力）；導入控場持續時間遞減（DR）系統；新增戰鬥傷害文字精簡選項。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <div class="callout callout-info">
+  <div class="callout-title">💡 v0.7.5 更新公告</div>
+  <p>本次更新包含調整後期關卡敵人數量、讓玩家更容易辨識頂標潛力的<strong>魔物共用能力值效率統合</strong>、導入控制效果的<strong>持續時間遞減系統</strong>、新增 3 種<strong>女神祝福</strong>，以及多項戰鬥／顯示錯誤修正與效能最佳化。</p>
+</div>
+
+<section class="sec" data-cat="combat">
+  <h3>🏰 後期關卡與女神祝福調整</h3>
+  <h4>⚔️ 後期關卡難度調整</h4>
+  <ul>
+    <li>減少<strong>第 8 關</strong>與<strong>無限關卡</strong>（<span class="tag">永恆之戰</span>）的一般戰鬥、中間頭目戰與最終頭目戰中出現的敵人數量。</li>
+  </ul>
+  <h4>✨ 女神祝福改編與新增</h4>
+  <ul>
+    <li><strong><span class="tag">進軍祝福</span>：</strong>移除原本跳過戰鬥的效果，變更為<strong>縮短所有敵人能力冷卻時間基礎 25%（強化時 40%）</strong>；套用後的冷卻時間亦會顯示於能力說明與標籤中。</li>
+    <li><strong>新增 3 種全新女神祝福：</strong>減輕所有敵人承受特定屬性傷害<strong>基礎 20%（強化時 35%）</strong>：
+      <ul>
+        <li><span class="tag">元素祝福</span>：減輕火焰、冰冷、雷電、光輝傷害</li>
+        <li><span class="tag">自然祝福</span>：減輕精神、力場、死靈、自然傷害</li>
+        <li><span class="tag">物質祝福</span>：減輕物理傷害</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="monster combat">
+  <h3>👾 魔物能力值效率統合與控制效果改編</h3>
+  <h4>📊 統合魔物共用能力值效率</h4>
+  <ul>
+    <li>為讓玩家更容易找到主要能力值可達滿值的理想個體（所謂頂標／終極數值個體），將過去分散的魔物能力值效率統合為<strong>共用效率</strong>。</li>
+    <li>魔物的主要能力值（<strong>力量、敏捷、體質、智力、感知、魅力</strong>）今後將針對各項能力決定單一效率，並統一套用於<strong>基礎數值、訓練、覺醒</strong>，<strong>超越</strong>後亦沿用相同效率。</li>
+    <li><strong>既有持有魔物補正：</strong>既有魔物將依基礎效率決定共用效率，若基礎效率低於訓練效率則進行數值補正後反映於共用效率；保存於<span class="tag">記憶方舟</span>的魔物亦套用相同規則。</li>
+    <li><strong>最大潛力強調顯示：</strong>於魔物詳細資訊中，凡基礎數值、訓練增量與目前覺醒階段增量皆可達最大值的能力，將以<strong>強調色</strong>標示（未訓練前即可確認）。</li>
+  </ul>
+  <h4>⛓️ 導入控制效果「持續時間遞減」系統</h4>
+  <ul>
+    <li>為<strong>無法行動</strong>與<strong>無法移動</strong>系列的控制效果新增<strong>持續時間遞減</strong>規則：
+      <ul>
+        <li>各系列被控時間累積越多，後續承受同系列控制的時間越短；脫離控制狀態後累積量會逐漸下降。</li>
+        <li>達累積上限時，該系列控制將立即解除並進入<strong>暫時免疫</strong>狀態。</li>
+      </ul>
+    </li>
+    <li>控場遞減規則同時套用於我方與敵方，對<strong>頭目</strong>與<strong>魔王</strong>則套用更強的遞減效果。</li>
+    <li>戰鬥中可在單位詳細資訊檢視控制效果的<strong>剩餘時間、持續時間補正與免疫解除剩餘時間</strong>。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="fix combat">
+  <h3>🛠️ 戰鬥與能力錯誤修正</h3>
+  <ul>
+    <li>修正入侵者（勇者）剛出現時，<strong>前衛</strong>與<strong>後衛</strong>位置判定錯誤的問題。</li>
+    <li>修正<span class="tag">騎士戰術</span>的前／後衛補正與<span class="tag">蝙蝠之翼</span>鎖定最低 AC（防禦等級）目標能正確生效。</li>
+    <li>修正氣質<span class="tag">必滅一擊</span>可正常處決符合條件的高 HP 敵人（無敵狀態目標依既有即死規則處理）。</li>
+    <li>魔王特性<span class="tag">壓制之鎖</span>變更為在套用免疫與減傷後仍有<strong>權能</strong>傷害殘留時才發動；<span class="tag">殘酷環境</span>變更為<span class="tag">麻醉針</span>的<span class="tag">鈍化</span>實際生效或刷新時才發動。</li>
+    <li>修正遺物<span class="tag">增幅頭骨</span>的額外<span class="tag">侵蝕</span>層數可正常套用於敵人。</li>
+    <li>遺物<span class="tag">苦痛殘響</span>改善為交戰中無<span class="tag">侵蝕</span>敵人時維持待發狀態，自實際發動時才計算下次冷卻。</li>
+    <li>整備陷阱<span class="tag">龍之吐息</span>的連續釋放節奏，並修正釋放途中設施遭破壞或該能力被替換時中斷剩餘釋放。</li>
+    <li>修正廣域能力的個別效果誤排除後續效果目標，或套用於不符合當前交戰／狀態條件對象的問題。</li>
+    <li>修正透過魔王昇天<span class="tag">勇猛之冠</span>、<span class="tag">完美盛開</span>、<span class="tag">死之糧</span>、<span class="tag">深淵同化</span>提升<strong>最大 HP</strong> 時，<strong>目前 HP</strong> 亦同步等量增加。</li>
+    <li>將命中、豁免、暴擊範圍及部分回復／<strong>臨時 HP</strong> 計算的整數數值與畫面顯示統一，並修正<span class="tag">棘骨護肩</span>等使用整數區間的遺物實際效果與提示框數值一致。</li>
+    <li>修正選取無法套用的<strong>權能強化</strong>或<span class="tag">專精化</span>時誤消耗格位的問題。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="system fix">
+  <h3>🖥️ 顯示／演出改善與戰鬥效能最佳化</h3>
+  <h4>🎨 顯示與演出修正</h4>
+  <ul>
+    <li>修正入侵開始時，首次<span class="tag">自動權能</span>誤朝下方發射的問題。</li>
+    <li>修正<span class="tag">骨鎧</span>特效未顯示的問題，並為部分<strong>權能</strong>補上遺漏的各屬性受擊演出。</li>
+    <li>修正<strong>昇天</strong>與<strong>昇級</strong>說明遺漏相關狀態效果提示的問題，並新增<span class="tag">深淵同化</span>的狀態效果說明。</li>
+    <li>修正最大層數為 1 的狀態效果被誤標為「獨立層數」的問題。</li>
+    <li>改善為套用榮譽效果的魔王詳細資訊也能查看<span class="tag">榮譽等級</span>。</li>
+    <li>修正部分週期觸發能力的效果自能力分類與提示框中遺漏的問題。</li>
+    <li>於設施<span class="tag">血之鬥坑</span>與<span class="tag">世界樹之心</span>的說明中明確註記第 2 項效果套用於<strong>整個地牢全域</strong>。</li>
+  </ul>
+  <h4>⚡ 戰鬥效能最佳化與新增設定</h4>
+  <ul>
+    <li>降低後期大規模戰鬥中，多項能力與狀態效果同時運算造成的系統負荷。</li>
+    <li>設定中的<span class="tag">戰鬥傷害文字顯示</span>新增可選擇 <code>關閉 / 精簡 / 最大</code>（選擇 <code>精簡</code> 時，同一單位的同類型傷害、回復與狀態文字不再重疊堆疊顯示）。</li>
+  </ul>
+</section>
+
+<div class="callout callout-note">
+  <div class="callout-title">📝 開發者筆記</div>
+  <p>在本次更新後，我們預計再針對後續發現的錯誤與問題進行一輪修正與補強，接著便會投入下一個大型內容的籌備。下一次內容更新將一併準備<strong>邁向正式版的全面盤點作業</strong>以及 <strong>DLC 發售前置作業</strong>等豐富內容。由於籌備規模較以往更加龐大，距離下次大型更新的間隔可能會比過去略長，還請各位多多見諒。非常感謝大家一直以來的遊玩與支持。</p>
+</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="v0-7-4" data-index="6" data-date="2026-11-10" data-cats="facility combat system fix">
+        <header class="ver-head" onclick="toggleCard('v0-7-4', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.7.4</span>
+              <span class="ver-build">Build 220</span>
+              <span class="badge badge-major">魔神贈禮改版</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-11-10</span>
+              <button class="icon-btn read-btn" data-read-id="v0-7-4" onclick="toggleRead('v0-7-4')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/4144966ac9c380098a01eebae4b52832" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-7-4')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">配合即時戰鬥全面改編共通魔神贈禮與三大魔神（莉莉絲、塔妮亞、梅莉艾爾）所有專屬贈禮與相關狀態效果（愉悦、絕頂、炎之烙印、過熱、惡寒、深海泡沫等），並優化戰役演出跳過與魔物繼承介面。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <div class="callout callout-info">
+  <div class="callout-title">💡 關於全面改編「魔神贈禮」</div>
+  <p>透過本次更新，共通<strong>魔神贈禮</strong>以及<strong>莉莉絲、塔妮亞、梅莉艾爾</strong>的專屬贈禮與相關狀態效果，將配合即時戰鬥與成長架構進行全面改編。同時也套用魔神遭遇流程、部件穿戴、能力繼承畫面等多項便利性改善與錯誤修正。</p>
+</div>
+
+<section class="sec" data-cat="facility combat">
+  <h3>🎁 魔神贈禮（共通）改編</h3>
+  <ul>
+    <li><strong><span class="tag">黑珍珠耳環</span>・<span class="tag">業火之翼</span>・<span class="tag">極海蒼晶</span>：</strong>原本對該屬性所有傷害套用的「骰子數量 +1、骰面 +1 階」，變更為<strong>「屬性傷害 +30%，且暴擊時骰子數量 +1、骰面 +1 階」</strong>。</li>
+    <li><strong><span class="tag">洗腦面具</span>・<span class="tag">極夜貝殼鎧</span>・<span class="tag">白熱甲冑</span>：</strong>於既有屬性抗性／免疫效果之外，追加<strong>「受到敵人傷害減少 15%」</strong>效果。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="facility combat">
+  <h3>🩷 莉莉絲 — <span class="tag">愉悅</span>・<span class="tag">魅惑</span>與成長獎勵改編</h3>
+  <ul>
+    <li><strong><span class="tag">恍惚香爐</span>：</strong>暴擊與<span class="tag">魅惑</span>賦予的<span class="tag">愉悅</span>由 <span class="val-change">1 層 → 3 層</span> 提高；兩項效果對同一目標共享 <strong>12 秒</strong>發動冷卻。</li>
+    <li><strong><span class="tag">愉悅</span>：</strong>每層承受精神傷害增加量由 <span class="val-change">固定 +1 → +4%</span>，最大層數由 <span class="val-change">10 → 25</span> 變更。達滿層時的釋放傷害由 <span class="val-change"><code>4d8</code> → <code>6d8 + 魔王魅力修正值 ×2</code></span> 強化，且對各目標每 <strong>12 秒</strong>觸發一次。同時由逐層遞減制變更為再次賦予時刷新持續時間至 <strong>16 秒</strong>，到期時移除全部層數。</li>
+    <li><strong><span class="tag">絕頂</span>：</strong>持續時間由 <span class="val-change">4 秒 → 6 秒</span> 延長。由每次精神傷害皆進行感知豁免（<code>DC 16</code>），改為<strong>僅於首次承受精神傷害時進行 <code>DC 12 + 魔王魅力修正值</code> 豁免</strong>。豁免失敗賦予的<span class="tag">暈眩</span>由 <span class="val-change">3 秒 → 2 秒</span> 縮短，但不會解除<span class="tag">絕頂</span>狀態。</li>
+    <li><strong><span class="tag">真紅指揮棒</span>：</strong>維持既有檢定加成，並使基本攻擊額外附帶<strong>每 1 點自身魅力修正值 <code>1d4</code> 精神傷害</strong>。</li>
+    <li><strong><span class="tag">墮落聖杯</span>：</strong>維持擊敗頭目獲得魅力 <code>+2</code> 效果，累積上限由 <span class="val-change">+20 → +40</span> 提高。將自獲得贈禮後實際勝利的中間／最終頭目戰起計算，既有存檔的累積加成予以保留。</li>
+    <li><strong><span class="tag">寢宮面紗</span>：</strong>對敵人賦予<span class="tag">魅惑</span>的持續時間由 <span class="val-change">6 秒 → 8 秒</span> 延長，敵人傷害減幅由 <span class="val-change">固定 -2 → 20%</span> 變更。（維持我方魔物魅力 <code>+16</code> 效果。）</li>
+    <li><strong><span class="tag">秘密帳本</span>・<span class="tag">真紅借據</span>：</strong><span class="tag">秘密帳本</span>的免費商店效果由一次性變更為<strong>使用後每 3 個關卡重新充能</strong>；<span class="tag">真紅借據</span>的<strong>夢之塵</strong>獲得量由 <span class="val-change">500 個 → 750 個</span> 增加，並刪除下次最終頭目戰不掉落遺物的負面效果。</li>
+    <li><strong><span class="tag">莉莉絲的呼喚</span>：</strong>修正無<strong>命中檢定</strong>的傷害亦能正常賦予<span class="tag">愉悅</span>。</li>
+    <li><strong><span class="tag">破滅項圈</span>：</strong>改善為<span class="tag">魅惑</span>賦予或解除後立即反映精神易傷效果。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="facility combat">
+  <h3>🔥 塔妮亞 — <span class="tag">灼傷</span>・<span class="tag">炎之烙印</span>・<span class="tag">過熱</span>改編</h3>
+  <ul>
+    <li><strong><span class="tag">餘燼刻印羽</span>・<span class="tag">炎之烙印</span>：</strong>由僅在<span class="tag">灼傷</span>觸發時賦予烙印，變更為<strong>直接火焰傷害也會賦予</strong>。烙印目標死亡時原對灼傷敵人賦予<span class="tag">點火</span>的效果，變更為對同一房間其他所有敵人造成 <strong><code>8d8</code> 火焰傷害</strong>與持續 <strong>6 秒</strong>的<span class="tag">灼傷</span>（每 2 秒 <code>3d6</code> 傷害）。</li>
+    <li><strong><span class="tag">過熱心石</span>・<span class="tag">過熱</span>：</strong>使用火焰能力獲得的<span class="tag">過熱</span>由 <span class="val-change">1 層 → 3 層</span> 提高，參戰時即獲得 <strong>5 層</strong>。每層火焰傷害增幅由 <span class="val-change">固定 +1 → +10%</span> 變更。由達滿層 10 層時全數消耗並造成 <code>4d6</code> 傷害，改為<strong>保留層數並於首次達滿層時造成 <code>8d8</code> 傷害</strong>；維持滿層期間套用<strong>行動速度 +25%、承受傷害 +15%</strong> 效果。</li>
+    <li><strong><span class="tag">灰燼殘影</span>：</strong>由<span class="tag">灼傷</span>觸發時需體質豁免（<code>DC 14</code>）失敗才賦予 6 秒火焰易傷，變更為<strong>無須豁免即賦予 8 秒火焰易傷</strong>。</li>
+    <li><strong><span class="tag">業報熔爐</span>：</strong>追加<strong>設施解除難度（DC）+6</strong> 效果；設施解除失敗時的火焰傷害與灼傷效果，變更為造成 <strong><code>4d8 + 魔王智力修正值</code> 火焰傷害</strong>並賦予<span class="tag">炎之烙印</span>。</li>
+    <li><strong><span class="tag">灰燼王座</span>：</strong>於原本魔王房交戰敵人的傷害與灼傷效果外，追加<strong>魔王權能傷害 +30%</strong> 效果；參戰瞬間立即觸發，並修正正確反映魔王智力修正值。</li>
+    <li><strong><span class="tag">不滅燈芯</span>：</strong>由每次觸發<span class="tag">灼傷</span>增加後續傷害骰，變更為我方對敵人賦予的<span class="tag">灼傷</span><strong>持續時間變為 5 倍、觸發間隔縮短 50%</strong>。</li>
+    <li><strong><span class="tag">犧牲之炎</span>：</strong>改善原本僅於<span class="tag">安息處</span>解體後在下場戰鬥提供基本攻擊次數 +1 的效果；今後獲得贈禮時立即就緒，並於下次入侵期間提供<strong>我方魔物基本攻擊次數 +1 與能力冷卻回復速度 +50%</strong>。</li>
+    <li><strong><span class="tag">塔妮亞的呼喚</span>・<span class="tag">點火</span>：</strong>目標魔物的力量與智力增幅由 <span class="val-change">+8 → +12</span> 調升。原本需命中灼傷敵人觸發的效果，變更為<strong>對敵人造成直接傷害即可獲得<span class="tag">點火</span>與 3 層<span class="tag">過熱</span></strong>。此外，<span class="tag">點火</span>由增加下次灼傷骰子後消耗，變更為<strong>6 秒內承受的灼傷傷害變為 2 倍</strong>。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="facility combat">
+  <h3>❄️ 梅莉艾爾 — 冰冷連動與生存效果改編</h3>
+  <ul>
+    <li><strong><span class="tag">深海法螺</span>：</strong>由每 2.4 秒賦予 1 層<span class="tag">惡寒</span>，變更為<strong>各敵人於入侵中首次參戰時</strong>賦予 <strong>2 秒<span class="tag">冰結</span></strong>與 <strong>4 層<span class="tag">惡寒</span></strong>；之後我方每次直接冰冷傷害再追加 1 層<span class="tag">惡寒</span>。</li>
+    <li><strong><span class="tag">惡寒</span>：</strong>每層原「先攻與敏捷豁免 -1、承受冰冷傷害 +1d4」變更為<strong>「承受冰冷傷害 +8%」</strong>。最大層數由 <span class="val-change">10 → 15</span> 提升，取代原有逐層衰減，改為再次賦予時刷新持續時間至 <strong>8 秒</strong>，到期時移除全部層數。</li>
+    <li><strong><span class="tag">滿潮珍珠</span>：</strong>由受到暴擊時回復已失 HP 30%，改為<strong>最大 HP +25%</strong>，且每次無我方陣亡贏得入侵便 <strong>+5%p 成長至最高 +50%</strong>；此外，每名我方在單次入侵中可抵擋致命傷害 1 次並以<strong>最大 HP 50% 狀態</strong>存活。</li>
+    <li><strong><span class="tag">深海泡沫</span>：</strong>原於首次行動前結束的最長 6 秒無敵，變更為<strong>行動中依然維持的 6 秒無敵</strong>；無敵結束後獲得持續 <strong>8 秒、相當於最大 HP 60% 的臨時 HP</strong>。</li>
+    <li><strong><span class="tag">霜之珠</span>：</strong>改編原本每次<span class="tag">凍傷</span>增加後續凍傷骰子的效果：我方造成冰冷傷害時，<strong>每顆現有霜珠額外造成 <code>1d8</code> 冰冷傷害</strong>並獲得 1 顆霜珠（以魔王基準每 1 秒觸發一次）；集滿 <strong>20 顆</strong>霜珠時全數消耗，對<strong>地牢內所有敵人造成 <code>20d8</code> 冰冷傷害</strong>。</li>
+    <li><strong><span class="tag">深海詛咒</span>：</strong>所選陷阱的冰冷傷害由 <span class="val-change"><code>4d8</code> → <code>8d8</code></span>、<span class="tag">束縛</span>持續時間由 <span class="val-change">4 秒 → 6 秒</span> 強化。維持既有感知修正值加成，且在同一入侵中每迎戰下一支敵軍隊伍便增加 <code>+2d8</code> 傷害，<strong>最高強化至 <code>16d8</code></strong>。</li>
+    <li><strong><span class="tag">梅莉艾爾的呼喚</span>：</strong>目標魔物的感知與魅力增幅由 <span class="val-change">+8 → +12</span> 調升；對同房間敵人賦予<span class="tag">惡寒</span>的週期由 <span class="val-change">8 秒 → 4 秒</span> 縮短並追加 <strong><code>4d8</code> 冰冷傷害</strong>，且於參戰同時即刻發動。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="system">
+  <h3>🛠️ 便利性與顯示改善</h3>
+  <ul>
+    <li>改善為顯示<strong>戰役</strong>標題的演出階段可點擊畫面跳過。</li>
+    <li>若與<strong>魔神</strong>已無進一步互動項目，變更為遭遇當下直接呈現<strong>魔神贈禮</strong>選擇清單。</li>
+    <li>於部件裝備畫面中央顯示目前所選部件的圖像。</li>
+    <li>執行魔物能力<span class="tag">繼承</span>時，若目標魔物已持有相同氣質或主部件，將停用該選項並說明原因。</li>
+    <li>於單位詳細資訊新增<strong>陷阱傷害抗性</strong>顯示，並整理詳細能力值的屬性傷害標記。</li>
+    <li>修正訓練與部件裝備畫面點擊小卡時詳細能力值區域位移，以及<strong>權能</strong>說明文字重疊的問題。</li>
+    <li>緩和權能<span class="tag">刃之地獄</span>過於刺眼的特效，並補完詳細能力值與提示文字的翻譯。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="fix">
+  <h3>🐛 錯誤修正與戰鬥穩定性改善</h3>
+  <ul>
+    <li>修正女神祝福<span class="tag">沉默祝福</span>的效果比標示次數更早消耗的問題。</li>
+    <li>修正完成選擇<strong>魔神贈禮</strong>套用對象後，選擇視窗發生錯誤的問題。</li>
+    <li>補強<strong>光環</strong>效果的結束與解除處理，並減少戰鬥中不必要的記憶體配置以提升穩定性。</li>
+  </ul>
+</section>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="v0-7-3" data-index="7" data-date="2026-11-09" data-cats="lord combat system fix">
+        <header class="ver-head" onclick="toggleCard('v0-7-3', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.7.3</span>
+              <span class="ver-build">Build 219</span>
+              <span class="badge badge-patch">調整與優化</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-11-09</span>
+              <button class="icon-btn read-btn" data-read-id="v0-7-3" onclick="toggleRead('v0-7-3')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/4134966ac9c3800f89f2d69bc9edf334" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-7-3')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">調整王雷進軍、自然贈禮強化、榮譽等級強化與死之糧等昇天效果；補完權能強化項目；緩和變種魔界任務；新增單位「查看所有能力值」介面與交易所貨幣提示。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <section class="sec" data-cat="lord">
+  <h3>👑 魔王昇天效果變更</h3>
+  <ul>
+    <li><strong><span class="tag">王雷進軍</span>：</strong>傷害量由原本的 <code>2d6 自然傷害</code> 變更為 <strong><code>2d6 + 魔王主要能力修正值</code> 雷電傷害</strong>。隨此變更，<span class="tag">雷霆巨神</span>與雷電傷害強化效果皆可正常套用，並同步修正發動延遲的問題。</li>
+    <li><strong><span class="tag">自然贈禮強化</span>：</strong>觸發條件由原本的「持有 10 個以上時，每階段傷害骰傷害 +8%」變更為「每持有 10 個<span class="tag">自然贈禮</span>，每階段傷害骰傷害 +8%」。（例：強化 1 階段基準下，持有 20 個時套用 +16%）</li>
+    <li><strong><span class="tag">榮譽等級強化</span>：</strong>除原本「每階段榮譽經驗值獲得量 +8%」之外，新增<strong>每通關 1 個關卡即提升<span class="tag">榮譽等級</span>上限 +1</strong> 的效果；並改善為在遊戲中同時顯示目前等級與上限。</li>
+    <li><strong><span class="tag">死之糧</span>：</strong>將原本「每次<span class="tag">深淵爆發</span>依昇天持有數回復 HP 20 並賦予臨時 HP 20」改編為對同一交戰中存活的我方賦予 1 層<strong>「傷害骰傷害與最大 HP +5%」</strong>效果（最高 20 層，每 12 秒減少 1 層）。隨此改編，該昇天由重複取得制變更為<strong>每輪迴限取得 1 次</strong>。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="combat lord">
+  <h3>⚔️ 戰鬥與權能改善</h3>
+  <ul>
+    <li><strong>權能強化補完與錯誤修正</strong>
+      <ul>
+        <li>補完各<strong>權能</strong>遺漏的強化選項。</li>
+        <li>修正部分<strong>權能</strong>的<strong>彈速</strong>、增益與<span class="tag">暈眩</span>持續時間強化未實際生效，或<strong>範圍</strong>強化重複套用的問題，並於提示框說明反映實際強化數值。</li>
+      </ul>
+    </li>
+    <li><strong><span class="tag">獨尊</span>：</strong>修正額外行動次數未能正常套用的問題。</li>
+    <li><strong>臨時 HP 判定修正：</strong>修正新獲得上限較低的<strong>臨時 HP</strong> 效果時，導致原本已持有較高數值的臨時 HP 被削減的問題。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="system">
+  <h3>🛠️ 任務與便利性改善</h3>
+  <ul>
+    <li><strong>緩和魔界任務與修正達成錯誤</strong>
+      <ul>
+        <li><strong>魔界任務</strong>中<span class="tag">變種</span>收集任務的達成需求由 <span class="val-change"><code>10 / 20 / 40 種</code> → <code>5 / 10 / 20 種</code></span> 放寬。</li>
+        <li>修正已解鎖魔王<strong>札莉亞</strong>、<strong>奧斯特亞</strong>、<strong>昆特莎</strong>卻未完成相關解鎖任務的問題。</li>
+      </ul>
+    </li>
+    <li><strong><span class="tag">命運分歧點</span>：</strong>修正同時獲得多個昇級禮包並選取<span class="tag">命運分歧點</span>時，後續開啟的禮包未能即時套用選項增加效果的問題。</li>
+    <li><strong>單位詳細畫面 — 新增「查看所有能力值」</strong>
+      <ul>
+        <li>於單位詳細畫面新增「查看所有能力值」功能，可一目了然檢視行動次數、傷害補正、抗性、貫穿等詳細屬性。</li>
+      </ul>
+    </li>
+    <li><strong>新增<span class="tag">交易所</span>貨幣提示框</strong>
+      <ul>
+        <li>在<span class="tag">交易所</span>點擊支付或獲得貨幣的圖示，即可檢視該貨幣的詳細說明。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="fix system">
+  <h3>🖥️ 顯示錯誤修正與穩定性改善</h3>
+  <ul>
+    <li>修正普通部件圖示殘留超越部件色彩、設施改造對象圖示錯誤以及<span class="tag">血之狂氣</span>說明顯示錯誤等問題。</li>
+    <li>最佳化魔王選擇與管理畫面的載入速度，以及戰鬥與 UI 的記憶體使用量，並改善資料儲存與應用程式關閉時的穩定性。</li>
+    <li>修正 iOS 環境下 Game Center 查詢失敗的例外處理與<span class="tag">避雷劍</span>載入錯誤，並更新應用程式內購系統。</li>
+  </ul>
+</section>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="v0-7-2-217" data-index="8" data-date="2026-11-07" data-cats="combat lord fix">
+        <header class="ver-head" onclick="toggleCard('v0-7-2-217', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.7.2</span>
+              <span class="ver-build">Build 217</span>
+              <span class="badge badge-hotfix">熱修調整</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-11-07</span>
+              <button class="icon-btn read-btn" data-read-id="v0-7-2-217" onclick="toggleRead('v0-7-2-217')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/4114966ac9c380e5a388f8188146b1e0" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-7-2-217')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">改編女神祝福［安息祝福］與昇天［生存訓練］、緩和奧斯特亞［遺骨］衰減速度、調整隊伍移動速度與不死狀態判定，並修正敵人無法死亡的錯誤。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <section class="sec" data-cat="combat lord">
+  <h3>🔄 變更與改善事項</h3>
+  <ul>
+    <li><strong>女神祝福：<span class="tag">安息祝福</span>效果改編</strong>
+      <ul>
+        <li><span class="tag">安息祝福</span>的效果由「限制下次交戰主行動 1 次」變更為<strong>「週期性消耗我方 1 次行動機會」</strong>。（同步解決原本因<span class="tag">安息祝福</span>導致完全無法執行<strong>主行動</strong>的問題。）</li>
+      </ul>
+    </li>
+    <li><strong>魔王昇天與資源平衡調整</strong>
+      <ul>
+        <li><strong><span class="tag">生存訓練</span>：</strong>HP 回復觸發條件由「行動結束時」變更為<strong>「週期性回復」</strong>。</li>
+        <li><strong>奧斯特亞（<span class="tag">遺骨</span>）：</strong>緩和計算<span class="tag">遺骨</span>減少間隔時套用的層數基準，持有大量<span class="tag">遺骨</span>時的減少速度將比以往更加平緩。</li>
+      </ul>
+    </li>
+    <li><strong>戰鬥與移動規則調整</strong>
+      <ul>
+        <li><strong>隊伍移動速度：</strong>變更為以隊伍中所有存活成員的<strong>移動速度平均值</strong>計算。</li>
+        <li><strong>不死狀態判定：</strong>變更為即使重複賦予<span class="tag">不死之軀</span>等不死系列狀態，也不再延長首次觸發所決定的結束與死亡時機。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="fix">
+  <h3>🐛 錯誤修正</h3>
+  <ul>
+    <li>改善<strong>反應行動</strong>的可用次數與<strong>冷卻時間</strong>於非交戰時也能正常刷新，並修正因<span class="tag">怪獸脊椎</span>或<span class="tag">不死之軀</span>效果導致敵人無法死亡的錯誤。</li>
+    <li>全面更新部分尚未反映即時戰鬥改編內容的提示框與說明文字。</li>
+  </ul>
+</section>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="v0-7-2-216" data-index="9" data-date="2026-11-06" data-cats="combat monster lord facility system fix">
+        <header class="ver-head" onclick="toggleCard('v0-7-2-216', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.7.2</span>
+              <span class="ver-build">Build 216</span>
+              <span class="badge badge-major">即時戰鬥改版</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-11-06</span>
+              <button class="icon-btn read-btn" data-read-id="v0-7-2-216" onclick="toggleRead('v0-7-2-216')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/4104966ac9c380cb843fc183f5c30e61" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-7-2-216')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">戰鬥系統全面改編為即時行動準備與冷卻制！同步大幅重製狀態效果、魔物與超越係數、6 位魔王昇天、魔王特性、廣域設施敵我判定、遺物，並新增［次元保管庫］與購買／雲端存檔保護。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <div class="callout callout-info">
+  <div class="callout-title">💡 關於全面改編為即時戰鬥系統</div>
+  <p>透過本次更新，戰鬥將全面改編為以各單位獨立的<strong>行動準備</strong>與<strong>冷卻時間</strong>運作的即時制方式。伴隨此變革，狀態效果、魔物與部件、魔王昇天與特性、遺物及設施的運作皆進行了大幅調整，同時也新增了<span class="tag">次元保管庫</span>等多項便利性改善，以及購買與雲端存檔保護機制。</p>
+</div>
+
+<section class="sec" data-cat="combat">
+  <h3>⚔️ 戰鬥系統改編與修正</h3>
+  <h4>🔄 即時戰鬥與行動機制改編</h4>
+  <ul>
+    <li><strong>導入單位獨立即時行動循環</strong>
+      <ul>
+        <li>戰鬥方式改編為各單位獨立經歷<strong>［參戰 → 行動準備 → 執行行動 → 冷卻］</strong>的階段循環。</li>
+        <li>單位的<strong>先攻值（Initiative）</strong>將反映在參戰準備時間與行動準備時間上。</li>
+      </ul>
+    </li>
+    <li><strong>行動次數充能與冷卻時間</strong>
+      <ul>
+        <li>即使將可用行動次數全部耗盡，只要<strong>冷卻時間</strong>結束即可再次行動。使用 1 次行動後會立即開始充能，充能完成時該行動的使用次數將恢復至上限。</li>
+        <li>移動期間行動的<strong>冷卻時間</strong>也會持續進行，戰鬥途中其他隊伍可中途合流（新合流的單位須經過參戰準備）。</li>
+      </ul>
+    </li>
+    <li><strong>交戰流程與狀態條改善</strong>
+      <ul>
+        <li><strong>交戰</strong>變更為持續至其中一方陣營全滅為止。</li>
+        <li>調整為行動演出結束後才開始準備下一次行動，並新增能直觀查看單位<strong>參戰、準備、冷卻</strong>狀態的進度條。</li>
+      </ul>
+    </li>
+    <li><strong>傷害、治療、暴擊判定改善與戰鬥錯誤修正</strong>
+      <ul>
+        <li>修正保護類<strong>反應行動（Reaction）</strong>的減傷效果誤套用於其他對象的問題。</li>
+        <li>改善包含<strong>再生</strong>與週期回復在內的所有治療效果，確保皆正確套用<strong>受治療量</strong>加成。</li>
+        <li>補強無<strong>命中檢定</strong>傷害及持續傷害的<strong>暴擊</strong>、暴擊防禦與致命傷存活判定，並修正僅限特定屬性的暴擊被套用到其他屬性傷害的問題。</li>
+        <li>修正處於<strong>恐懼</strong>狀態的入侵者（勇者）朝入口方向撤退的傾向，並移除<strong>包圍系統</strong>（包圍中／被包圍狀態）及相關處理。</li>
+        <li>修正非戰鬥中仍會週期性觸發戰鬥結束處理的問題。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="combat">
+  <h3>⚡ 狀態效果（增益／減益）</h3>
+  <h4>🔄 狀態效果共通規則改善</h4>
+  <ul>
+    <li>將多項狀態效果的<strong>持續時間</strong>與觸發週期調整為即時（秒）基準，並讓提示框中顯示的持續時間、週期與層數與實際效果一致。</li>
+    <li>修正同一施法者以相同能力再次賦予<strong>獨立層數</strong>型效果時，能正確刷新既有效果的持續時間與威力（修正覆蓋型效果重新賦予時未刷新持續時間的問題）。</li>
+    <li>修正狀態<strong>解除</strong>與減層效果，使其能正常套用於共享同一原型的專屬狀態。</li>
+    <li>調整狀態結束時機與週期觸發順序，修正最後一次週期效果遺漏或結束後多觸發一次的問題；此外，<strong>獨立層數</strong>型效果亦開始套用<strong>最大層數</strong>上限。</li>
+  </ul>
+
+  <h4>🛠️ 個別狀態效果變更與修正</h4>
+  <ul>
+    <li><strong><span class="tag">睡眠</span>與屬性反應狀態：</strong>修正<span class="tag">睡眠</span>於實際受到傷害時才會解除。<span class="tag">深淵之霧</span>、<span class="tag">水膜之膚</span>、<span class="tag">絕頂</span>等效果亦改善為依實際承受的傷害屬性觸發反應。</li>
+    <li><strong><span class="tag">侵蝕</span>：</strong>每 4 秒進行一次<strong>感知豁免</strong>，失敗時依層數造成<strong>精神傷害</strong>。達 <strong>5 層以上</strong>時，不論豁免成功與否，皆在不消耗層數的情況下額外造成<strong>死靈傷害</strong>並賦予<span class="tag">恐懼</span>。</li>
+    <li><strong><span class="tag">崩壞</span>：</strong>調整最大 HP 減少與每 4 秒一次的即死判定。當目前 HP 低於因<span class="tag">崩壞</span>而減少的最大 HP 總量時即刻死亡。</li>
+    <li><strong><span class="tag">開花</span>／<span class="tag">膿液</span>：</strong><span class="tag">開花</span>的回復與<span class="tag">盛開</span>判定調整為 <strong>2 秒</strong>週期；<span class="tag">膿液</span>的層數消耗、回復與獲得<span class="tag">變異</span>調整為 <strong>8 秒</strong>週期。</li>
+    <li><strong><span class="tag">勇猛</span>：</strong>變更為於<strong>前衛</strong>首次獲得時，以及之後每 <strong>8 秒</strong>依層數比例賦予<strong>臨時 HP</strong>（並修正雷電傷害來源套用錯誤的問題）。</li>
+    <li><strong><span class="tag">世界樹的祝福</span>：</strong>修正每次重新計算能力值時都會重新擲骰效果數值的問題。</li>
+    <li><strong><span class="tag">深海泡沫</span>：</strong>從首次參戰起賦予最長 <strong>6 秒</strong>無敵；若在此之前執行首次行動，則於行動前即刻消耗。</li>
+    <li><strong><span class="tag">骨盾</span>／<span class="tag">鐵甲殼</span>：</strong><span class="tag">骨盾</span>的最大層數調整為 <strong>4</strong>，<span class="tag">鐵甲殼</span>的最大層數調整為 <strong>1</strong>。</li>
+    <li><strong><span class="tag">死亡印記</span>：</strong>修正對帶有印記的對象發動攻擊時必定命中。</li>
+    <li><strong><span class="tag">靈體化</span>：</strong>修正為僅減半非魔法的<strong>物理傷害</strong>（修正同時承受其他屬性傷害時也被減傷的問題）。</li>
+    <li><strong><span class="tag">魔晶石</span>／<span class="tag">血爪</span>：</strong><span class="tag">魔晶石</span>修正為實際受到物理傷害時才減層；<span class="tag">血爪</span>修正為實際造成物理傷害時才回復 HP。</li>
+    <li><strong><span class="tag">漲潮</span>：</strong>修正為實際受到暴擊傷害後僅消耗 1 次，並處理回復及對攻擊者賦予惡寒。</li>
+    <li><strong><span class="tag">靜電</span>／<span class="tag">超新星</span>：</strong><span class="tag">靜電</span>的雷電額外受傷量修正為固定數值；<span class="tag">超新星</span>的光輝傷害加成修正為額外 <code>d4</code> 骰子。</li>
+    <li><strong>其他狀態修正：</strong>
+      <ul>
+        <li>戰術<span class="tag">增幅</span>、<span class="tag">君主庇護</span>、<span class="tag">壓制之鎖</span>等專屬效果的持續時間與說明皆依實際效果調整。</li>
+        <li>修正<span class="tag">不死之韌</span>發動後無條件消失的問題，以及<span class="tag">隱秘接近</span>遺漏<strong>攻擊優勢</strong>的問題。</li>
+        <li>修正<span class="tag">蛇頭</span>與<span class="tag">溶解</span>層數減少後，能力值會立即更新。</li>
+        <li>修正<span class="tag">魔王復活</span>能正常套用無敵效果。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="monster combat">
+  <h3>👾 魔物、超越與勇者平衡調整</h3>
+  <h4>🛠️ 魔物與部件能力變更</h4>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:32%">對象／部件／能力</th><th>變更與修正內容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>鷹身女妖 — <span class="tag">迴避機動</span></strong></td><td>變更為迴避近戰攻擊。</td></tr>
+        <tr><td><strong>沙蟲 — <span class="tag">女王之鱗</span></strong></td><td>修正為實際受擊前瞬間觸發反應，減免該遠程攻擊 50% 傷害並對攻擊者賦予<span class="tag">致盲</span>。</td></tr>
+        <tr><td><strong>見習劍士 — <span class="tag">初次防禦</span></strong></td><td>修正為實際受到傷害前瞬間套用減傷。</td></tr>
+        <tr><td><strong>骷髏法師 — <span class="tag">魔法抗性</span></strong></td><td>每 8 秒對自身賦予持續 8 秒的<span class="tag">魔法抵抗</span>。</td></tr>
+        <tr><td><strong>骷髏法師（超越） — <span class="tag">對魔法帷幕</span></strong></td><td>每 12 秒對地牢內所有我方賦予持續 12 秒的<span class="tag">魔法抵抗</span>。</td></tr>
+        <tr><td><strong>夜行者 — <span class="tag">深淵之霧</span></strong></td><td>修正為同時獲得霧與專屬<span class="tag">隱形</span>；若因<strong>光輝傷害</strong>解除霧氣，同時賦予的隱形也會一併解除。</td></tr>
+        <tr><td><strong>鳳凰 — <span class="tag">不死鳥之翼</span></strong></td><td>若無處於<span class="tag">灼傷</span>狀態的敵人則維持待發狀態，實際發動後才開始計算冷卻。</td></tr>
+        <tr><td><strong>屍體收割者 — <span class="tag">肉體核心</span>／<span class="tag">完美骨架</span></strong></td><td><span class="tag">肉體核心</span>的發動週期調整為 <strong>3 秒</strong>，<span class="tag">完美骨架</span>的體質豁免難度調整為 <code>DC 17</code>。</td></tr>
+        <tr><td><strong>九頭蛇 — <span class="tag">多頭再生力</span></strong></td><td>每 4 秒回復<span class="tag">蛇頭</span>至最多 9 層，且每 1 層<span class="tag">蛇頭</span>使<strong>自然傷害</strong>提高 <strong>6%</strong>。</td></tr>
+        <tr><td><strong>斯芬克斯 — <span class="tag">斯芬克斯之謎</span></strong></td><td>由反應行動變更為週期性觸發的<strong>持續效果</strong>。</td></tr>
+        <tr><td><strong>雞蛇 — <span class="tag">石化視線</span>／<span class="tag">石化皮膚</span></strong></td><td>將<span class="tag">石化視線</span>由反應行動改為<strong>持續效果</strong>，<span class="tag">石化進程</span>持續時間調整為 <strong>8 秒</strong>；並修正<span class="tag">石化皮膚</span>的反應效果套用於正確對象。</td></tr>
+        <tr><td><strong>沉默使徒 — <span class="tag">真正沉默</span></strong></td><td>修正反應效果套用於正確對象。</td></tr>
+        <tr><td><strong>奧斯特亞 — <span class="tag">骨架強化</span></strong></td><td>改善我方目標指定方式與發動週期。</td></tr>
+        <tr><td><strong><span class="tag">暗之箭</span>／<span class="tag">不協和音</span></strong></td><td>射程調整為 <strong>1</strong>。</td></tr>
+        <tr><td><strong>無限關卡 — <span class="tag">魔物獵人・貝拉</span></strong></td><td>弩箭依目標最大 HP 比例造成的額外傷害調整為<strong>普通 1%／菁英 2%</strong>。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul>
+    <li><strong>魔物、部件與氣質的細節運作修正</strong>
+      <ul>
+        <li><strong>骷髏領主</strong>修正為入侵開始時若配置在<strong>前衛</strong>便獲得<span class="tag">君主陣形</span>，並調整防禦等級（AC）加成與每 10 秒賦予的臨時 HP 效果。</li>
+        <li><span class="tag">水膜之膚</span>變更為週期性回復 HP，且實際受到<strong>火焰傷害</strong>後會於一定時間內失效。</li>
+        <li>巫妖女王的<span class="tag">真言術：死</span>修正為使用正式即死判定，且僅針對實際擊殺成功的目標處理回復與獲得<span class="tag">靈魂</span>。</li>
+        <li>超越體的<span class="tag">萬心洞察</span>修正為先對後衛敵人造成<strong>精神傷害</strong>，再減少豁免失敗者的基本攻擊次數。</li>
+        <li><span class="tag">追蹤與奇襲</span>的週期效果新增依 <code>2d6 + 敏捷修正值</code> 計算的物理傷害。</li>
+        <li><span class="tag">大氣形態</span>的抗性屬性變更為<strong>雷電</strong>，並移除誤植的自然抗性。</li>
+        <li>氣質<span class="tag">再生黏膜</span>的回復量修正為套用<strong>體質</strong>修正值係數。</li>
+        <li>消耗<span class="tag">埋伏</span>與<span class="tag">花瓣</span>的防禦效果修正為以實際是否受擊為基準處理；對燃燒敵人死亡做出反應的效果，也修正為確認死亡目標自身是否處於發火狀態。</li>
+        <li>法術複製修正為選擇敵人作為額外目標，若無額外目標則不消耗<strong>反應行動</strong>。</li>
+        <li><span class="tag">獅王咆哮</span>與<span class="tag">欲裂之心</span>的額外行動效果配合最大行動次數增加機制進行調整。</li>
+        <li>氣質<span class="tag">時間支配者</span>變更為交戰中每 10 秒增加 1 次<strong>主行動</strong>。</li>
+        <li>氣質<span class="tag">絕對感覺</span>僅對準備好的第 1 次攻擊檢定套用必定命中與暴擊，使用起經過 12 秒重新充能。</li>
+        <li>氣質<span class="tag">幸運氣息</span>的大失敗骰子反轉新增觸發後 <strong>3 秒</strong>的冷卻時間。</li>
+        <li><span class="tag">君主之盾</span>變更為參戰時及交戰中每 8 秒判定一次<span class="tag">挑釁</span>，並修正挑釁難度（DC）重複累積魅力修正值的問題。</li>
+        <li>芬里爾的<span class="tag">終末咆哮</span>變更為各層獨立管理持續時間，滿層時再次賦予將刷新最舊的一層。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4>🌟 超越魔物的係數與運作調整</h4>
+  <p>超越魔物的傷害、治療、減傷與臨時 HP 所套用的能力值修正值係數調整如下：</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:36%">超越能力</th><th>套用係數（依能力值修正值基準）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>殭屍 — <span class="tag">亡者束縛</span>／<span class="tag">疫病噴發</span></strong></td><td><span class="tag">亡者束縛</span>傷害 <code>力量 ×2</code> ／ <span class="tag">疫病噴發</span>傷害 <code>體質 ×0.5</code></td></tr>
+        <tr><td><strong>骷髏 — <span class="tag">白骨前衛</span>／<span class="tag">白骨盾擊</span></strong></td><td><span class="tag">白骨前衛</span>減傷 <code>敏捷 ×0.5</code> ／ <span class="tag">白骨盾擊</span>傷害 <code>敏捷 ×2</code></td></tr>
+        <tr><td><strong>骷髏法師 — <span class="tag">墓地之手</span>／<span class="tag">靈魂安息處</span>／<span class="tag">亡者怨念</span></strong></td><td><span class="tag">墓地之手</span>傷害 <code>智力 ×2</code> ／ <span class="tag">靈魂安息處</span>臨時 HP <code>智力 ×1</code> ／ <span class="tag">亡者怨念</span>傷害 <code>智力 ×0.25</code></td></tr>
+        <tr><td><strong>史萊姆 — <span class="tag">溶蝕萬物之液</span>／<span class="tag">酸液炸裂</span></strong></td><td><span class="tag">溶蝕萬物之液</span>傷害 <code>體質 ×2</code> ／ <span class="tag">酸液炸裂</span>傷害 <code>體質 ×1</code>（反擊範圍修正為攻擊者所在的橫排）</td></tr>
+        <tr><td><strong>下級水元素 — <span class="tag">深海束縛</span>／<span class="tag">水膜迴廊</span>／<span class="tag">生命之波</span></strong></td><td><span class="tag">深海束縛</span>基礎傷害 <code>智力 ×2</code>、無法移動目標額外傷害 <code>智力 ×1</code> ／ <span class="tag">水膜迴廊</span>回復 <code>智力 ×1</code> ／ <span class="tag">生命之波</span>目標回復 <code>智力 ×1</code>、全體額外回復 <code>智力 ×0.5</code></td></tr>
+        <tr><td><strong>下級火元素 — <span class="tag">灼熱貫穿</span>／<span class="tag">爆炎之盾</span></strong></td><td><span class="tag">灼熱貫穿</span>基礎傷害 <code>力量 ×2</code>、燃燒目標額外傷害 <code>力量 ×1</code> ／ <span class="tag">爆炎之盾</span>減傷 <code>體質 ×0.5</code>、反擊傷害 <code>力量 ×0.5</code></td></tr>
+        <tr><td><strong>下級風元素 — <span class="tag">暴風一擊</span>／<span class="tag">風之披風</span>／<span class="tag">雷鳴逆流</span></strong></td><td><span class="tag">暴風一擊</span>直接傷害 <code>敏捷 ×2</code>、後衛額外傷害 <code>感知 ×1</code> ／ <span class="tag">風之披風</span>臨時 HP <code>敏捷 ×1</code> ／ <span class="tag">雷鳴逆流</span>傷害 <code>敏捷 ×0.5</code></td></tr>
+        <tr><td><strong>拉塔托斯克 — <span class="tag">橡果豪雨</span>／<span class="tag">銳敏感覺</span></strong></td><td><span class="tag">橡果豪雨</span>傷害 <code>敏捷 ×2</code> ／ <span class="tag">銳敏感覺</span>修正為計算先攻比例額外傷害時僅參照自身修正值</td></tr>
+        <tr><td><strong>海豹人 — <span class="tag">冬海之歌</span></strong></td><td>傷害 <code>感知 ×2</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>⚔️ 無限關卡（<span class="tag">永恆之戰</span>）勇者能力調整</h4>
+  <ul>
+    <li><strong><span class="tag">後方警戒</span>：</strong>後衛優先射擊套用<strong>敏捷命中檢定</strong>。</li>
+    <li><strong><span class="tag">無盡之舞</span>／<span class="tag">反擊封鎖</span>：</strong>修正<span class="tag">無盡之舞</span>的魅惑光環依各目標獨立維持與重判；<span class="tag">反擊封鎖</span>修正為針對前衛 1 名敵人運作。</li>
+    <li><strong><span class="tag">不枯草原</span>：</strong>移除首次行動前的減傷，並修正為週期回復與臨時 HP 套用於同一房間的所有友軍。</li>
+    <li><strong><span class="tag">黎明守護</span>／<span class="tag">防奇襲陣形</span>：</strong>修正為以主行動消耗保護效果後，自該行動結束起開始重新充能。</li>
+    <li><strong><span class="tag">無盡祈禱</span>：</strong>修正為治療同一房間內 HP 比例最低的友軍（回復與臨時 HP 週期分開處理，包含其他隊伍的友軍或非交戰對象）。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="lord">
+  <h3>👑 魔王昇天、資源與魔王特性</h3>
+  <h4>✨ 魔王昇天與專屬資源</h4>
+  <ul>
+    <li><strong>調整昇天／昇級出現權重與防重複</strong>
+      <ul>
+        <li>將新<strong>權能</strong>與<strong>權能強化</strong>設為較低階效果，使其在<strong>魔王昇天</strong>與<strong>昇級</strong>選項中更頻繁出現。</li>
+        <li>修正已無可選強化項目的權能仍出現在候選名單的問題，以及因取得順序不同導致互斥昇天被同時選取的問題。</li>
+      </ul>
+    </li>
+    <li><strong>奧斯特亞（<span class="tag">遺骨</span>相關）</strong>
+      <ul>
+        <li><span class="tag">遺骨</span>變更為入侵期間隨時間經過逐個減少；持有量越多減少間隔越短，獲得新遺骨時不會重置減少進度。</li>
+        <li><span class="tag">遺骨回收</span>每 1 個遺骨提供的最大 HP 與臨時 HP 獲得量增幅由 <span class="val-change">5% → 6%</span> 上修。</li>
+        <li><span class="tag">遺骨壁壘</span>修正為即使遺骨增減重疊或同瞬間多次獲得遺骨，每次獲得對應的回復與臨時 HP 皆不會遺漏。</li>
+      </ul>
+    </li>
+    <li><strong>奧拉（<span class="tag">自然贈禮</span>相關）＆ 昆特莎（<span class="tag">元素結晶</span>相關）</strong>
+      <ul>
+        <li><span class="tag">自然贈禮</span>與<span class="tag">元素結晶</span>變更為推進關卡時，會<strong>保護本輪最高持有量的一半</strong>（奇數無條件進位，元素結晶依各屬性分別計算）。</li>
+        <li>持有<span class="tag">自然聖物箱</span>時，開始新輪迴將發放 <strong>2 個<span class="tag">自然贈禮</span></strong>（接關時不重複發放）。</li>
+        <li><span class="tag">儲備加護</span>變更為每持有 2 個<span class="tag">自然贈禮</span>便獲得防禦等級（AC）與全豁免加成。</li>
+        <li><span class="tag">完美盛開</span>的最大 HP 提升修正為正常套用百分比加成。</li>
+        <li>將<span class="tag">光之結實</span>與<span class="tag">大地加護</span>的自然贈禮門檻調降至 <strong>3 個</strong>，<span class="tag">自然贈禮強化</span>的門檻調降至 <strong>10 個</strong>。</li>
+        <li>修正非戰鬥節點的<span class="tag">自然贈禮</span>額外獲得效果亦會加算至<span class="tag">安息處</span>的基礎獲得量。</li>
+        <li><span class="tag">太陽庭園</span>的發動週期調整為 <strong>8 秒</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>札莉亞（<span class="tag">狂氣</span>相關）</strong>
+      <ul>
+        <li><span class="tag">沸騰執念</span>變更為推進關卡時返還部分消耗的<span class="tag">狂氣</span>（相關昇天參照的狂氣消耗量以返還前數量計算）。</li>
+      </ul>
+    </li>
+    <li><strong>德斯波尼亞（深淵、死靈、侵蝕相關）</strong>
+      <ul>
+        <li><span class="tag">死靈波動</span>變更為每 6 秒對地牢內所有交戰中的敵人賦予 <strong>2 層<span class="tag">侵蝕</span></strong>。</li>
+        <li><span class="tag">深淵爆發</span>的敵人死亡連鎖觸發改為<strong>地牢共用充能制</strong>：處於<span class="tag">侵蝕</span>狀態的敵人於交戰中死亡時，消耗 1 次充能引發 50% 傷害的爆炸（基礎充能 1 次，首次消耗 8 秒後回復至上限；追加消耗剩餘充能不延後回復時間）。<span class="tag">死亡連鎖</span>可增加充能上限，且我方死亡觸發時不消耗充能。</li>
+        <li>敵人死亡引發的<span class="tag">深淵爆發</span>修正為參照魔王的死靈傷害加成；<span class="tag">爆發性侵蝕</span>的強化判定亦同時套用於單次爆發與向相鄰區域轉移。</li>
+        <li><span class="tag">死亡與愉悅</span>的額外行動賦予，改為對各目標套用 <strong>8 秒</strong>冷卻時間。</li>
+      </ul>
+    </li>
+    <li><strong>蕾雅（<span class="tag">榮譽等級</span>、<span class="tag">勇猛</span>相關）</strong>
+      <ul>
+        <li><span class="tag">榮譽等級</span>調整為自 1 級開始，依序累積各等級所需經驗值；並修正為魔王本身亦套用榮譽能力值、經驗值獲得與<span class="tag">勇猛</span>效果。</li>
+        <li><span class="tag">榮譽之勇猛</span>變更為每 8 秒以榮譽等級為上限，補充最多 2 層<span class="tag">勇猛</span>。</li>
+        <li><span class="tag">王雷進軍</span>的發動週期調整為 <strong>8 秒</strong>。</li>
+        <li>修正<span class="tag">勇猛之冠</span>與<span class="tag">雷霆巨神</span>的額外傷害、傷害骰與抗性誤套用自然屬性的問題，統一改為<strong>雷電屬性</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>共通昇天</strong>
+      <ul>
+        <li><span class="tag">生存訓練</span>變更為我方每次完成行動時回復 HP。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4>🔥 魔王特性調整與修正</h4>
+  <ul>
+    <li><strong><span class="tag">孤獨掠食者</span>／<span class="tag">過載連鎖</span>／<span class="tag">狂亂餘勢</span>：</strong>修正各等級數值未反映於實際效果的問題。</li>
+    <li><strong><span class="tag">君主餘裕</span>：</strong>變更為魔王隊伍開始交戰時，以及之後交戰中每 <strong>8 秒</strong>獲得臨時 HP。</li>
+    <li><strong><span class="tag">堅固陷阱</span>／<span class="tag">巧妙設計</span>／<span class="tag">麻醉針</span>：</strong>
+      <ul>
+        <li><span class="tag">堅固陷阱</span>修正為僅強化<strong>陷阱</strong>耐久度，並每 <strong>12 秒回復 1 點耐久度</strong>。</li>
+        <li><span class="tag">巧妙設計</span>修正為僅套用於<strong>陷阱</strong>；陷阱解除失敗時，該陷阱的解除難度（DC）於 <strong>6 秒內提高 5 點</strong>。</li>
+        <li><span class="tag">麻醉針</span>修正為陷阱實際造成傷害時才賦予<span class="tag">鈍化</span>，並補強依特性等級計算的鈍化率與持續傷害判定。</li>
+      </ul>
+    </li>
+    <li><strong><span class="tag">招架與反擊</span>：</strong>變更為閃避近戰攻擊的我方魔物回復 1 次已消耗的基本攻擊（各魔物冷卻 6 秒，僅在有次數可回復時才進入冷卻）。</li>
+    <li><strong><span class="tag">嗜血渴望</span>：</strong>變更為我方魔物以近戰物理傷害擊殺敵人時，回復 HP 並獲得持續 <strong>12 秒的防禦等級（AC）提升</strong>。</li>
+    <li><strong><span class="tag">法師殺手</span>：</strong>修正為對交戰中敵人的支援法術也會反應。體質豁免失敗時取消施法中的法術並賦予<span class="tag">沉默</span>（依等級持續：<strong>3 秒／6 秒／9 秒</strong>）。</li>
+    <li><strong><span class="tag">君主庇護</span>：</strong>以權能擊殺敵人所賦予的豁免加成持續時間調整為 <strong>6 秒</strong>。</li>
+    <li><strong>其他特性整理：</strong>修正<span class="tag">消滅之力</span>的即死門檻降低效果以敵人是否為頭目判定；配合移除包圍系統，將<span class="tag">最後堡壘</span>自新取得候選與圖鑑中移除，並修正出現權重為 0 的特性仍出現在選項的問題。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="facility">
+  <h3>🏰 陷阱、設施與遺物</h3>
+  <h4>🪤 陷阱與設施調整</h4>
+  <ul>
+    <li><strong>改善廣域陷阱／設備的敵我識別</strong>
+      <ul>
+        <li>修正相鄰區域、橫排、縱列、十字範圍的設施會誤傷我方的判定，下列設施的攻擊對象全面<strong>限定為僅限敵人</strong>：</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:28%">效果範圍</th><th>對象設施</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>相鄰區域各敵軍隊伍</strong></td><td><span class="tag">腐敗孢子群</span>、<span class="tag">不穩定特斯拉線圈</span>、<span class="tag">疫病帷幕</span></td></tr>
+        <tr><td><strong>縱列敵人</strong></td><td><span class="tag">巨神兵鐵拳</span>、<span class="tag">絕對零度符文</span>、<span class="tag">腐蝕瀑布</span>、<span class="tag">極寒霜柱</span>、<span class="tag">猛毒豪雨</span></td></tr>
+        <tr><td><strong>橫排敵人</strong></td><td><span class="tag">秘術貫穿砲</span>、<span class="tag">猛毒急流</span>、<span class="tag">審判方尖碑</span>、<span class="tag">龍之吐息</span>、<span class="tag">力場破碎機</span>、<span class="tag">轟鳴共鳴塔</span></td></tr>
+        <tr><td><strong>十字範圍敵人</strong></td><td><span class="tag">軌道轟炸引導裝置</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul>
+    <li><strong>個別設施平衡與運作修正</strong>
+      <ul>
+        <li><strong><span class="tag">軌道轟炸引導裝置</span>：</strong>傷害骰由 <span class="val-change"><code>6d10</code> → <code>4d10</code></span> 調整。</li>
+        <li><strong><span class="tag">龍之吐息</span>：</strong>變更為 <strong>2 秒內每 0.5 秒釋放 <code>1d8</code> 傷害</strong>。每次釋放皆重新判定目標，追加觸發不會覆蓋既有釋放（設施被破壞時中斷剩餘釋放）。</li>
+        <li><strong><span class="tag">戰神鍛造廠</span>：</strong>修正為對十字範圍內我方套用力量基準物理傷害加成與暴擊需求值降低。</li>
+        <li><strong><span class="tag">長槍通道</span>：</strong>將<span class="tag">反擊</span>的賦予對象改為<strong>前衛</strong>我方，並修正為執行 1 次反擊後即消耗狀態。</li>
+        <li><strong>絕對零度與風暴系列設施：</strong>修正絕對零度系列不再對我方入場產生反應，且<span class="tag">深度凍傷</span>修正為對力量／敏捷豁免賦予<strong>劣勢</strong>；風暴系列設施的<span class="tag">潮濕</span>額外受傷修正為<strong>雷電屬性</strong>。</li>
+        <li><strong>其他設施修正：</strong><span class="tag">腐蝕瀑布</span>的防禦力降低套用專屬狀態；修正<span class="tag">深淵之顎</span>（<span class="tag">深淵之重</span>）移動速度減幅計算；修正<span class="tag">暗影低語</span>對房間內敵軍隊伍正確處理豁免與傷害；修正陷阱改造前綴傷害遵循設施實際傷害計算。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4>🏺 遺物平衡與運作調整</h4>
+  <ul>
+    <li><strong><span class="tag">從者腳鐐</span>：</strong>支配力消耗減少範圍調整為 <strong>0.5 ～ 1.0</strong>。</li>
+    <li><strong><span class="tag">迴響之魂</span>：</strong>修正為每次交戰首次使用的<strong>反應行動</strong>，在既有可用次數上額外增加 <strong>1 ～ 2 次</strong>。</li>
+    <li><strong><span class="tag">百戰勳章</span>：</strong>修正攻擊比自身高 2 等級以上敵人時的攻擊檢定加成能正常套用。</li>
+    <li><strong><span class="tag">獅王之冠</span>：</strong>修正為僅在<span class="tag">勇猛</span>達滿層時，攻擊命中才不消耗<span class="tag">勇猛</span>。</li>
+    <li><strong><span class="tag">疫病炸彈</span>：</strong>補上原本遺漏的<strong>敏捷豁免</strong>（失敗造成死靈傷害並賦予<span class="tag">侵蝕</span>，成功則傷害減半）。</li>
+    <li><strong><span class="tag">苦痛殘響</span>：</strong>修正為無<span class="tag">侵蝕</span>狀態敵人時維持待發狀態，實際發動後再重新準備。</li>
+    <li><strong><span class="tag">赤紅屠殺者面具</span>：</strong>變更為交戰中每 <strong>12 秒賦予<span class="tag">恐懼</span></strong>。</li>
+    <li><strong><span class="tag">永動之心</span>：</strong>變更為不論是否處於戰鬥中，每 <strong>8 秒</strong>依我方單位已損失 HP 比例回復生命。</li>
+    <li><strong><span class="tag">鐵甲殼</span>／<span class="tag">寢宮面紗</span>／<span class="tag">灰燼王座</span>：</strong><span class="tag">鐵甲殼</span>改為每 <strong>10 秒</strong>賦予；<span class="tag">寢宮面紗</span>改為敵人參戰時必定賦予 1 次<span class="tag">魅惑</span>；<span class="tag">灰燼王座</span>改為每 <strong>10 秒</strong>對魔王房內交戰中的敵人造成傷害並賦予<span class="tag">灼傷</span>。</li>
+    <li><strong><span class="tag">梅莉艾爾的呼喚</span>：</strong>召喚出的眷屬變更為交戰中每 <strong>8 秒</strong>對同房間敵人賦予 <strong>2 層<span class="tag">惡寒</span></strong>。</li>
+    <li><strong><span class="tag">埃癸斯之盾</span>：</strong>設施被破壞時的石化豁免難度調整為 <code>DC 12</code>。</li>
+    <li><strong>更新遺物提示框與圖鑑：</strong>調整<span class="tag">古代符文</span>等遺物賦予狀態的持續時間，並依實際能力全面更新一般遺物說明、附加說明與圖鑑數值範圍顯示。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="system fix">
+  <h3>🛠️ 進度、便利性與系統改善</h3>
+  <h4>✨ 便利性與進度改善</h4>
+  <ul>
+    <li><strong>次元水晶兌換商店新品：<span class="tag">次元保管庫</span></strong>
+      <ul>
+        <li>於<span class="tag">異世界支援</span>的<strong>次元水晶兌換</strong>分頁新增<span class="tag">次元保管庫</span>，可用 10 顆次元水晶擴充 1 格<span class="tag">記憶方舟</span>的<span class="tag">部件保管</span>欄位（最多購買 20 次）。</li>
+      </ul>
+    </li>
+    <li><strong>無限關卡（<span class="tag">永恆之戰</span>）出現記憶祭壇</strong>
+      <ul>
+        <li>若已解鎖<span class="tag">記憶祭壇</span>，在無限關卡中每逢 <strong>4 的倍數關卡</strong>（如第 12、16、20 關等）皆會追加<span class="tag">記憶祭壇</span>選項。</li>
+      </ul>
+    </li>
+    <li><strong>事件便利性與例外處理</strong>
+      <ul>
+        <li>為避免寄放於<span class="tag">精神時光屋</span>訓練中的魔物在歸隊前因遊戲結束而消失，變更為保留訓練中魔物於清單內但禁止配置或互動（小卡變暗顯示，並加上訓練所圖示與提示）。</li>
+        <li>修正只要遭遇事件<span class="tag">微弱的次元門</span>就會導致<strong>無形部件</strong>不再出現的問題；今後僅在透過特定選項獲得<span class="tag">無形本質</span>或<span class="tag">安定寶珠</span>時，該輪迴才不再額外出現一般<strong>無形部件</strong>（事件專用部件除外）。</li>
+      </ul>
+    </li>
+    <li><strong>據點與 UI 便利功能</strong>
+      <ul>
+        <li>改善為可在<span class="tag">建築所</span>切換<span class="tag">深淵軍令</span>的開關（啟用／停用），並新增停用狀態標示。</li>
+        <li><strong>記憶碎片</strong>、<strong>深淵墨水</strong>、<strong>被遺忘的金幣</strong>的持有上限全面擴充至 <strong>999,999</strong>，並調整數字顯示字體大小。</li>
+        <li><span class="tag">記憶祭壇</span>的刻印按鈕新增顯示目前數量與上限；<span class="tag">自然贈禮</span>提示框新增顯示最大持有量。</li>
+        <li>點擊<strong>超越條件</strong>中顯示的部件時，改善為可直接查看該部件的提示框。</li>
+        <li>魔物詳細畫面中的輔助部件依 <code>S1</code>、<code>S2</code> 順序排列，並更換<span class="tag">記憶方舟</span>中<strong>變種</strong>分頁的圖示。</li>
+        <li>移除部件解體過程中重複出現的提示文字，並改善為點擊輔助畫面空白處即可關閉視窗（事件遺物選擇畫面維持原選擇流程）。</li>
+        <li>修正於<strong>圖鑑</strong>反覆放大檢視單位時，單位會偏移至畫面外的問題。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4>🔐 強化購買驗證與雲端存檔保護</h4>
+  <ul>
+    <li>將商店購買權限與帳號、裝置綁定驗證，強化於<strong>恢復購買</strong>、更換裝置及<strong>從雲端還原</strong>時的購買資訊一致性檢查。</li>
+    <li>於 Android 環境提供<strong>恢復購買</strong>功能，已驗證的購買紀錄在同裝置離線狀態下亦可維持。</li>
+    <li>未驗證的購買紀錄將套用<strong>驗證寬限次數</strong>，若用盡寬限仍未完成驗證，將暫時限制相關特典或開啟新局（以原購買商店帳號完成<strong>恢復購買</strong>後即刻解除限制）。</li>
+    <li>改善為安全保存購買紀錄後再發放商品並結案，強化在存檔失敗或重新驗證後的復原與重試機制（包含雲端覆寫失敗時的權限紀錄復原及防止舊資料誤觸發）。</li>
+    <li>新增可從標題畫面<strong>放棄</strong>處於<strong>需要恢復購買</strong>狀態輪迴的功能。</li>
+  </ul>
+
+  <h4>🖥️ 顯示改善與最佳化</h4>
+  <ul>
+    <li>堆疊型狀態的提示框新增顯示<strong>持續時間</strong>，並統一專屬狀態與原型狀態的名稱及說明。</li>
+    <li>配合即時戰鬥與實際效果數值，一次全面更新能力、增益、昇天、魔王特性、遺物與指南手冊的說明文。</li>
+    <li>修正韓文以外語言中，<span class="tag">深海束縛</span>的無法移動提示誤顯示為韓文、<span class="tag">命運操縱</span>漏譯以及<span class="tag">避雷劍</span>特效顯示錯誤等問題。</li>
+    <li>改善角色能力值計算，降低戰鬥中的運算負荷。</li>
+    <li>修正啟動遊戲時停留在黑畫面過久（初始載入過長）的問題。</li>
+  </ul>
+</section>
+
+<div class="callout callout-note">
+  <div class="callout-title">📝 開發者筆記（各平台更新排程說明）</div>
+  <p>目前 <strong>iOS（App Store）</strong>版的應用程式審核正處於無期限延遲狀態。若在審核中途重新提交新版本，會導致排隊順序重算而讓更新更加延後，因此我們不得已決定讓 App Store 繼續等待目前已提交的 <strong>v0.7.1</strong> 審核完成，並先行推進 <strong>Android（Google Play 商店）</strong>的更新。</p>
+  <p>對於帶給 iOS 玩家的不便我們深感抱歉，懇請多多包涵。待 App Store 通過 v0.7.1 審核並上架後，我們將立即提交 <strong>v0.7.2</strong> 並儘速推進審核流程。謝謝大家。</p>
+</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="v0-7-1" data-index="10" data-date="2026-10-30" data-cats="lord combat facility system fix">
+        <header class="ver-head" onclick="toggleCard('v0-7-1', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.7.1</span>
+              <span class="ver-build">Build 212</span>
+              <span class="badge badge-patch">平衡與修正</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-10-30</span>
+              <button class="icon-btn read-btn" data-read-id="v0-7-1" onclick="toggleRead('v0-7-1')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/4094966ac9c380fea987f41735f35f8c" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-7-1')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">調整札莉亞／昆特莎樣貌與事件遺物、提高無限關卡試煉資源倍率與難度成長、改善權能習得詳情畫面並修正多項 UI 與任務錯誤。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <section class="sec" data-cat="lord combat facility system">
+  <h3>🔄 變更與改善事項</h3>
+  <ul>
+    <li><strong>事件與遺物調整</strong>
+      <ul>
+        <li>事件<span class="tag">染血的黃金偶像</span>中，原本移除魔物的選項替換為<strong>移除遺物</strong>的選項。</li>
+        <li>降低遺物<span class="tag">解放之心</span>的 HP 懲罰。</li>
+      </ul>
+    </li>
+    <li><strong>魔王特性與樣貌平衡調整</strong>
+      <ul>
+        <li>變更魔王特性<span class="tag">命運操縱</span>的效果。</li>
+        <li>札莉亞的<span class="tag">血之遠征</span>於非戰鬥節點時，不再使<span class="tag">狂氣</span>減半。</li>
+        <li>札莉亞的<span class="tag">血之刻印</span>所獲得的能力值，變更為每 <strong>10 點</strong><span class="tag">狂氣</span>獲得 <strong>3 點</strong>。</li>
+        <li>昆特莎的<span class="tag">三元結晶學</span>也比照其他樣貌，變更為推進關卡時<strong>元素結晶</strong>（<strong>火焰</strong>、<strong>冰冷</strong>、<strong>雷電結晶</strong>）數量減半；同時，每顆<strong>元素結晶</strong>的傷害加成由 <span class="val-change">5% → 8%</span> 調升。</li>
+      </ul>
+    </li>
+    <li><strong>無限關卡（<span class="tag">永恆之戰</span>）調整</strong>
+      <ul>
+        <li>無限關卡的資源加成依<strong>試煉</strong>設定，最高可提升至 <strong>2 倍</strong>。</li>
+        <li>隨著無限關卡推進，敵人的<strong>傷害骰</strong>將會增加，<strong>頭目</strong>獲得的能力值加成亦會提高。</li>
+      </ul>
+    </li>
+    <li><strong>改善權能習得 UI</strong>
+      <ul>
+        <li>習得新<strong>權能</strong>時，點選該<strong>權能</strong>不再立即習得，而是變更為先進入詳細說明畫面。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="fix">
+  <h3>🐛 錯誤修正</h3>
+  <ul>
+    <li>修正特定情況下，<span class="tag">安息處</span>的行動卡片無法正常顯示的錯誤。</li>
+    <li>修正無法達成魔界任務<span class="tag">完美要塞</span>的錯誤。</li>
+    <li>修正部分裝置上特定<strong>權能</strong>特效無法播放的錯誤。</li>
+    <li>修正設備<span class="tag">戰神鍛造廠</span>的效果被誤標示為<span class="tag">全域效果</span>的錯誤。</li>
+  </ul>
+</section>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="v0-7-0" data-index="11" data-date="2026-10-29" data-cats="new lord monster combat system fix">
+        <header class="ver-head" onclick="toggleCard('v0-7-0', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">v0.7.0</span>
+              <span class="ver-build">Build 208 (+209)</span>
+              <span class="badge badge-major">大型改版</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-10-29</span>
+              <button class="icon-btn read-btn" data-read-id="v0-7-0" onclick="toggleRead('v0-7-0')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/4084966ac9c380869f3aed0cd40a2bb7" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('v0-7-0')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">新增 3 位魔王（奧斯特亞、昆特莎、札莉亞）、權能系統全面改版、1 等級魔物超越系統、無限關卡［永恆之戰］、死亡記憶強化擴充、魔界通行證 2 與多項系統便利性翻新。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <div class="callout callout-warn">
+  <div class="callout-title">⚠️ 更新前注意事項</div>
+  <p>本次更新因包含大量遊戲規格變更，更新後<strong>先前版本進行中的輪迴（單局進度）將自動執行［放棄］處理</strong>。請各位玩家盡可能在更新前完成目前進行中的輪迴。</p>
+</div>
+
+<section class="sec" data-cat="fix">
+  <h3>🛠️ 追加建置更新（Build 209）</h3>
+  <ul>
+    <li>修正特定情況下，<strong>刻印</strong>的新魔物未能保存至<span class="tag">記憶方舟</span>的錯誤。</li>
+    <li>修正無限關卡（<span class="tag">永恆之戰</span>）中特定<strong>勇者</strong>擁有過高<strong>傷害減免</strong>數值的錯誤。</li>
+    <li>在<strong>魔王硬幣</strong>的說明文中補上取得途徑的相關說明。</li>
+    <li>修正部分翻譯與文字錯誤。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="new lord monster">
+  <h3>✨ 新增內容</h3>
+  <ul>
+    <li><strong>新增 3 位全新魔王</strong>
+      <ul>
+        <li>新增 3 位魔王：<strong>奧斯特亞</strong>、<strong>昆特莎</strong>、<strong>札莉亞</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>權能系統全面改編</strong>
+      <ul>
+        <li>原有的<strong>權能</strong>系統刷新為全新機制，所有與<strong>權能</strong>相關的要素皆已全面翻新。</li>
+      </ul>
+    </li>
+    <li><strong>新增魔物「超越」功能</strong>
+      <ul>
+        <li>新增可將魔物強化至更高階段的<strong>超越</strong>功能。</li>
+        <li>目前僅針對 <strong>1 等級</strong>魔物生效，可將 <strong>1 等級</strong>魔物的能力值強化至 <strong>10 等級</strong>水準，並賦予全新的<strong>固有特性</strong>與<strong>部件</strong>能力。</li>
+      </ul>
+    </li>
+    <li><strong>新增戰役：<span class="tag">永恆之戰</span></strong>
+      <ul>
+        <li>新增可啟用無限關卡進度的全新戰役<span class="tag">永恆之戰</span>。</li>
+      </ul>
+    </li>
+    <li><strong>擴充「死亡記憶」強化要素</strong>
+      <ul>
+        <li>在<strong>死亡記憶（Memento Mori）</strong>的<span class="tag">魔王居室</span>中，新增與魔王相關的強化要素（<strong>樣貌強化</strong>與<strong>權能強化</strong>）。</li>
+      </ul>
+    </li>
+    <li><strong>事件改編與新增</strong>
+      <ul>
+        <li>改編部分既有<strong>事件</strong>，並新增全新<strong>事件</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>新增「魔界任務」</strong>
+      <ul>
+        <li>新增用於解鎖新功能的<span class="tag">魔界任務</span>。</li>
+      </ul>
+    </li>
+    <li><strong>新增「魔界通行證 2」與新造型</strong>
+      <ul>
+        <li>啟用<span class="tag">魔界通行證 2</span>，並新增相關商品。</li>
+        <li>新增適用於新魔王的造型商品（如<span class="tag">婚紗造型組合</span>等）。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="lord combat">
+  <h3>⚖️ 平衡調整</h3>
+  <ul>
+    <li><strong>奧拉</strong>
+      <ul>
+        <li><span class="tag">自然聖物箱</span>的效果中，<span class="tag">自然贈禮</span>變更為戰鬥中不再消耗，而是於推進關卡時減半。</li>
+        <li>配合此變更，同步修正部分相關效果。</li>
+      </ul>
+    </li>
+    <li><strong>蕾雅</strong>
+      <ul>
+        <li><span class="tag">榮譽高揚</span>的效果減少為原本的一半。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="system combat monster">
+  <h3>🛠️ 系統與便利性改善</h3>
+  <ul>
+    <li><strong>改善魔物解體時的部件獎勵</strong>
+      <ul>
+        <li><strong>解體</strong>魔物時，變更為會從因<strong>記憶階段</strong>而未生成的<strong>部件</strong>中額外獲得 1 個。</li>
+        <li>藉此保證<strong>解體</strong>時至少可獲得 1 個<strong>部件</strong>，且在最高<strong>記憶階段</strong>時，將有機率一次獲得該魔物的所有<strong>部件</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>變更設施耐久度系統</strong>
+      <ul>
+        <li>不僅限於<strong>陷阱</strong>，敵人現在也能對其他類型的<strong>設施</strong>（<strong>狩獵場</strong>、<strong>設備</strong>）削減其<strong>耐久度</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>改善戰鬥重試流程</strong>
+      <ul>
+        <li><strong>戰鬥敗北</strong>後選擇<strong>重試</strong>時，變更為返回<strong>節點地圖</strong>選擇階段，讓玩家能重新調整戰鬥配置或改選其他節點。</li>
+      </ul>
+    </li>
+    <li><strong>新增戰鬥中行動條顯示</strong>
+      <ul>
+        <li>戰鬥時，魔物的 <strong>HP</strong> 條上方將新增行動條，讓玩家能直觀掌握該魔物何時會採取行動。</li>
+      </ul>
+    </li>
+    <li><strong>擴張可挑戰的「試煉」階段</strong>
+      <ul>
+        <li>變更為可從最後通關的階段起，最高往上挑戰 <strong>+10 階段</strong>的<strong>試煉</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>新增部件管理與設定功能</strong>
+      <ul>
+        <li>新增移除保管於<span class="tag">記憶方舟</span>中<strong>部件</strong>的功能。</li>
+        <li>新增防止<strong>無形部件</strong>作為獎勵出現的設定（<strong>無形鍛造廠部件等級限制</strong>）。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="fix">
+  <h3>🐛 錯誤修正</h3>
+  <ul>
+    <li>修正部分文字與標記錯誤。</li>
+  </ul>
+</section>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver-card" id="dev-0-7-0" data-index="12" data-date="2026-10-16" data-cats="new lord monster system">
+        <header class="ver-head" onclick="toggleCard('dev-0-7-0', event)">
+          <div class="ver-head-top">
+            <div class="ver-title-group">
+              <span class="ver-num">開發者筆記</span>
+              <span class="ver-build">v0.7.0 改版前瞻</span>
+              <span class="badge badge-devnote">開發者筆記</span>
+            </div>
+            <div class="ver-actions" onclick="event.stopPropagation()">
+              <span class="ver-date" title="發布日期">📅 2026-10-16</span>
+              <button class="icon-btn read-btn" data-read-id="dev-0-7-0" onclick="toggleRead('dev-0-7-0')" title="標記為已讀">
+                <span class="read-icon">○</span><span class="read-label">未讀</span>
+              </button>
+              <a class="icon-btn ext-link" href="https://gamecoaster.notion.site/3fb4966ac9c3803fb531e00b03c54d1a" target="_blank" rel="noopener noreferrer" title="查看日文官方 Notion 原文">原文 ↗</a>
+              <button class="icon-btn chevron-btn" onclick="toggleCard('dev-0-7-0')" aria-label="展開或收合">
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <p class="ver-summary">說明 v0.7.0 開發進度延期致歉，並搶先公開六大核心改版內容：魔王權能全面翻新、3 位新魔王、無限關卡模式、魔物超越系統、事件擴充與魔界通行證第 2 季。</p>
+        </header>
+        <div class="ver-body">
+          <div class="ver-body-inner">
+            <div class="callout callout-note">
+  <div class="callout-title">💬 開發團隊致詞</div>
+  <p>大家好，這裡是 GameCoaster。<br>
+  首先，我們要向所有期待《地牢深處》（Dungeon Within）全新更新的玩家們致上誠摯的歉意。由於公司內部原定的開發排程出現延誤，本次更新將比原本預計的時間稍微推遲。</p>
+  <p>在讓大家久等的期間，為了能盡可能向各位報告開發進度，我們決定在正式更新前，搶先介紹目前正在籌備中的 <strong>v0.7.0 主要內容與變更事項</strong>。</p>
+</div>
+
+<section class="sec" data-cat="lord">
+  <h3>1. 魔王「權能」系統全面翻新</h3>
+  <p>過去的權能系統存在操作方式較為被動、且發動條件與效果難以一目了然的問題。為了改善這一點，我們將全面翻新魔王的權能系統。</p>
+  <ul>
+    <li>權能將導入<strong>射擊形式的操作</strong>，讓玩家能夠更直覺地施放，也更容易看清效果在戰場上的實際運作。</li>
+    <li>現有與權能相關的所有效果，也將配合新系統進行全面重新調整。</li>
+    <li>此外，我們正準備透過<strong>直接強化魔王的系統</strong>，讓各魔王的個別權能與基礎效果能夠進一步獲得強化。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="lord new">
+  <h3>2. 新增 3 位全新魔王</h3>
+  <ul>
+    <li>將加入 3 位各自擁有獨特個性的全新魔王。</li>
+    <li>新魔王可透過達成遊戲內的特定目標來解鎖。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="new">
+  <h3>3. 全新戰役：無限關卡模式</h3>
+  <ul>
+    <li>有別於過關固定關卡的傳統進程，將新增能挑戰永無止境關卡的全新戰役。</li>
+    <li>玩家可以用自己構築的地牢與魔物組合，測試究竟能一路推進到哪裡。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="monster new">
+  <h3>4. 魔物「超越」系統（暫稱）</h3>
+  <ul>
+    <li>我們正準備推出名為「超越」（暫稱）的全新成長系統，大幅拓展 <strong>1 等級魔物</strong>的活躍空間。</li>
+    <li>透過超越，可將 1 等級魔物的能力值提升至媲美 <strong>10 等級</strong>的水準；超越後的魔物也會具備相稱的強力基礎能力與部件。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="new system">
+  <h3>5. 事件擴充與翻新</h3>
+  <ul>
+    <li>將部分既有事件翻新為更具吸引力的內容，同時新增 <strong>10 種以上</strong>的全新事件。</li>
+    <li>新事件將使遊玩過程中遭遇的狀況與選項變得更加豐富多元。</li>
+  </ul>
+</section>
+
+<section class="sec" data-cat="new system">
+  <h3>6. 其他內容與改善事項</h3>
+  <ul>
+    <li><strong>魔界通行證第 2 季</strong>將全新展開。</li>
+    <li>配合本次介紹的新內容，將新增 <strong>30 種以上</strong>可獲得的全新遺物。</li>
+    <li>同時也預計進行多項便利性改善，以及修正目前已知的各項錯誤。</li>
+  </ul>
+</section>
+
+<div class="callout callout-info">
+  <div class="callout-title">📅 關於更新排程</div>
+  <p>對於更新比原定計畫延遲一事，我們再次致上最深切的歉意。目前開發團隊正以未來兩週內、10 月底前完成更新為目標進行最後收尾作業，全力確保所有籌備內容能以穩定的狀態呈現給各位。</p>
+  <p>非常感謝大家一直以來對《地牢深處》更新的等待與喜愛。我們會繼續努力，以更高完成度的內容回報各位的期待。謝謝大家！ — <strong>GameCoaster</strong></p>
+</div>
+          </div>
+        </div>
+      </article>
+      <div class="empty-state" id="empty-state">
+        <h3>找不到符合條件的更新項目</h3>
+        <p>請嘗試更換搜尋關鍵字，或將上方分類切回「全部分類」。</p>
+        <button class="btn" onclick="resetFilters()" style="margin-top:10px">重設所有篩選</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="fab-group">
+    <button class="fab" id="mobile-nav-btn" onclick="toggleDrawer()" title="開啟版本目錄">☰</button>
+    <button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂部">↑</button>
+  </div>
+
+  <footer>
+    <span>《地牢深處 Dungeon Within》繁體中文非官方整理翻譯（v0.7.0 ～ v0.8.1）· 資料來源：GameCoaster Official Notion</span>
+    <span><a href="https://gamecoaster.notion.site/Release-Note-JP-32e4966ac9c3801e92d7f4e6d00462bb" target="_blank" rel="noopener noreferrer">前往官方 Release Note (JP) ↗</a></span>
+  </footer>
+
+  <script>
+    const STORAGE_READ = 'dw_rn_read_v1';
+    const STORAGE_THEME = 'dw_rn_theme_v1';
+    const STORAGE_FONT = 'dw_rn_font_v1';
+
+    let currentCat = 'all';
+    let sortNewestFirst = true;
+    let readSet = new Set(JSON.parse(localStorage.getItem(STORAGE_READ) || '[]'));
+
+    // Cache pristine HTML for highlight reset
+    const cardBodies = new Map();
+    document.querySelectorAll('.ver-card').forEach(card => {
+      const inner = card.querySelector('.ver-body-inner');
+      cardBodies.set(card.id, inner.innerHTML);
+    });
+
+    // Init preferences
+    (function initPrefs() {
+      const savedTheme = localStorage.getItem(STORAGE_THEME);
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+      updateThemeBtn();
+
+      const savedFont = localStorage.getItem(STORAGE_FONT);
+      if (savedFont === 'large') {
+        document.documentElement.setAttribute('data-font', 'large');
+      }
+      updateFontBtn();
+      syncReadUI();
+    })();
+
+    function updateThemeBtn() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      document.getElementById('theme-btn').textContent = isLight ? '🌙 深色' : '☀️ 淺色';
+    }
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(STORAGE_THEME, next);
+      updateThemeBtn();
+    }
+
+    function updateFontBtn() {
+      const isLarge = document.documentElement.getAttribute('data-font') === 'large';
+      const btn = document.getElementById('font-btn');
+      btn.textContent = isLarge ? 'A 標準' : 'A+ 放大';
+      btn.classList.toggle('active', isLarge);
+    }
+    function toggleFont() {
+      const next = document.documentElement.getAttribute('data-font') === 'large' ? 'normal' : 'large';
+      document.documentElement.setAttribute('data-font', next);
+      localStorage.setItem(STORAGE_FONT, next);
+      updateFontBtn();
+    }
+
+    function toggleCard(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('collapsed');
+    }
+
+    function setAllCollapsed(collapsed) {
+      document.querySelectorAll('.ver-card').forEach(card => {
+        card.classList.toggle('collapsed', collapsed);
+      });
+    }
+
+    function toggleRead(id) {
+      if (readSet.has(id)) readSet.delete(id);
+      else readSet.add(id);
+      localStorage.setItem(STORAGE_READ, JSON.stringify([...readSet]));
+      syncReadUI();
+    }
+
+    function syncReadUI() {
+      const total = document.querySelectorAll('.ver-card').length;
+      document.getElementById('read-progress').textContent = `${readSet.size} / ${total}`;
+      document.querySelectorAll('.read-btn').forEach(btn => {
+        const id = btn.getAttribute('data-read-id');
+        const isRead = readSet.has(id);
+        btn.classList.toggle('is-read', isRead);
+        btn.querySelector('.read-icon').textContent = isRead ? '✓' : '○';
+        btn.querySelector('.read-label').textContent = isRead ? '已讀' : '未讀';
+      });
+      document.querySelectorAll('.nav-item').forEach(item => {
+        const id = item.getAttribute('data-nav-id');
+        item.classList.toggle('is-read', readSet.has(id));
+      });
+    }
+
+    function toggleSort() {
+      sortNewestFirst = !sortNewestFirst;
+      const btn = document.getElementById('sort-btn');
+      btn.textContent = sortNewestFirst ? '⇅ 最新優先' : '⇅ 時間順序';
+      btn.classList.toggle('active', !sortNewestFirst);
+
+      const feed = document.getElementById('feed');
+      const empty = document.getElementById('empty-state');
+      const cards = [...feed.querySelectorAll('.ver-card')];
+      cards.sort((a, b) => {
+        const ia = Number(a.dataset.index);
+        const ib = Number(b.dataset.index);
+        return sortNewestFirst ? ia - ib : ib - ia;
+      });
+      cards.forEach(c => feed.insertBefore(c, empty));
+
+      const navList = document.getElementById('nav-list');
+      const navs = [...navList.querySelectorAll('.nav-item')];
+      navs.sort((a, b) => {
+        const ia = Number(a.dataset.index);
+        const ib = Number(b.dataset.index);
+        return sortNewestFirst ? ia - ib : ib - ia;
+      });
+      navs.forEach(n => navList.appendChild(n));
+    }
+
+    function setCategory(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.cat === cat);
+      });
+      applyFilters();
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('search-input');
+      inp.value = '';
+      applyFilters();
+      inp.focus();
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      setCategory('all');
+    }
+
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightElement(root, regex) {
+      let hits = 0;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const p = node.parentNode;
+          if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.classList.contains('hl')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+
+      nodes.forEach(textNode => {
+        const val = textNode.nodeValue;
+        regex.lastIndex = 0;
+        if (!regex.test(val)) return;
+        regex.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        let m;
+        while ((m = regex.exec(val)) !== null) {
+          if (m.index > lastIdx) {
+            frag.appendChild(document.createTextNode(val.slice(lastIdx, m.index)));
+          }
+          const mark = document.createElement('mark');
+          mark.className = 'hl';
+          mark.textContent = m[0];
+          frag.appendChild(mark);
+          hits++;
+          lastIdx = m.index + m[0].length;
+        }
+        if (lastIdx < val.length) {
+          frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+        }
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+      return hits;
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('search-input').value.trim();
+      const clearBtn = document.getElementById('search-clear');
+      clearBtn.classList.toggle('visible', q.length > 0);
+
+      const regex = q ? new RegExp(escapeRegExp(q), 'gi') : null;
+      let visibleCards = 0;
+      let totalHits = 0;
+
+      document.querySelectorAll('.ver-card').forEach(card => {
+        const inner = card.querySelector('.ver-body-inner');
+        inner.innerHTML = cardBodies.get(card.id);
+
+        // Filter sections by category
+        const secs = inner.querySelectorAll('.sec');
+        let visibleSecs = 0;
+        secs.forEach(sec => {
+          const secCats = (sec.getAttribute('data-cat') || '').split(/\s+/);
+          const matchCat = currentCat === 'all' || secCats.includes(currentCat);
+          sec.classList.toggle('hidden-by-cat', !matchCat);
+          if (matchCat) visibleSecs++;
+        });
+
+        // Also check callouts if category is 'all'
+        const catMatch = currentCat === 'all' || visibleSecs > 0;
+        let searchMatch = true;
+        if (regex && catMatch) {
+          // Check header text + visible body text
+          const headText = card.querySelector('.ver-head').textContent;
+          let visibleText = headText + ' ';
+          inner.querySelectorAll('.callout, .sec:not(.hidden-by-cat)').forEach(el => {
+            visibleText += el.textContent + ' ';
+          });
+          regex.lastIndex = 0;
+          searchMatch = regex.test(visibleText);
+          if (searchMatch) {
+            inner.querySelectorAll('.callout, .sec:not(.hidden-by-cat)').forEach(el => {
+              totalHits += highlightElement(el, regex);
+            });
+            card.classList.remove('collapsed');
+          }
+        }
+
+        const show = catMatch && searchMatch;
+        card.classList.toggle('hidden-by-filter', !show);
+        const navItem = document.querySelector(`.nav-item[data-nav-id="${card.id}"]`);
+        if (navItem) navItem.classList.toggle('hidden-by-filter', !show);
+        if (show) visibleCards++;
+      });
+
+      document.getElementById('sidebar-count').textContent = `${visibleCards} 篇`;
+      document.getElementById('empty-state').classList.toggle('visible', visibleCards === 0);
+      const countEl = document.getElementById('search-count');
+      if (q) {
+        countEl.textContent = visibleCards > 0
+          ? `找到 ${visibleCards} 個版本（內文 ${totalHits} 處相符）`
+          : '無相符結果';
+      } else {
+        countEl.textContent = '';
+      }
+    }
+
+    let searchTimer = null;
+    document.getElementById('search-input').addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(applyFilters, 140);
+    });
+
+    // Keyboard shortcut '/' to search
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        document.getElementById('search-input').focus();
+      } else if (e.key === 'Escape') {
+        closeDrawer();
+      }
+    });
+
+    // Mobile drawer
+    function toggleDrawer() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('drawer-backdrop').classList.toggle('open');
+    }
+    function closeDrawer() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('drawer-backdrop').classList.remove('open');
+    }
+    function jumpTo(id, e) {
+      if (e) e.preventDefault();
+      closeDrawer();
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('collapsed');
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Active nav highlight & scroll progress
+    const progressBar = document.getElementById('progress-bar');
+    function onScroll() {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+      const cards = [...document.querySelectorAll('.ver-card:not(.hidden-by-filter)')];
+      let activeId = cards[0]?.id;
+      for (const c of cards) {
+        const rect = c.getBoundingClientRect();
+        if (rect.top <= 170) activeId = c.id;
+      }
+      document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.toggle('active', n.dataset.navId === activeId);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
