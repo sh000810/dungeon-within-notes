@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>《地牢深處 Dungeon Within》繁體中文完整更新日誌 (v0.7.0 ～ v0.8.1)</title>
-  <meta name="description" content="GameCoaster《地牢深處 Dungeon Within》官方日文 Release Notes 繁體中文完整翻譯，完整收錄 v0.7.0 開發者筆記至 v0.8.1 Build 229。">
+  <title>《地牢深處 Dungeon Within》更新日誌 &amp; 中日戰術手冊百科</title>
+  <meta name="description" content="GameCoaster《地牢深處 Dungeon Within》v0.7.0～v0.8.1 官方更新日誌繁體中文完整翻譯，以及戰術手冊中日文對照百科（魔王特性、魔王飛升、詛咒、女神祝福、魔神贈禮、事件）。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -16,20 +16,22 @@
       --bg-card-hover: #1d1a2e;
       --bg-subtle: rgba(255, 255, 255, 0.04);
       --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(226, 180, 84, 0.32);
+      --border-strong: rgba(226, 180, 84, 0.34);
       --text: #ece9f6;
       --text-muted: #a49eb8;
       --text-dim: #756f8a;
       --gold: #e5b85c;
       --gold-soft: rgba(229, 184, 92, 0.14);
       --crimson: #f43f5e;
-      --crimson-soft: rgba(244, 63, 94, 0.14);
+      --crimson-soft: rgba(244, 63, 94, 0.15);
       --violet: #a855f7;
       --violet-soft: rgba(168, 85, 247, 0.16);
       --teal: #2dd4bf;
       --teal-soft: rgba(45, 212, 191, 0.14);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
       --tag-bg: rgba(168, 85, 247, 0.14);
       --tag-border: rgba(168, 85, 247, 0.34);
       --tag-text: #d8b4fe;
@@ -58,13 +60,15 @@
       --gold: #a86f0b;
       --gold-soft: rgba(180, 122, 16, 0.12);
       --crimson: #be123c;
-      --crimson-soft: rgba(190, 18, 60, 0.1);
+      --crimson-soft: rgba(190, 18, 60, 0.11);
       --violet: #7e22ce;
       --violet-soft: rgba(126, 34, 206, 0.1);
       --teal: #0f766e;
       --teal-soft: rgba(15, 118, 110, 0.1);
       --amber: #b45309;
-      --amber-soft: rgba(180, 83, 9, 0.1);
+      --amber-soft: rgba(180, 83, 9, 0.11);
+      --blue: #1d4ed8;
+      --blue-soft: rgba(29, 78, 216, 0.1);
       --tag-bg: rgba(126, 34, 206, 0.08);
       --tag-border: rgba(126, 34, 206, 0.24);
       --tag-text: #6b21a8;
@@ -75,9 +79,7 @@
       --shadow: 0 8px 24px rgba(32, 24, 56, 0.08);
     }
 
-    html[data-font="large"] {
-      --font-size-base: 17.5px;
-    }
+    html[data-font="large"] { --font-size-base: 17.5px; }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -100,13 +102,9 @@
         radial-gradient(ellipse 70% 35% at 85% 0%, rgba(180, 122, 16, 0.07), transparent 55%);
     }
 
-    /* Reading progress bar */
     #progress-bar {
       position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
+      top: 0; left: 0; height: 3px; width: 0%;
       background: linear-gradient(90deg, var(--violet), var(--gold), var(--crimson));
       z-index: 200;
       transition: width 0.08s linear;
@@ -116,14 +114,19 @@
     .hero {
       border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, rgba(20, 18, 32, 0.72), transparent);
-      padding: 44px 24px 32px;
+      padding: 36px 24px 24px;
     }
     html[data-theme="light"] .hero {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), transparent);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), transparent);
     }
-    .hero-inner {
-      max-width: 1260px;
-      margin: 0 auto;
+    .hero-inner { max-width: 1280px; margin: 0 auto; }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
     }
     .hero-eyebrow {
       display: inline-flex;
@@ -134,18 +137,16 @@
       background: var(--gold-soft);
       border: 1px solid var(--border-strong);
       color: var(--gold);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.06em;
-      margin-bottom: 14px;
     }
     .hero h1 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-family: "Noto Serif TC", "Noto Sans TC", serif;
-      font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+      font-size: clamp(1.55rem, 3.1vw, 2.4rem);
       line-height: 1.25;
       font-weight: 900;
-      letter-spacing: 0.01em;
     }
     .hero h1 .accent {
       background: linear-gradient(135deg, var(--gold), #f5d68a 55%, var(--violet));
@@ -160,35 +161,73 @@
       background-clip: text;
     }
     .hero-desc {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       color: var(--text-muted);
-      max-width: 780px;
-      font-size: 0.96rem;
+      max-width: 860px;
+      font-size: 0.94rem;
     }
     .hero-stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 14px;
+      gap: 8px 12px;
       align-items: center;
+      margin-bottom: 18px;
     }
     .stat-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 8px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
     .stat-pill strong { color: var(--text); }
-    .stat-pill a {
-      color: var(--gold);
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .stat-pill a { color: var(--gold); text-decoration: none; font-weight: 600; }
     .stat-pill a:hover { text-decoration: underline; }
+
+    /* Main Mode Switcher Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .mode-tab:hover { border-color: var(--border-strong); color: var(--text); }
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--gold-soft), var(--violet-soft));
+      border-color: var(--gold);
+      color: var(--text);
+      box-shadow: 0 4px 18px rgba(229, 184, 92, 0.18);
+    }
+    .mode-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
 
     /* Sticky Toolbar */
     .toolbar-wrap {
@@ -197,14 +236,12 @@
       z-index: 100;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(12, 11, 18, 0.84);
+      background: rgba(12, 11, 18, 0.86);
       border-bottom: 1px solid var(--border);
     }
-    html[data-theme="light"] .toolbar-wrap {
-      background: rgba(246, 243, 236, 0.88);
-    }
+    html[data-theme="light"] .toolbar-wrap { background: rgba(246, 243, 236, 0.9); }
     .toolbar {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 12px 24px;
       display: flex;
@@ -239,580 +276,313 @@
       box-shadow: 0 0 0 3px var(--gold-soft);
     }
     .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
+      position: absolute; left: 12px; top: 50%;
       transform: translateY(-50%);
-      color: var(--text-dim);
-      pointer-events: none;
+      color: var(--text-dim); pointer-events: none;
     }
     .search-clear {
-      position: absolute;
-      right: 8px;
-      top: 50%;
+      position: absolute; right: 8px; top: 50%;
       transform: translateY(-50%);
-      border: none;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.76rem;
-      cursor: pointer;
-      display: none;
+      border: none; background: var(--bg-subtle); color: var(--text-muted);
+      border-radius: 6px; padding: 3px 8px; font-size: 0.76rem;
+      cursor: pointer; display: none;
     }
     .search-clear.visible { display: inline-block; }
-    .search-count {
-      font-size: 0.8rem;
-      color: var(--gold);
-      font-weight: 600;
-      white-space: nowrap;
-    }
+    .search-count { font-size: 0.8rem; color: var(--gold); font-weight: 600; white-space: nowrap; }
 
-    .tool-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .tool-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 12px;
-      border-radius: 9px;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 12px; border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s;
-      white-space: nowrap;
+      background: var(--bg-card); color: var(--text);
+      font-family: inherit; font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
     }
-    .btn:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-card-hover);
-    }
-    .btn.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-      font-weight: 700;
-    }
+    .btn:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+    .btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 700; }
 
     .cat-bar {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
       scrollbar-width: none;
     }
     .cat-bar::-webkit-scrollbar { display: none; }
     .cat-pill {
-      padding: 5px 12px;
-      border-radius: 999px;
+      padding: 5px 12px; border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
+      background: var(--bg-card); color: var(--text-muted);
+      font-family: inherit; font-size: 0.8rem; font-weight: 500;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s;
     }
-    .cat-pill:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-    .cat-pill.active {
-      background: var(--violet-soft);
-      border-color: var(--violet);
-      color: var(--text);
-      font-weight: 700;
-    }
+    .cat-pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .cat-pill.active { background: var(--violet-soft); border-color: var(--violet); color: var(--text); font-weight: 700; }
 
-    /* Main Grid */
+    /* Release Notes Layout */
     .layout {
-      max-width: 1260px;
-      margin: 0 auto;
+      max-width: 1280px; margin: 0 auto;
       padding: 24px 24px 80px;
-      display: grid;
-      grid-template-columns: 248px minmax(0, 1fr);
-      gap: 26px;
-      align-items: start;
+      display: grid; grid-template-columns: 248px minmax(0, 1fr);
+      gap: 26px; align-items: start;
     }
-
-    /* Sidebar Timeline */
     .sidebar {
-      position: sticky;
-      top: 124px;
-      max-height: calc(100vh - 144px);
-      overflow-y: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 10px;
-      box-shadow: var(--shadow);
-      scrollbar-width: thin;
+      position: sticky; top: 124px; max-height: calc(100vh - 144px);
+      overflow-y: auto; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 10px; box-shadow: var(--shadow); scrollbar-width: thin;
     }
     .sidebar-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 8px 10px;
-      margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 8px 10px; margin-bottom: 8px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
+      font-size: 0.78rem; font-weight: 700; color: var(--text-muted);
     }
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .nav-list { display: flex; flex-direction: column; gap: 3px; }
     .nav-item {
-      display: block;
-      padding: 8px 10px;
-      border-radius: 9px;
-      text-decoration: none;
-      color: var(--text-muted);
-      border: 1px solid transparent;
-      transition: all 0.15s;
+      display: block; padding: 8px 10px; border-radius: 9px;
+      text-decoration: none; color: var(--text-muted);
+      border: 1px solid transparent; transition: all 0.15s;
     }
-    .nav-item:hover {
-      background: var(--bg-subtle);
-      color: var(--text);
-    }
-    .nav-item.active {
-      background: var(--gold-soft);
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-    .nav-item.is-read .nav-ver::after {
-      content: " ✓";
-      color: var(--teal);
-      font-size: 0.8em;
-    }
+    .nav-item:hover { background: var(--bg-subtle); color: var(--text); }
+    .nav-item.active { background: var(--gold-soft); border-color: var(--border-strong); color: var(--text); }
+    .nav-item.is-read .nav-ver::after { content: " ✓"; color: var(--teal); font-size: 0.8em; }
     .nav-item.hidden-by-filter { display: none; }
-    .nav-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .nav-ver {
-      font-weight: 700;
-      font-size: 0.88rem;
-      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
-    }
-    .nav-sub {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      color: var(--text-dim);
-      margin-top: 2px;
-    }
-    .nav-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .nav-ver { font-weight: 700; font-size: 0.88rem; font-family: "JetBrains Mono", "Noto Sans TC", monospace; }
+    .nav-sub { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-dim); margin-top: 2px; }
+    .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .nav-dot.badge-major { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
     .nav-dot.badge-patch { background: var(--violet); }
     .nav-dot.badge-hotfix { background: var(--teal); }
     .nav-dot.badge-devnote { background: var(--crimson); }
 
-    /* Version Cards */
-    .feed {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      min-width: 0;
-    }
+    .feed { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
     .ver-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      scroll-margin-top: 132px;
-      transition: border-color 0.2s;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      overflow: hidden; scroll-margin-top: 132px; transition: border-color 0.2s;
     }
-    .ver-card:hover {
-      border-color: rgba(229, 184, 92, 0.24);
-    }
+    .ver-card:hover { border-color: rgba(229, 184, 92, 0.24); }
     .ver-card.hidden-by-filter { display: none; }
-
     .ver-head {
-      padding: 20px 24px 18px;
-      cursor: pointer;
-      user-select: none;
+      padding: 20px 24px 18px; cursor: pointer; user-select: none;
       background: linear-gradient(180deg, rgba(255,255,255,0.025), transparent);
       border-bottom: 1px solid var(--border);
     }
     .ver-card.collapsed .ver-head { border-bottom-color: transparent; }
     .ver-head-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px 14px;
-      margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 10px 14px; margin-bottom: 10px;
     }
-    .ver-title-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-    .ver-num {
-      font-family: "JetBrains Mono", "Noto Serif TC", monospace;
-      font-size: 1.38rem;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
+    .ver-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .ver-num { font-family: "JetBrains Mono", "Noto Serif TC", monospace; font-size: 1.38rem; font-weight: 800; color: var(--text); }
     .ver-build {
       font-family: "JetBrains Mono", "Noto Sans TC", monospace;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--text-muted); padding: 2px 8px;
+      border-radius: 6px; background: var(--bg-subtle); border: 1px solid var(--border);
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-    .badge-major {
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid var(--border-strong);
-    }
-    .badge-patch {
-      background: var(--violet-soft);
-      color: var(--tag-text);
-      border: 1px solid var(--tag-border);
-    }
-    .badge-hotfix {
-      background: var(--teal-soft);
-      color: var(--teal);
-      border: 1px solid rgba(45, 212, 191, 0.3);
-    }
-    .badge-devnote {
-      background: var(--crimson-soft);
-      color: var(--crimson);
-      border: 1px solid rgba(244, 63, 94, 0.3);
-    }
+    .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-major { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border-strong); }
+    .badge-patch { background: var(--violet-soft); color: var(--tag-text); border: 1px solid var(--tag-border); }
+    .badge-hotfix { background: var(--teal-soft); color: var(--teal); border: 1px solid rgba(45, 212, 191, 0.3); }
+    .badge-devnote { background: var(--crimson-soft); color: var(--crimson); border: 1px solid rgba(244, 63, 94, 0.3); }
 
-    .ver-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .ver-date {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      margin-right: 4px;
-    }
+    .ver-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ver-date { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--text-dim); margin-right: 4px; }
     .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.76rem;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--text-muted);
+      font-family: inherit; font-size: 0.76rem; text-decoration: none; cursor: pointer; transition: all 0.15s;
     }
-    .icon-btn:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-    .read-btn.is-read {
-      background: var(--teal-soft);
-      border-color: rgba(45, 212, 191, 0.4);
-      color: var(--teal);
-      font-weight: 700;
-    }
+    .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .read-btn.is-read { background: var(--teal-soft); border-color: rgba(45, 212, 191, 0.4); color: var(--teal); font-weight: 700; }
     .chevron-btn { padding: 4px 6px; }
     .chev { transition: transform 0.2s ease; }
-    .ver-card.collapsed .chev { transform: rotate(-90deg); }
+    .ver-card.collapsed .chev, .cheat-card.collapsed .chev { transform: rotate(-90deg); }
+    .ver-summary { margin: 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+    .ver-card.collapsed .ver-body { display: none; }
+    .ver-body-inner { padding: 20px 26px 26px; }
 
-    .ver-summary {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .ver-body {
-      display: block;
-    }
-    .ver-card.collapsed .ver-body {
-      display: none;
-    }
-    .ver-body-inner {
-      padding: 20px 26px 26px;
-    }
-
-    /* Callouts */
+    /* Callouts & Sections */
     .callout {
-      padding: 14px 18px;
-      border-radius: 11px;
-      margin: 0 0 20px;
-      border: 1px solid var(--border);
-      border-left-width: 4px;
-      background: var(--bg-subtle);
+      padding: 14px 18px; border-radius: 11px; margin: 0 0 20px;
+      border: 1px solid var(--border); border-left-width: 4px; background: var(--bg-subtle);
     }
     .callout:last-child { margin-bottom: 0; margin-top: 20px; }
-    .callout-warn {
-      border-left-color: var(--amber);
-      background: var(--amber-soft);
-    }
-    .callout-info {
-      border-left-color: var(--violet);
-      background: var(--violet-soft);
-    }
-    .callout-note {
-      border-left-color: var(--gold);
-      background: var(--gold-soft);
-    }
-    .callout-title {
-      font-weight: 700;
-      font-size: 0.92rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
+    .callout-warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout-info { border-left-color: var(--violet); background: var(--violet-soft); }
+    .callout-note { border-left-color: var(--gold); background: var(--gold-soft); }
+    .callout-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; color: var(--text); }
     .callout p { margin: 6px 0; font-size: 0.92rem; }
     .callout ul { margin: 6px 0 2px; padding-left: 20px; }
     .callout li { margin: 4px 0; font-size: 0.92rem; }
 
-    /* Sections inside version body */
-    .sec {
-      margin: 0 0 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px dashed var(--border);
-    }
-    .sec:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
+    .sec { margin: 0 0 24px; padding-bottom: 20px; border-bottom: 1px dashed var(--border); }
+    .sec:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
     .sec.hidden-by-cat { display: none; }
-
-    .sec h3 {
-      margin: 0 0 12px;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .sec h4 {
-      margin: 18px 0 10px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text);
-      padding-left: 10px;
-      border-left: 3px solid var(--violet);
-    }
+    .sec h3 { margin: 0 0 12px; font-size: 1.12rem; font-weight: 800; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+    .sec h4 { margin: 18px 0 10px; font-size: 0.98rem; font-weight: 700; color: var(--text); padding-left: 10px; border-left: 3px solid var(--violet); }
     .sec p { margin: 0 0 10px; color: var(--text-muted); font-size: 0.93rem; }
-    .sec ul {
-      margin: 6px 0 10px;
-      padding-left: 22px;
-    }
-    .sec li {
-      margin: 6px 0;
-    }
-    .sec li > ul {
-      margin-top: 5px;
-      margin-bottom: 6px;
-      padding-left: 20px;
-      color: var(--text);
-    }
-    .sec strong {
-      color: var(--text);
-      font-weight: 700;
-    }
+    .sec ul { margin: 6px 0 10px; padding-left: 22px; }
+    .sec li { margin: 6px 0; }
+    .sec li > ul { margin-top: 5px; margin-bottom: 6px; padding-left: 20px; }
 
-    /* Inline Tokens */
     .tag {
-      display: inline;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: var(--tag-bg);
-      border: 1px solid var(--tag-border);
-      color: var(--tag-text);
-      font-weight: 600;
-      font-size: 0.92em;
-      white-space: nowrap;
+      display: inline; padding: 1px 6px; border-radius: 5px;
+      background: var(--tag-bg); border: 1px solid var(--tag-border);
+      color: var(--tag-text); font-weight: 600; font-size: 0.91em; white-space: nowrap;
     }
     code {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.86em;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: var(--code-bg);
-      color: var(--code-text);
-      font-weight: 600;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-size: 0.86em;
+      padding: 1px 6px; border-radius: 5px; background: var(--code-bg);
+      color: var(--code-text); font-weight: 600;
     }
     .val-change {
-      display: inline;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: var(--val-bg);
-      color: var(--val-text);
-      font-weight: 700;
-      font-size: 0.93em;
+      display: inline; padding: 1px 6px; border-radius: 5px;
+      background: var(--val-bg); color: var(--val-text); font-weight: 700; font-size: 0.93em;
     }
-    mark.hl {
-      background: var(--mark-bg);
-      color: var(--mark-text);
-      padding: 0 2px;
-      border-radius: 3px;
-      font-weight: 700;
-    }
+    mark.hl { background: var(--mark-bg); color: var(--mark-text); padding: 0 2px; border-radius: 3px; font-weight: 700; }
 
     /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      margin: 12px 0 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      min-width: 520px;
-    }
-    th, td {
-      text-align: left;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    th {
-      background: var(--bg-subtle);
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.84rem;
-    }
+    .table-wrap { overflow-x: auto; margin: 12px 0 16px; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; min-width: 560px; }
+    th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-subtle); color: var(--gold); font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
     tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: var(--bg-subtle); }
 
+    /* Glossary View */
+    .glossary-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .cheat-card {
+      background: linear-gradient(160deg, var(--bg-card), rgba(168, 85, 247, 0.08));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .cheat-head {
+      padding: 18px 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      cursor: pointer; user-select: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .cheat-card.collapsed .cheat-head { border-bottom-color: transparent; }
+    .cheat-card.collapsed .cheat-body { display: none; }
+    .cheat-body { padding: 18px 22px 22px; }
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .mini-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .mini-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.94rem;
+      color: var(--gold);
+    }
+    .mini-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.87rem;
+      line-height: 1.65;
+    }
+    .mini-box li { margin: 5px 0; }
+
+    .g-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 22px;
+    }
+    .g-card.hidden-by-filter { display: none; }
+    .g-card-head h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: var(--gold);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
+    .g-card-desc { margin: 0 0 12px; font-size: 0.88rem; color: var(--text-muted); }
+    .g-table-wrap { margin: 0; }
+    .g-row.hidden-by-filter { display: none; }
+    .g-zh { width: 19%; min-width: 140px; }
+    .g-jp { width: 18%; min-width: 135px; }
+    .g-sub { width: 14%; min-width: 100px; color: var(--text-muted); font-size: 0.84rem; }
+    .g-desc { width: 36%; }
+    .g-rec { width: 13%; white-space: nowrap; }
+
+    .rec-pill {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+    }
+    .rec-pick { background: var(--teal-soft); color: var(--teal); border: 1px solid rgba(45, 212, 191, 0.35); }
+    .rec-ok { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.35); }
+    .rec-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .rec-ban { background: var(--crimson-soft); color: var(--crimson); border: 1px solid rgba(244, 63, 94, 0.38); }
+    .rec-pass { background: var(--bg-subtle); color: var(--text-dim); border: 1px solid var(--border); }
+
+    .rec-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
     /* Empty state */
     .empty-state {
-      display: none;
-      text-align: center;
-      padding: 56px 24px;
-      background: var(--bg-card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--text-muted);
+      display: none; text-align: center; padding: 52px 24px;
+      background: var(--bg-card); border: 1px dashed var(--border);
+      border-radius: var(--radius); color: var(--text-muted);
     }
     .empty-state.visible { display: block; }
     .empty-state h3 { margin: 0 0 8px; color: var(--text); }
 
     /* Floating controls */
-    .fab-group {
-      position: fixed;
-      right: 20px;
-      bottom: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 150;
-    }
+    .fab-group { position: fixed; right: 20px; bottom: 22px; display: flex; flex-direction: column; gap: 10px; z-index: 150; }
     .fab {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--gold);
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      transition: transform 0.15s, background 0.15s;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--gold);
+      box-shadow: var(--shadow); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 1.05rem; transition: transform 0.15s;
     }
     .fab:hover { transform: translateY(-2px); background: var(--bg-card-hover); }
     #mobile-nav-btn { display: none; }
-
-    /* Mobile Drawer Overlay */
-    .drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.58);
-      z-index: 170;
-    }
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); z-index: 170; }
     .drawer-backdrop.open { display: block; }
 
     footer {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 20px 24px 48px;
-      border-top: 1px solid var(--border);
-      color: var(--text-dim);
-      font-size: 0.82rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+      max-width: 1280px; margin: 0 auto; padding: 20px 24px 48px;
+      border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.82rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
     }
     footer a { color: var(--gold); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
-    /* Responsive */
     @media (max-width: 960px) {
-      .layout {
-        grid-template-columns: 1fr;
-        padding: 18px 14px 80px;
-      }
+      .layout { grid-template-columns: 1fr; padding: 18px 14px 80px; }
+      .glossary-wrap { padding: 16px 14px 80px; }
       .sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: 280px;
-        max-height: 100vh;
-        border-radius: 0 16px 16px 0;
-        z-index: 180;
-        transform: translateX(-105%);
-        transition: transform 0.22s ease;
+        position: fixed; top: 0; left: 0; bottom: 0; width: 280px; max-height: 100vh;
+        border-radius: 0 16px 16px 0; z-index: 180;
+        transform: translateX(-105%); transition: transform 0.22s ease;
       }
       .sidebar.open { transform: translateX(0); }
       #mobile-nav-btn { display: flex; }
       .toolbar { padding: 10px 14px; }
-      .hero { padding: 28px 14px 22px; }
-      .ver-head { padding: 16px 16px 14px; }
-      .ver-body-inner { padding: 16px 16px 20px; }
+      .hero { padding: 24px 14px 18px; }
+      .ver-head, .cheat-head { padding: 16px; }
+      .ver-body-inner, .cheat-body, .g-card { padding: 16px; }
       .ver-num { font-size: 1.18rem; }
       .tag { white-space: normal; }
+      .cheat-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -821,57 +591,69 @@
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-eyebrow">⚔️ GAMECOASTER · OFFICIAL RELEASE NOTES ZH-TW</div>
-      <h1>《地牢深處 <span class="accent">Dungeon Within</span>》完整更新日誌</h1>
-      <p class="hero-desc">依據官方日文 Notion Release Notes 全文精校翻譯為繁體中文，完整收錄自 <strong>v0.7.0 開發者筆記</strong>、<strong>v0.7.0 Build 208</strong> 一路至 <strong>v0.8.1 Build 229</strong> 的所有新系統、魔物超越、六大魔王昇天改版、即時戰鬥重製與細節修正。</p>
+      <div class="hero-top-row">
+        <div class="hero-eyebrow">⚔️ GAMECOASTER · DUNGEON WITHIN 繁體中文百科＆更新日誌</div>
+        <div class="tool-controls">
+          <button class="btn" id="font-btn" onclick="toggleFont()" title="切換字體大小">A+ 放大</button>
+          <button class="btn" id="theme-btn" onclick="toggleTheme()" title="切換深色／淺色模式">☀️ 淺色</button>
+        </div>
+      </div>
+      <h1>《地牢深處 <span class="accent">Dungeon Within</span>》繁中全攻略與更新日誌</h1>
+      <p class="hero-desc">完整收錄 <strong>v0.7.0 ～ v0.8.1</strong> 官方日文更新日誌繁體中文精譯，並整合對照日本非官方 Wiki（WIKIWIKI）的 <strong>戰術手冊中日對照字典</strong>，讓你設定自動指揮時免切翻譯、直接查效果！</p>
       <div class="hero-stats">
-        <span class="stat-pill">📚 完整收錄 <strong>13 篇</strong>（12 版本 ＋ 1 篇前瞻筆記）</span>
-        <span class="stat-pill">🗓️ 時間軸 <strong>2026/10/16 — 2026/11/27</strong></span>
-        <span class="stat-pill">✅ 已讀進度 <strong id="read-progress">0 / 13</strong></span>
-        <span class="stat-pill">🔗 <a href="https://gamecoaster.notion.site/Release-Note-JP-32e4966ac9c3801e92d7f4e6d00462bb" target="_blank" rel="noopener noreferrer">官方日文 Notion 原頁 ↗</a></span>
+        <span class="stat-pill">📜 更新日誌 <strong>13 篇</strong>（v0.7.0 ～ v0.8.1）</span>
+        <span class="stat-pill">📖 中日對照 <strong>191 項</strong>（特性／飛升／詛咒／祝福／事件）</span>
+        <span class="stat-pill">🔗 <a href="https://gamecoaster.notion.site/Release-Note-JP-32e4966ac9c3801e92d7f4e6d00462bb" target="_blank" rel="noopener noreferrer">官方 Notion ↗</a></span>
+        <span class="stat-pill">📚 <a href="https://wikiwiki.jp/dunwith/" target="_blank" rel="noopener noreferrer">日本 Wiki* ↗</a></span>
+      </div>
+
+      <div class="mode-tabs">
+        <button class="mode-tab active" id="tab-notes" onclick="switchMode('notes')">📜 更新日誌（v0.7.0 ～ v0.8.1）</button>
+        <button class="mode-tab" id="tab-glossary" onclick="switchMode('glossary')">📖 中日對照＆戰術手冊百科 <span class="mode-badge">NEW</span></button>
       </div>
     </div>
   </header>
 
-  <div class="toolbar-wrap">
-    <div class="toolbar">
-      <div class="toolbar-row">
-        <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="search-input" placeholder="搜尋關鍵字（例如：自動指揮、奧斯特亞、超越、黃金橡果、遺骨…）按 / 聚焦" autocomplete="off">
-          <button class="search-clear" id="search-clear" onclick="clearSearch()">清除</button>
+  <!-- ==================== VIEW 1: RELEASE NOTES ==================== -->
+  <div class="view-panel active" id="panel-notes">
+    <div class="toolbar-wrap">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-input" placeholder="搜尋更新日誌（如：自動指揮、奧斯特亞、超越、黃金橡果…）按 / 聚焦" autocomplete="off">
+            <button class="search-clear" id="search-clear" onclick="clearSearch()">清除</button>
+          </div>
+          <span class="search-count" id="search-count"></span>
+          <div class="tool-controls">
+            <span class="stat-pill" style="padding:5px 10px">✅ 已讀 <strong id="read-progress">0 / 13</strong></span>
+            <button class="btn" id="sort-btn" onclick="toggleSort()">⇅ 最新優先</button>
+            <button class="btn" onclick="setAllCollapsed(false)">全部展開</button>
+            <button class="btn" onclick="setAllCollapsed(true)">全部收合</button>
+          </div>
         </div>
-        <span class="search-count" id="search-count"></span>
-        <div class="tool-controls">
-          <button class="btn" id="sort-btn" onclick="toggleSort()" title="切換版本排序">⇅ 最新優先</button>
-          <button class="btn" onclick="setAllCollapsed(false)">全部展開</button>
-          <button class="btn" onclick="setAllCollapsed(true)">全部收合</button>
-          <button class="btn" id="font-btn" onclick="toggleFont()" title="切換字體大小">A+</button>
-          <button class="btn" id="theme-btn" onclick="toggleTheme()" title="切換深色／淺色閱讀模式">☀️ 淺色</button>
+        <div class="cat-bar" id="cat-bar">
+          <button class="cat-pill active" data-cat="all" onclick="setCategory('all')">📋 全部分類</button>
+          <button class="cat-pill" data-cat="new" onclick="setCategory('new')">✨ 新增內容</button>
+          <button class="cat-pill" data-cat="combat" onclick="setCategory('combat')">⚔️ 戰鬥與狀態</button>
+          <button class="cat-pill" data-cat="lord" onclick="setCategory('lord')">👑 魔王與權能</button>
+          <button class="cat-pill" data-cat="monster" onclick="setCategory('monster')">👾 魔物與超越</button>
+          <button class="cat-pill" data-cat="facility" onclick="setCategory('facility')">🏰 設施・魔神・遺物</button>
+          <button class="cat-pill" data-cat="system" onclick="setCategory('system')">🛠️ 系統與便利性</button>
+          <button class="cat-pill" data-cat="fix" onclick="setCategory('fix')">🐛 錯誤修正</button>
         </div>
-      </div>
-      <div class="cat-bar" id="cat-bar">
-        <button class="cat-pill active" data-cat="all" onclick="setCategory('all')">📋 全部分類</button>
-        <button class="cat-pill" data-cat="new" onclick="setCategory('new')">✨ 新增內容</button>
-        <button class="cat-pill" data-cat="combat" onclick="setCategory('combat')">⚔️ 戰鬥與狀態</button>
-        <button class="cat-pill" data-cat="lord" onclick="setCategory('lord')">👑 魔王與權能</button>
-        <button class="cat-pill" data-cat="monster" onclick="setCategory('monster')">👾 魔物與超越</button>
-        <button class="cat-pill" data-cat="facility" onclick="setCategory('facility')">🏰 設施・魔神・遺物</button>
-        <button class="cat-pill" data-cat="system" onclick="setCategory('system')">🛠️ 系統與便利性</button>
-        <button class="cat-pill" data-cat="fix" onclick="setCategory('fix')">🐛 錯誤修正</button>
       </div>
     </div>
-  </div>
 
-  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+    <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
 
-  <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-head">
-        <span>版本時間軸</span>
-        <span id="sidebar-count">13 篇</span>
-      </div>
-      <nav class="nav-list" id="nav-list">
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+          <span>版本時間軸</span>
+          <span id="sidebar-count">13 篇</span>
+        </div>
+        <nav class="nav-list" id="nav-list">
 
         <a class="nav-item" href="#v0-8-1" data-nav-id="v0-8-1" data-index="0" onclick="jumpTo('v0-8-1', event)">
           <div class="nav-row">
@@ -1015,10 +797,10 @@
             <span class="nav-date">10-16</span>
           </div>
         </a>
-      </nav>
-    </aside>
+        </nav>
+      </aside>
 
-    <main class="feed" id="feed">
+      <main class="feed" id="feed">
 
       <article class="ver-card" id="v0-8-1" data-index="0" data-date="2026-11-27" data-cats="system fix monster">
         <header class="ver-head" onclick="toggleCard('v0-8-1', event)">
@@ -2710,12 +2492,258 @@
           </div>
         </div>
       </article>
-      <div class="empty-state" id="empty-state">
-        <h3>找不到符合條件的更新項目</h3>
-        <p>請嘗試更換搜尋關鍵字，或將上方分類切回「全部分類」。</p>
-        <button class="btn" onclick="resetFilters()" style="margin-top:10px">重設所有篩選</button>
+        <div class="empty-state" id="empty-state">
+          <h3>找不到符合條件的更新項目</h3>
+          <p>請嘗試更換搜尋關鍵字，或將上方分類切回「全部分類」。</p>
+          <button class="btn" onclick="resetFilters()" style="margin-top:10px">重設所有篩選</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 2: GLOSSARY & TACTICS ==================== -->
+  <div class="view-panel" id="panel-glossary">
+    <div class="toolbar-wrap">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="g-search-input" placeholder="雙向搜尋繁中／日文／效果（如：麻酔針、魔王親衛隊、献金、先鋒、元素迴響…）" autocomplete="off">
+            <button class="search-clear" id="g-search-clear" onclick="clearGlossarySearch()">清除</button>
+          </div>
+          <span class="search-count" id="g-search-count"></span>
+          <div class="rec-filter-bar">
+            <button class="btn active" data-rec-filter="all" onclick="setRecFilter('all')">全部建議</button>
+            <button class="btn" data-rec-filter="pick" onclick="setRecFilter('pick')">🟢 必拿／優先</button>
+            <button class="btn" data-rec-filter="ban" onclick="setRecFilter('ban')">🔴 絕對排除</button>
+            <button class="btn" data-rec-filter="warn" onclick="setRecFilter('warn')">🟡 少點／留意</button>
+          </div>
+        </div>
+        <div class="cat-bar" id="g-cat-bar">
+        <button class="cat-pill active" data-gsec="all" onclick="setGlossarySec('all')">📚 全部對照（191）</button>
+        <button class="cat-pill" data-gsec="traits" onclick="setGlossarySec('traits')">👑 魔王特性 (獻祭)（64）</button>
+        <button class="cat-pill" data-gsec="ascension" onclick="setGlossarySec('ascension')">✨ 魔王飛升＆晉升（38）</button>
+        <button class="cat-pill" data-gsec="curses" onclick="setGlossarySec('curses')">💀 詛咒與災厄（17）</button>
+        <button class="cat-pill" data-gsec="goddess" onclick="setGlossarySec('goddess')">🕊️ 女神祝福（16）</button>
+        <button class="cat-pill" data-gsec="demongod" onclick="setGlossarySec('demongod')">😈 魔神贈禮 (魔王祝福)（26）</button>
+        <button class="cat-pill" data-gsec="events" onclick="setGlossarySec('events')">🎲 事件選項攻略 (23種)（14）</button>
+        <button class="cat-pill" data-gsec="rhea_skills" onclick="setGlossarySec('rhea_skills')">⚡ 蕾亞權能與強化方針（5）</button>
+        <button class="cat-pill" data-gsec="trials" onclick="setGlossarySec('trials')">🔥 試煉項目對照（11）</button>
+        </div>
       </div>
-    </main>
+    </div>
+
+    <div class="glossary-wrap" id="glossary-wrap">
+
+      <section class="cheat-card" id="rhea-cheatsheet">
+        <div class="cheat-head" onclick="document.getElementById('rhea-cheatsheet').classList.toggle('collapsed')">
+          <div>
+            <div class="hero-eyebrow" style="margin-bottom:6px">⚡ 攻略速查・蕾亞物理雷電農場</div>
+            <h3 style="margin:0;font-size:1.15rem">戰術手冊設定懶人包（攻略中文 ↔ 日文 Wiki 一眼對照）</h3>
+          </div>
+          <button class="icon-btn chevron-btn" aria-label="展開或收合">
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+        <div class="cheat-body">
+          <div class="cheat-grid">
+            <div class="mini-box">
+              <h4>1️⃣ 獻祭（魔王特性）</h4>
+              <ul>
+                <li><strong>權能傷害 4/5：</strong><span class="tag">權能基礎</span>（権能の基礎）、<span class="tag">權能基底</span>（権能の基底）、<span class="tag">君主庇護</span>（君主の庇護）、<span class="tag">壓制之鎖</span>（抑圧の鎖）、<span class="tag">壓倒性規模</span>（圧倒的スケール）</li>
+                <li><strong>陷阱緩速＆豁免各 3：</strong><span class="tag">麻醉針</span>（麻酔針）＋ <span class="tag">殘酷環境</span>（残酷な環境）</li>
+                <li><strong>最後點魔王房 -15% 支配：</strong><span class="tag">魔王親衛隊</span>（魔王の親衛隊）</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>2️⃣ 關鍵事件（23 種內必設定）</h4>
+              <ul>
+                <li><span class="tag">血色供奉台</span> → <strong>必拿</strong>（直接多 5 等級差距超大）</li>
+                <li><span class="tag">破碎石像</span> → <strong>選 1（物理減傷）</strong>（艾梅三屬免疫不需非物減）</li>
+                <li><span class="tag">巨龍</span> → <strong>選 % 減傷</strong>（後期固定最大 HP 一樣秒）</li>
+                <li><span class="tag">種族紛爭</span> → <strong>選互不侵犯</strong>（3 死神＋野獸蕾亞＋獨尊艾梅）</li>
+                <li><span class="tag">天秤</span> → <strong>必選公正天秤</strong>（絕不選偏頗天秤）</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>3️⃣ 蕾亞權能＆強化選項</h4>
+              <ul>
+                <li><strong>核心權能：</strong><span class="tag">雷霆鋼鐵</span>（主力群傷佔 50%+，額外傷害不吃命中）＋ <span class="tag">避雷劍</span>（配艾梅電傷破坦）</li>
+                <li><strong>排除：</strong><span class="rec-pill rec-ban" style="padding:1px 6px">閃電球</span></li>
+                <li><strong>技能強化（稀有以上）：</strong>傷害量 ＞ 持續時間 ＞ 冷卻縮短</li>
+                <li><strong>普技強化：</strong>彈倉（裝彈數）＋ 傷害量</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>4️⃣ 魔王飛升＆晉升</h4>
+              <ul>
+                <li><strong>傳說飛升必抓：</strong><span class="tag">元素迴響</span>（超越元素の残響）、<span class="tag">亡靈迴響</span>（超越亡者の残響）、<span class="tag">本質</span>（超越本質）、<span class="tag">魔王完整之軀</span>（完成された肉体※）、<span class="tag">雷霆巨神</span>、<span class="tag">勇猛之冠</span>、<span class="tag">王雷進軍</span>、<span class="tag">榮譽威光</span>、<span class="tag">絕對統率</span></li>
+                <li><strong>晉升必抓：</strong><span class="tag">攻擊訓練</span>、<span class="tag">雷電強化</span>（物+雷+8%）、<span class="tag">屬性強化</span>、<span class="tag">支配力強化</span>、<span class="tag">堅牢設施</span>（陷阱拆解難度點 10）</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>5️⃣ 詛咒與災厄優先順序</h4>
+              <ul>
+                <li><strong>🟢 無感優先吃：</strong><span class="tag">未知</span>、<span class="tag">暴利</span>、<span class="tag">裂隙</span>（亀裂）</li>
+                <li><strong>🟢 推薦順序：</strong><span class="tag">先鋒</span>（前排 AC+3）＞ <span class="tag">鐵甲</span>（全敵 AC+2）＞＞＞ <span class="tag">英雄</span>（勇者の災厄）＞＞＞＞ <span class="tag">頑強</span>（HP+10%）＞＞＞＞＞＞ <span class="tag">準備</span>（副部件，可滿）｜<span class="tag">過密</span>視支配力</li>
+                <li><strong>🔴 絕對排除：</strong><span class="tag">軍勢</span>、<span class="tag">行動</span>（主部件）、<span class="tag">後衛</span>（後排）、<span class="tag">殺戮</span>／<span class="tag">激動</span>（傷害＆行動）、<span class="tag">遺忘</span>（忘却）、<span class="tag">混沌</span></li>
+                <li style="color:var(--text-muted);font-size:0.84rem">💡 <em>先鋒疊 41、鐵甲疊 24 都無感原因：雷霆鋼鐵屬於「額外傷害」，不需要命中檢定，無視敵人 AC！</em></li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>6️⃣ 女神祝福避雷 ＆ 魔神贈禮</h4>
+              <ul>
+                <li><strong>🔴 女神祝福絕對排除：</strong><span class="tag">元素祝福</span>（雷電 -35%）、<span class="tag">物質祝福</span>（物理 -35%）、<span class="tag">安息祝福</span>（扣行動次數）、<span class="tag">獻金祝福</span>（菁英獎勵 -2，農場大忌！）</li>
+                <li><strong>🟢 女神祝福最無傷：</strong><span class="tag">自然祝福</span>（精神/力場/死靈/自然 -35%）</li>
+                <li><strong>😈 魔神贈禮必搶：</strong>梅莉艾爾 <span class="tag">深海泡沫</span>（6 秒無敵+60%臨時HP）、<span class="tag">滿潮珍珠</span>（擋致命傷+50%HP）；塔妮亞 <span class="tag">灰燼王座</span>（權能傷 +30%）</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="g-card" data-gsec-block="traits" id="g-traits">
+        <div class="g-card-head">
+          <div>
+            <h3>👑 魔王特性 (獻祭) <span class="ver-build">依遊戲內圖鑑＆戰術手冊順序排列</span></h3>
+            <p class="g-card-desc">在［魔物聖所 → 獻祭］獲得的常駐特性（v0.7.7 起最多可同時持有 5 個類別）。下方完全對應日文 Wiki 順序與遊戲內繁中戰術手冊列表！</p>
+          </div>
+        </div>
+        <div class="table-wrap g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>繁中名稱（遊戲內／常用）</th><th>日文 Wiki 原名</th><th>分類</th><th>效果說明（含 v0.7~v0.8 改版註記）</th><th>蕾亞農場建議</th></tr></thead>
+            <tbody>
+              <tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>各自為戰</strong></td><td class="g-jp"><code>各個戦闘</code></td><td class="g-sub">孤立小隊</td><td class="g-desc">相鄰無狩獵場的我方隊伍，先攻值與豁免獲得 +3 / +4 / +6 加成。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>孤獨捕食者</strong></td><td class="g-jp"><code>孤独な捕食者</code></td><td class="g-sub">孤立小隊</td><td class="g-desc">相鄰無狩獵場的我方魔物，每次擊殺敵人於該次入侵期間最大 HP +8 / +12 / +16。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="traits"><td class="g-zh"><strong>少數精銳</strong></td><td class="g-jp"><code>少数精鋭</code></td><td class="g-sub">魔王房</td><td class="g-desc">魔王傳播給魔王編隊的能力值提升 +30% / +60% / +100%（魔王自身亦生效）。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>君主之從容</strong></td><td class="g-jp"><code>君主の余裕</code></td><td class="g-sub">魔王房</td><td class="g-desc">魔王編隊交戰開始時及之後每 8 秒（v0.7.2）獲得 8 / 16 / 24 臨時 HP。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="traits"><td class="g-zh"><strong>魔王親衛隊</strong></td><td class="g-jp"><code>魔王の親衛隊</code></td><td class="g-sub">魔王房</td><td class="g-desc">魔王編隊內的魔物支配力消耗減少 -15% / -25% / -35%。★攻略指定「最後一個點魔王房 -15% 支配」即為此項！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>君主之盾</strong></td><td class="g-jp"><code>君主の盾</code></td><td class="g-sub">魔王房</td><td class="g-desc">魔王編隊前排友軍 AC +2 / +3 / +4，參戰及每 8 秒對全體敵人判定挑釁（感知豁免 DC 14/16/18 + 魅力修正）。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="traits"><td class="g-zh"><strong>最後堡壘</strong></td><td class="g-jp"><code>最後の砦</code></td><td class="g-sub">魔王房</td><td class="g-desc">（舊版防包圍；v0.7.2 移除包圍系統後已自新取得候選與圖鑑移除，僅殘留於舊版選單）</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="traits"><td class="g-zh"><strong>魔王四天王</strong></td><td class="g-jp"><code>魔王の四天王</code></td><td class="g-sub">魔王房</td><td class="g-desc">與魔王同隊的魔物全能力值 +2 / +3 / +4（魔王自身亦生效）。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="traits"><td class="g-zh"><strong>軍團指揮官</strong></td><td class="g-jp"><code>軍団の指揮官</code></td><td class="g-sub">軍團／支配</td><td class="g-desc">基礎支配力增加 +30 / +60 / +90。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="traits"><td class="g-zh"><strong>暴君波及力</strong></td><td class="g-jp"><code>暴君の波及力</code></td><td class="g-sub">軍團／支配</td><td class="g-desc">魔王傳播給所有魔物的能力值提升 +25% / +35% / +50%（魔王自身亦生效）。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>壓倒性物量</strong></td><td class="g-jp"><code>圧倒的物量</code></td><td class="g-sub">軍團／支配</td><td class="g-desc">所有魔物支配力消耗 -1 / -2 / -3（最低不低於 1）。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>肉盾</strong></td><td class="g-jp"><code>肉の盾</code></td><td class="g-sub">軍團／犧牲</td><td class="g-desc">我方魔物死亡時，地牢內所有我方獲得 12 / 24 / 36 臨時 HP。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>血之狂亂</strong></td><td class="g-jp"><code>血の狂乱</code></td><td class="g-sub">軍團／犧牲</td><td class="g-desc">我方魔物死亡時，地牢內所有我方傷害檢定 +4 / +8 / +12。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>群體</strong></td><td class="g-jp"><code>群れ</code></td><td class="g-sub">群體</td><td class="g-desc">相鄰有 2 個以上狩獵場的我方隊伍，先攻值與豁免 +2 / +3 / +4。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>群體戰術</strong></td><td class="g-jp"><code>群れの戦術</code></td><td class="g-sub">群體</td><td class="g-desc">相鄰有 3 個以上狩獵場的我方隊伍，傷害檢定 +3 / +6 / +9。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>人海戰術</strong></td><td class="g-jp"><code>人海戦術</code></td><td class="g-sub">群體</td><td class="g-desc">相鄰有 4 個以上狩獵場的我方隊伍，命中檢定獲得優勢且 AC +2 / +4 / +6。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>齒輪加速</strong></td><td class="g-jp"><code>歯車加速</code></td><td class="g-sub">陷阱</td><td class="g-desc">所有陷阱發動時進行智力檢定（DC 12 / 10 / 8），成功時冷卻縮短。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="traits"><td class="g-zh"><strong>堅固陷阱</strong></td><td class="g-jp"><code>強固な罠</code></td><td class="g-sub">陷阱</td><td class="g-desc">所有陷阱耐久度 +1 / +2 / +3，並每 12 秒（v0.7.2）回復 1 點耐久度。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>過載連鎖</strong></td><td class="g-jp"><code>過充電連鎖</code></td><td class="g-sub">陷阱</td><td class="g-desc">陷阱每次發動時，該陷阱傷害檢定無限疊加 +1 / +2 / +3。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="traits"><td class="g-zh"><strong>巧妙設計</strong></td><td class="g-jp"><code>巧妙な設計</code></td><td class="g-sub">陷阱</td><td class="g-desc">所有陷阱解除難度 +2 / +4 / +6；敵人解除失敗時 6 秒內該陷阱解除難度再 +5。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>隱藏之刃</strong></td><td class="g-jp"><code>隠し刃</code></td><td class="g-sub">陷阱</td><td class="g-desc">所有陷阱暴擊所需點數 -2 / -4 / -6。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>空間活用</strong></td><td class="g-jp"><code>空間活用</code></td><td class="g-sub">陷阱</td><td class="g-desc">相鄰有 2 個以上陷阱的陷阱，命中檢定與豁免 DC +3 / +6 / +9。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="traits"><td class="g-zh"><strong>麻醉針</strong></td><td class="g-jp"><code>麻酔針</code></td><td class="g-sub">陷阱（緩速）</td><td class="g-desc">陷阱造成傷害時使敵人移動速度降低 20% / 30% / 40%。★攻略指定「陷阱緩速點 3」即為此項！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="traits"><td class="g-zh"><strong>殘酷環境</strong></td><td class="g-jp"><code>残酷な環境</code></td><td class="g-sub">陷阱（降豁免）</td><td class="g-desc">受［麻醉針］鈍化影響的敵人，所有豁免與 AC 降低 2 / 4 / 6。★攻略指定「豁免點 3」即為此項！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>魯莽攻擊</strong></td><td class="g-jp"><code>無謀な攻撃</code></td><td class="g-sub">近戰物理</td><td class="g-desc">近戰攻擊獲得命中優勢（敵人近戰打我方也有優勢），所有物理傷害檢定 +3 / +5 / +7。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>暴擊強化</strong></td><td class="g-jp"><code>クリティカル向上</code></td><td class="g-sub">近戰物理</td><td class="g-desc">物理攻擊暴擊所需點數 -1 / -2 / -3。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>殘酷暴擊</strong></td><td class="g-jp"><code>残酷なクリティカル</code></td><td class="g-sub">近戰物理</td><td class="g-desc">物理攻擊暴擊時，額外多擲 1 / 2 / 3 顆傷害骰。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>決戰一擊</strong></td><td class="g-jp"><code>決戦の一撃</code></td><td class="g-sub">近戰物理</td><td class="g-desc">近戰攻擊命中 -5，命中時傷害檢定 +8 / +12 / +16。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>狂亂餘勢</strong></td><td class="g-jp"><code>狂乱の余勢</code></td><td class="g-sub">近戰物理</td><td class="g-desc">物理攻擊未命中時，對該敵人的下次物理攻擊獲優勢且追加 1 / 2 / 3 顆傷害骰。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>招架與反擊</strong></td><td class="g-jp"><code>受け流しと反撃</code></td><td class="g-sub">近戰物理</td><td class="g-desc">閃避近戰攻擊時回復 1 次基本攻擊（v0.7.2 改為每魔物冷卻 6 秒）。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>嗜血渴望</strong></td><td class="g-jp"><code>血の渇望</code></td><td class="g-sub">近戰物理</td><td class="g-desc">近戰物理擊殺敵人時回復 HP，並於 12 秒內提升 AC（v0.7.2）。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>法師殺手</strong></td><td class="g-jp"><code>魔法使い殺し</code></td><td class="g-sub">反制法術</td><td class="g-desc">敵人施放法術（含支援法術）時強制體質豁免，失敗則取消施法並沉默 3 / 6 / 9 秒。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>引火點瞄準</strong></td><td class="g-jp"><code>発火点照準</code></td><td class="g-sub">屬性（火炎）</td><td class="g-desc">火炎攻擊命中檢定與火炎法術豁免 DC +2 / +4 / +6。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>絕對零度</strong></td><td class="g-jp"><code>絶対零度</code></td><td class="g-sub">屬性（冰冷）</td><td class="g-desc">冰冷攻擊命中檢定與冰冷法術豁免 DC +2 / +4 / +6。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>貫穿寒氣</strong></td><td class="g-jp"><code>貫く寒気</code></td><td class="g-sub">屬性（冰冷）</td><td class="g-desc">冰冷攻擊／法術傷害骰數 +1 / +2 / +3。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>永久凍土</strong></td><td class="g-jp"><code>永久凍土</code></td><td class="g-sub">屬性（冰冷）</td><td class="g-desc">冰冷攻擊／法術傷害骰面提升 1 階（例：d6→d8）。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>魔王寒氣</strong></td><td class="g-jp"><code>魔王の寒気</code></td><td class="g-sub">屬性（冰冷）</td><td class="g-desc">冰冷攻擊／法術傷害額外增加魔王傳播能力加成的 50%。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="traits"><td class="g-zh"><strong>閃電狂潮</strong></td><td class="g-jp"><code>稲妻の殺到</code></td><td class="g-sub">屬性（雷電）</td><td class="g-desc">雷電攻擊命中檢定與雷電法術豁免 DC +2 / +4 / +6。★雷電隊可留意是否影響權能。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="traits"><td class="g-zh"><strong>分岔雷電</strong></td><td class="g-jp"><code>枝分かれする雷電</code></td><td class="g-sub">屬性（雷電）</td><td class="g-desc">雷電攻擊／法術傷害骰數 +1 / +2 / +3。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="traits"><td class="g-zh"><strong>天上雷電</strong></td><td class="g-jp"><code>天上の稲妻</code></td><td class="g-sub">屬性（雷電）</td><td class="g-desc">雷電攻擊／法術傷害骰面提升 1 階（例：d6→d8）。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>溶解之手</strong></td><td class="g-jp"><code>溶解の手</code></td><td class="g-sub">屬性（酸／自然）</td><td class="g-desc">酸／自然攻擊命中與豁免 DC +2 / +4 / +6。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>滿溢酸液</strong></td><td class="g-jp"><code>溢れる酸</code></td><td class="g-sub">屬性（酸／自然）</td><td class="g-desc">酸／自然攻擊傷害骰數 +1 / +2 / +3。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>猛毒注入</strong></td><td class="g-jp"><code>猛毒注入</code></td><td class="g-sub">屬性（毒／自然）</td><td class="g-desc">毒攻擊命中與豁免 DC +2 / +4 / +6。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>振動共鳴</strong></td><td class="g-jp"><code>振動共鳴</code></td><td class="g-sub">屬性（雷鳴）</td><td class="g-desc">雷鳴攻擊命中與豁免 DC +2 / +4 / +6。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>迴響轟鳴</strong></td><td class="g-jp"><code>鳴り響く轟音</code></td><td class="g-sub">屬性（雷鳴）</td><td class="g-desc">雷鳴攻擊傷害骰數 +1 / +2 / +3。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>死亡之手</strong></td><td class="g-jp"><code>死の手</code></td><td class="g-sub">屬性（死靈）</td><td class="g-desc">死靈攻擊命中與豁免 DC +2 / +4 / +6。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>濃郁黑暗</strong></td><td class="g-jp"><code>濃い闇</code></td><td class="g-sub">屬性（死靈）</td><td class="g-desc">死靈攻擊傷害骰數 +1 / +2 / +3。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>靈魂收割</strong></td><td class="g-jp"><code>魂の収穫</code></td><td class="g-sub">屬性（死靈）</td><td class="g-desc">死靈攻擊傷害骰面提升 1 階。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>審判之光</strong></td><td class="g-jp"><code>裁きの光</code></td><td class="g-sub">屬性（光輝）</td><td class="g-desc">光輝攻擊命中與豁免 DC +2 / +4 / +6。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>耀眼閃光</strong></td><td class="g-jp"><code>眩い閃光</code></td><td class="g-sub">屬性（光輝）</td><td class="g-desc">光輝攻擊傷害骰數 +1 / +2 / +3。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>神聖之炎</strong></td><td class="g-jp"><code>聖なる炎</code></td><td class="g-sub">屬性（光輝）</td><td class="g-desc">光輝攻擊傷害骰面提升 1 階。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>精神支配</strong></td><td class="g-jp"><code>精神支配</code></td><td class="g-sub">屬性（精神）</td><td class="g-desc">精神攻擊命中與豁免 DC +2 / +4 / +6。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>崩壞自我</strong></td><td class="g-jp"><code>崩壊する自我</code></td><td class="g-sub">屬性（精神）</td><td class="g-desc">精神攻擊傷害骰數 +1 / +2 / +3。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>靈魂破壞</strong></td><td class="g-jp"><code>魂の破壊</code></td><td class="g-sub">屬性（精神）</td><td class="g-desc">精神攻擊傷害骰面提升 1 階。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>魔王幻影</strong></td><td class="g-jp"><code>魔王の幻影</code></td><td class="g-sub">屬性（精神）</td><td class="g-desc">精神攻擊傷害額外增加魔王傳播能力加成的 50%。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>純粹魔力</strong></td><td class="g-jp"><code>純粋魔力</code></td><td class="g-sub">屬性（力場）</td><td class="g-desc">力場攻擊命中與豁免 DC +2 / +4 / +6。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>凝集力場</strong></td><td class="g-jp"><code>凝集された力場</code></td><td class="g-sub">屬性（力場）</td><td class="g-desc">力場攻擊傷害骰數 +1 / +2 / +3。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="traits"><td class="g-zh"><strong>崩壞之力</strong></td><td class="g-jp"><code>崩壊の力</code></td><td class="g-sub">屬性（力場）</td><td class="g-desc">力場攻擊傷害骰面提升 1 階。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="traits"><td class="g-zh"><strong>權能基礎</strong></td><td class="g-jp"><code>権能の基礎</code></td><td class="g-sub">權能（核心）</td><td class="g-desc">魔王權能造成的傷害與治療骰檢定獲得 +4 / +7 / +10 加成。★攻略「拿魔王權能傷害 4/5」主力！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="traits"><td class="g-zh"><strong>權能基底</strong></td><td class="g-jp"><code>権能の基底</code></td><td class="g-sub">權能（核心）</td><td class="g-desc">權能傷害量獲得的魔王能力值加成提升 +30% / +60% / +100%。★攻略「拿魔王權能傷害 4/5」主力！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="traits"><td class="g-zh"><strong>君主庇護</strong></td><td class="g-jp"><code>君主の庇護</code></td><td class="g-sub">權能（核心）</td><td class="g-desc">以權能擊殺敵人（v0.7.2）賦予全體我方臨時 HP 與持續 6 秒全豁免加成。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="traits"><td class="g-zh"><strong>壓制之鎖</strong></td><td class="g-jp"><code>抑圧の鎖</code></td><td class="g-sub">權能（核心）</td><td class="g-desc">權能對敵人造成實際傷害時（v0.7.5），降低敵人 AC 與全豁免 2 / 3 / 4。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="traits"><td class="g-zh"><strong>壓倒性規模</strong></td><td class="g-jp"><code>圧倒的スケール</code></td><td class="g-sub">權能（核心）</td><td class="g-desc">使用權能時，該次入侵期間魔王全能力值 +2 / +4 / +6（直接拉高權能傷害與傳播！）。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="traits"><td class="g-zh"><strong>命運操縱</strong></td><td class="g-jp"><code>運命操作</code></td><td class="g-sub">權能（冷卻）</td><td class="g-desc">縮短究極權能冷卻時間（v0.7.1 配合新權能系統已調整效果）。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="g-card" data-gsec-block="ascension" id="g-ascension">
+        <div class="g-card-head">
+          <div>
+            <h3>✨ 魔王飛升＆晉升 <span class="ver-build">共通 25 項 ＋ 蕾亞專屬 12 項</span></h3>
+            <p class="g-card-desc">遊戲中「魔王晉升」（一般／稀有／英雄，精鋭與中頭目戰掉落）與「魔王飛升」（傳說等級，頭目戰後出現）。已同步更新至 v0.8.0 最新平衡數值！</p>
+          </div>
+        </div>
+        <div class="table-wrap g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>繁中名稱（遊戲內／攻略）</th><th>日文 Wiki 原名</th><th>階級／歸屬</th><th>效果說明（含 v0.7.6～v0.8.0 最新數值）</th><th>蕾亞農場建議</th></tr></thead>
+            <tbody>
+              <tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>超越元素殘響 / 元素迴響</strong></td><td class="g-jp"><code>超越した元素の残響 / 元素の残響</code></td><td class="g-sub">傳說 / 英雄（共通）</td><td class="g-desc">7～9 等（英雄為 1～6 等）精靈種族獲得額外副部件槽（僅裝無形部件）。★攻略點名必找「元素迴響」（給艾梅塞無形副部件）！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>超越亡者殘響 / 亡靈迴響</strong></td><td class="g-jp"><code>超越した亡者の残響 / 亡者の残響</code></td><td class="g-sub">傳說 / 英雄（共通）</td><td class="g-desc">7～9 等（英雄為 1～6 等）不死種族獲得額外副部件槽（僅裝無形部件）。★攻略點名必找「亡靈迴響」（給 3 死神）！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>超越（亡者/元素/野性）本質</strong></td><td class="g-jp"><code>超越した(亡者/元素/野性)の本質</code></td><td class="g-sub">傳說 / 英雄（共通）</td><td class="g-desc">7～9 等（英雄為 1～6 等）對應種族獲得額外主部件槽（僅裝無形部件）。★攻略點名必找「本質」！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>魔王完整之軀 / 完成之軀</strong></td><td class="g-jp"><code>完成された肉体</code></td><td class="g-sub">傳說（共通）</td><td class="g-desc">魔王可多裝備 1 個主部件與 1 個副部件。⚠️注意：舊版 Wiki 記載會禁用權能，但攻略在蕾亞權能流指名選取，請於遊戲內確認現行版本是否已移除禁用權能限制，或改為純加部件槽！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>絕對統率</strong></td><td class="g-jp"><code>絶対統率</code></td><td class="g-sub">傳說（共通）</td><td class="g-desc">魔王傷害骰傷害 +40%，其他全體我方傷害骰傷害 +20%。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>雙重發動</strong></td><td class="g-jp"><code>二重発動</code></td><td class="g-sub">傳說（共通）</td><td class="g-desc">通常權能必定額外發動 1 次（權能流超高收益）。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>擴張王座</strong></td><td class="g-jp"><code>拡張された玉座</code></td><td class="g-sub">傳說（共通）</td><td class="g-desc">每擴張地牢 1 次，魔王房可配置魔物數 +1。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>不屈親衛隊</strong></td><td class="g-jp"><code>不屈の親衛隊</code></td><td class="g-sub">傳說（共通）</td><td class="g-desc">魔王房內有其他魔物存活時，魔王承受所有傷害減半。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>大君主之心</strong></td><td class="g-jp"><code>大君主の心臓</code></td><td class="g-sub">傳說（共通）</td><td class="g-desc">魔王最大 HP 增加「體質修正值 × 24」。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>君主骨架</strong></td><td class="g-jp"><code>君主の骨格</code></td><td class="g-sub">傳說（共通）</td><td class="g-desc">魔王體質 +20，且承受所有傷害減少等同體質修正值。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="ascension"><td class="g-zh"><strong>最後希望</strong></td><td class="g-jp"><code>最後の希望</code></td><td class="g-sub">傳說（共通）</td><td class="g-desc">地牢內我方魔物陣亡時，魔王疊加全豁免與傷害加成。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="ascension"><td class="g-zh"><strong>傲慢王座</strong></td><td class="g-jp"><code>傲慢の玉座</code></td><td class="g-sub">傳說（共通）</td><td class="g-desc">魔王房無法配置其他魔物，但魔王傷害／HP 加成翻倍、行動次數 +2。⚠️與「3 死神+蕾亞」配置衝突，不選！</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>究極權能</strong></td><td class="g-jp"><code>究極の権能</code></td><td class="g-sub">傳說（共通）</td><td class="g-desc">選擇獲得 1 個究極權能。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>雷霆巨神</strong></td><td class="g-jp"><code>雷霆の巨神</code></td><td class="g-sub">傳說（蕾亞）</td><td class="g-desc">【v0.8.0】全體我方物理與雷電基礎傷害骰 +1 顆（蕾亞 +3 顆），並獲雷電抗性（蕾亞含物理抗性）。★必拿！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>勇猛之冠</strong></td><td class="g-jp"><code>勇猛の冠</code></td><td class="g-sub">傳說（蕾亞）</td><td class="g-desc">【v0.8.0】擴大至魔王與全體我方：每層［勇猛］物理與雷電傷害 +3%、最大 HP +4%。★必拿！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>王雷進軍</strong></td><td class="g-jp"><code>王雷の進軍</code></td><td class="g-sub">傳說（蕾亞）</td><td class="g-desc">【v0.8.0】不消耗勇猛，每 5 秒對全場交戰敵人造成 2d8+力量+每層勇猛 1d4 雷電傷害，並附［雷電烙印］（每層雷傷 +2%，上限 10 層）。★必拿！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>榮譽威光</strong></td><td class="g-jp"><code>名誉の威光</code></td><td class="g-sub">傳說（蕾亞）</td><td class="g-desc">【v0.7.6】每 1 級［榮譽等級］提供 HP 與傷害骰傷害 +8%。★必拿！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>不滅榮譽</strong></td><td class="g-jp"><code>不滅の名誉</code></td><td class="g-sub">傳說（蕾亞）</td><td class="g-desc">［勇猛］層數衰減時，不會低於目前［榮譽等級］。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>雷電強化</strong></td><td class="g-jp"><code>電撃強化</code></td><td class="g-sub">一般（蕾亞）</td><td class="g-desc">【v0.8.0】我方物理與雷電傷害 +8%（舊版為純電擊 +10%）。★攻略「所有給物理雷電傷害的」必點！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>榮譽高揚</strong></td><td class="g-jp"><code>名誉の高揚</code></td><td class="g-sub">一般（蕾亞）</td><td class="g-desc">提升［榮譽等級］提供的能力值加成幅度（v0.7.0 數值減半調整）。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>榮譽等級強化</strong></td><td class="g-jp"><code>名誉レベル強化</code></td><td class="g-sub">一般（蕾亞）</td><td class="g-desc">【v0.7.6】榮譽經驗值獲得 +15%，且每通關 1 關提升［榮譽等級］上限 +1。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>榮譽勇猛</strong></td><td class="g-jp"><code>名誉の勇猛</code></td><td class="g-sub">稀有（蕾亞）</td><td class="g-desc">每 8 秒以榮譽等級為上限補充最多 2 層［勇猛］。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>榮譽技量</strong></td><td class="g-jp"><code>名誉の技量</code></td><td class="g-sub">稀有（蕾亞）</td><td class="g-desc">擁有榮譽等級的我方，命中檢定與法術豁免 DC +2。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>榮譽極限</strong></td><td class="g-jp"><code>名誉の限界</code></td><td class="g-sub">英雄（蕾亞）</td><td class="g-desc">［榮譽等級］上限 +2。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>勇猛之傲</strong></td><td class="g-jp"><code>勇猛の誇り</code></td><td class="g-sub">英雄（蕾亞）</td><td class="g-desc">【v0.8.0】每級榮譽等級使勇猛獲得的臨時 HP +10%。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>攻擊訓練</strong></td><td class="g-jp"><code>攻撃訓練</code></td><td class="g-sub">一般（晉升）</td><td class="g-desc">所有我方傷害骰傷害 +6%。★攻略「晉升找提升傷害」必點！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>〇〇強化（力量/敏捷等）</strong></td><td class="g-jp"><code>〇〇強化</code></td><td class="g-sub">一般（晉升）</td><td class="g-desc">魔王對應主要能力值 +3。★攻略「晉升找提升屬性」必點！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>統率強化</strong></td><td class="g-jp"><code>統率強化</code></td><td class="g-sub">英雄（晉升）</td><td class="g-desc">魔王全主要能力值 +2，其他所有我方全主要能力值 +1。★必點！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>支配力強化</strong></td><td class="g-jp"><code>支配力強化</code></td><td class="g-sub">一般～傳說（晉升）</td><td class="g-desc">最大支配力增加 +40 / +55 / +70 / +100。★攻略「晉升找支配」必點！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="ascension"><td class="g-zh"><strong>堅牢設施</strong></td><td class="g-jp"><code>堅牢な施設</code></td><td class="g-sub">稀有（晉升）</td><td class="g-desc">所有設施耐久度 +1，且陷阱解除難度 +1。★攻略「陷阱拆解難度點個 10（給寒冰多幾次發動）」即為此項！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>流動控制</strong></td><td class="g-jp"><code>流れの制御</code></td><td class="g-sub">稀有（晉升）</td><td class="g-desc">設施發動速度 +2%，權能充能速度 +4%。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>生存訓練</strong></td><td class="g-jp"><code>生存訓練</code></td><td class="g-sub">一般（晉升）</td><td class="g-desc">所有我方最大 HP +8%，並於戰鬥中週期性回復 HP（v0.7.2）。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="ascension"><td class="g-zh"><strong>HP 強化</strong></td><td class="g-jp"><code>HP強化</code></td><td class="g-sub">一般（晉升）</td><td class="g-desc">魔王最大 HP +20。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="ascension"><td class="g-zh"><strong>防禦訓練</strong></td><td class="g-jp"><code>防御訓練</code></td><td class="g-sub">一般（晉升）</td><td class="g-desc">所有我方 AC +3。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>敏捷行動</strong></td><td class="g-jp"><code>素早い行動</code></td><td class="g-sub">稀有（晉升）</td><td class="g-desc">經過訓練的魔物追加行動機率 +10%。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="ascension"><td class="g-zh"><strong>高速齒輪</strong></td><td class="g-jp"><code>高速ギア</code></td><td class="g-sub">稀有（晉升）</td><td class="g-desc">經過改造的設施發動速度 +10%。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="ascension"><td class="g-zh"><strong>精密設計</strong></td><td class="g-jp"><code>精密設計</code></td><td class="g-sub">英雄（晉升）</td><td class="g-desc">所有陷阱傷害擲骰兩次取高值。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="ascension"><td class="g-zh"><strong>迴避詛咒</strong></td><td class="g-jp"><code>呪い回避</code></td><td class="g-sub">英雄（晉升）</td><td class="g-desc">跳過下 1 次詛咒或災厄選擇並消耗 1 層。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="g-card" data-gsec-block="curses" id="g-curses">
+        <div class="g-card-head">
+          <div>
+            <h3>💀 詛咒與災厄 <span class="ver-build">全 17 項完整收錄（含攻略優先順序）</span></h3>
+            <p class="g-card-desc">中頭目戰後選取「詛咒」，頭目戰後選取「災厄」。★核心觀念：雷霆鋼鐵的群體傷害屬於「額外傷害」，不吃命中檢定，因此敵人 AC 再高（先鋒／鐵甲）都無感！</p>
+          </div>
+        </div>
+        <div class="table-wrap g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>繁中名稱（攻略簡稱）</th><th>日文 Wiki 原名</th><th>類型</th><th>效果說明</th><th>攻略建議順序</th></tr></thead>
+            <tbody>
+              <tr class="g-row" data-rec="pick" data-gsec="curses"><td class="g-zh"><strong>未知</strong></td><td class="g-jp"><code>未知の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">隔天起可訪問的節點不再預先公開。★農場影響幾乎為零！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="curses"><td class="g-zh"><strong>暴利</strong></td><td class="g-jp"><code>暴利の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">商店隨機 1 件商品停售，所有商品價格 +20%。★農場影響幾乎為零！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="curses"><td class="g-zh"><strong>裂隙（龜裂）</strong></td><td class="g-jp"><code>亀裂の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">所有我方受暴擊時 AC -1（上限 -10）。★後期原本就靠無敵/減傷，幾乎沒差！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="curses"><td class="g-zh"><strong>先鋒</strong></td><td class="g-jp"><code>先鋒の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">前排敵人 AC +3。★【順位 1】疊 41 層也無感，因雷霆鋼鐵額外群傷不需命中檢定！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="curses"><td class="g-zh"><strong>鐵甲</strong></td><td class="g-jp"><code>鉄甲の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">所有敵人 AC +2。★【順位 2】疊 24 層也無感，理由同上！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="curses"><td class="g-zh"><strong>準備</strong></td><td class="g-jp"><code>準備の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">所有敵人額外裝備 1 個隨機副部件出場。★攻略註明「可點滿」，順位在頑強之後。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="curses"><td class="g-zh"><strong>過密</strong></td><td class="g-jp"><code>過密の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">所有設施與魔物支配力消耗 +2。★依自身支配力餘裕自行決定。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="curses"><td class="g-zh"><strong>英雄（勇者災厄）</strong></td><td class="g-jp"><code>勇者の災厄</code></td><td class="g-sub">災厄</td><td class="g-desc">所有普通與菁英勇者的 HP、最終傷害、追加行動機率 +15%。★【順位 3】後期膨脹嚴重，盡量少點！</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="curses"><td class="g-zh"><strong>頭目災厄</strong></td><td class="g-jp"><code>ボスの災厄</code></td><td class="g-sub">災厄</td><td class="g-desc">所有頭目勇者的 HP、最終傷害、追加行動機率 +10%。★同上盡量少點。</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="curses"><td class="g-zh"><strong>頑強</strong></td><td class="g-jp"><code>頑強の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">所有敵人 HP +10%。★【順位 4】後期血量膨脹很快，盡量少點！</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="curses"><td class="g-zh"><strong>軍勢</strong></td><td class="g-jp"><code>軍勢の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">入侵敵人數量 +10%。❌ 拖慢農場速度＋增加後期壓力，絕對不選！</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="curses"><td class="g-zh"><strong>行動</strong></td><td class="g-jp"><code>行動の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">所有敵人額外裝備 1 個隨機主部件出場。❌ 大幅拉高敵人輸出與技能次數，不選！</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="curses"><td class="g-zh"><strong>後衛（後排）</strong></td><td class="g-jp"><code>後衛の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">後排敵人追加行動機率 +10%。❌ 提升後排與行動次數，不選！</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="curses"><td class="g-zh"><strong>殺戮（傷害）</strong></td><td class="g-jp"><code>殺戮の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">敵人最終傷害 +10%。❌ 提升敵人傷害，不選！</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="curses"><td class="g-zh"><strong>激動（傷害＋行動）</strong></td><td class="g-jp"><code>激動の呪い</code></td><td class="g-sub">詛咒</td><td class="g-desc">所有敵人傷害骰 +5% 且追加行動機率 +5%。❌ 同時加傷害與行動次數，不選！</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="curses"><td class="g-zh"><strong>遺忘</strong></td><td class="g-jp"><code>忘却の災厄</code></td><td class="g-sub">災厄</td><td class="g-desc">隨機刪除 2 個已持有的昇級或昇天效果。❌ 毀流派，絕對不考慮！</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="curses"><td class="g-zh"><strong>混沌</strong></td><td class="g-jp"><code>混沌の災厄</code></td><td class="g-sub">災厄</td><td class="g-desc">立即消耗並隨機獲得 3 個詛咒。❌ 不可控大雷，絕對不考慮！</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="g-card" data-gsec-block="goddess" id="g-goddess">
+        <div class="g-card-head">
+          <div>
+            <h3>🕊️ 女神祝福 <span class="ver-build">全 16 項（含 v0.7.5 新增 3 屬性）</span></h3>
+            <p class="g-card-desc">第 1、3、5、7 關首場普通戰後三選一的敵方增益，第 8 關會進一步強化。★戰術手冊設定重點：把下面 4 大雷區設為［排除］！</p>
+          </div>
+        </div>
+        <div class="table-wrap g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>繁中名稱</th><th>日文 Wiki 原名</th><th>一般效果</th><th>第 8 關強化效果</th><th>蕾亞農場建議</th></tr></thead>
+            <tbody>
+              <tr class="g-row" data-rec="ban" data-gsec="goddess"><td class="g-zh"><strong>元素祝福</strong></td><td class="g-jp"><code>元素の祝福</code></td><td class="g-sub">【v0.7.5 新增】敵人承受火、冰、雷、光輝傷害 -20%。</td><td class="g-desc">減免提升至 -35%（★攻略指明「雷電 -35% 不選」！）</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="goddess"><td class="g-zh"><strong>物質祝福</strong></td><td class="g-jp"><code>物質の祝福</code></td><td class="g-sub">【v0.7.5 新增】敵人承受物理傷害 -20%。</td><td class="g-desc">減免提升至 -35%（★攻略指明「物理 -35% 不選」！）</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="goddess"><td class="g-zh"><strong>安息祝福</strong></td><td class="g-jp"><code>安息の祝福</code></td><td class="g-sub">【v0.7.2 改編】週期性消耗我方 1 次行動機會。</td><td class="g-desc">觸發間隔大幅縮短（★攻略指明「行動次數不選」！）</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="goddess"><td class="g-zh"><strong>獻金祝福</strong></td><td class="g-jp"><code>献金の祝福</code></td><td class="g-sub">每關前 1 次［精銳戰］與［頭目戰］無法獲得任何獎勵。</td><td class="g-desc">增至前 2 次無獎勵（★攻略指明「菁英獎勵 -2 不選」，農場最傷！）</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="goddess"><td class="g-zh"><strong>進軍祝福</strong></td><td class="g-jp"><code>進軍の祝福</code></td><td class="g-sub">【v0.7.5 改編】所有敵人能力冷卻縮短 25%。</td><td class="g-desc">縮短幅度增至 40%（變相增加敵人行動次數，不推薦）</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="goddess"><td class="g-zh"><strong>封鎖祝福</strong></td><td class="g-jp"><code>封鎖の祝福</code></td><td class="g-sub">【v0.8.0 改編】每 16 秒隨機消耗我方 1 個可用反應行動。</td><td class="g-desc">縮短為每 12 秒觸發</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="goddess"><td class="g-zh"><strong>忍耐祝福</strong></td><td class="g-jp"><code>忍耐の祝福</code></td><td class="g-sub">魔王權能冷卻增加 +1。</td><td class="g-desc">冷卻增加 +2（權能輸出流盡量避開）</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="goddess"><td class="g-zh"><strong>自然祝福</strong></td><td class="g-jp"><code>自然の祝福</code></td><td class="g-sub">【v0.7.5 新增】敵人承受精神、力場、死靈、自然傷害 -20%。</td><td class="g-desc">減免提升至 -35%（★物理雷電隊影響最小，最優先吃！）</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="goddess"><td class="g-zh"><strong>加護祝福</strong></td><td class="g-jp"><code>加護の祝福</code></td><td class="g-sub">每 14.4 秒敵人無效化下次暴擊（轉為普通命中）。</td><td class="g-desc">間隔縮短（額外傷害為主時影響小）</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="goddess"><td class="g-zh"><strong>淨化祝福</strong></td><td class="g-jp"><code>浄化の祝福</code></td><td class="g-sub">每 12 秒敵人無視下 1 次狀態異常。</td><td class="g-desc">間隔縮短</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="goddess"><td class="g-zh"><strong>聖槍祝福</strong></td><td class="g-jp"><code>聖槍の祝福</code></td><td class="g-sub">敵人首進魔王房時，對魔王房內我方造成［關卡］d6 固定傷害。</td><td class="g-desc">骰面增至 d10</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="goddess"><td class="g-zh"><strong>看破祝福</strong></td><td class="g-jp"><code>看破の祝福</code></td><td class="g-sub">每 19.2 秒我方下次受擊必定被暴擊。</td><td class="g-desc">縮短為每 5 秒</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="goddess"><td class="g-zh"><strong>沈默祝福</strong></td><td class="g-jp"><code>沈黙の祝福</code></td><td class="g-sub">每次入侵所有陷阱前 2 次發動不發。</td><td class="g-desc">增至前 4 次不發（靠寒冰陷阱時留意）</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="goddess"><td class="g-zh"><strong>聖域祝福</strong></td><td class="g-jp"><code>聖域の祝福</code></td><td class="g-sub">每關隨機 1 處狩獵場敵人全檢定優勢。</td><td class="g-desc">增至 2 處</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="goddess"><td class="g-zh"><strong>貢物祝福</strong></td><td class="g-jp"><code>貢物の祝福</code></td><td class="g-sub">魔王最大支配力減少 20%。</td><td class="g-desc">減少 40%（缺支配力時勿選）</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="goddess"><td class="g-zh"><strong>行軍祝福</strong></td><td class="g-jp"><code>行軍の祝福</code></td><td class="g-sub">入侵敵人隊伍數增加 20%（至少 +1 隊）。</td><td class="g-desc">增至 +40%（至少 +2 隊，拖慢農場時間）</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="g-card" data-gsec-block="demongod" id="g-demongod">
+        <div class="g-card-head">
+          <div>
+            <h3>😈 魔神贈禮 (魔王祝福) <span class="ver-build">三大魔神 24 項（v0.7.4 最新數值）</span></h3>
+            <p class="g-card-desc">［諸神之戰］戰役遭遇魔神（莉莉絲／塔妮亞／梅莉艾爾）可選取的贈禮。★攻略方針：「找能提升怪物存活拖時間和無敵的（梅莉艾爾），或是提升權能傷害的（塔妮亞）」！</p>
+          </div>
+        </div>
+        <div class="table-wrap g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>繁中名稱</th><th>日文 Wiki 原名</th><th>魔神</th><th>最新效果說明（已套用 v0.7.4 改版）</th><th>蕾亞農場建議</th></tr></thead>
+            <tbody>
+              <tr class="g-row" data-rec="pick" data-gsec="demongod"><td class="g-zh"><strong>深海泡沫</strong></td><td class="g-jp"><code>深海の泡</code></td><td class="g-sub">❄️ 梅莉艾爾</td><td class="g-desc">所有我方參戰獲得行動中也維持的「6 秒無敵」，無敵結束後再獲 8 秒「最大 HP 60% 臨時 HP」。★最強拖時間無敵神物！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="demongod"><td class="g-zh"><strong>滿潮珍珠</strong></td><td class="g-jp"><code>満潮の真珠</code></td><td class="g-sub">❄️ 梅莉艾爾</td><td class="g-desc">全體最大 HP +25%（無陣亡過關成長至 +50%），且每場入侵各我方可抵擋 1 次致命傷並以 50% HP 存活！★最強保命！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="demongod"><td class="g-zh"><strong>極夜貝殼鎧</strong></td><td class="g-jp"><code>極夜の貝殻鎧</code></td><td class="g-sub">❄️ 梅莉艾爾</td><td class="g-desc">全體獲冰冷抗性、凍傷免疫，且受到敵人傷害減少 15%。★泛用減傷存活！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="demongod"><td class="g-zh"><strong>深海法螺</strong></td><td class="g-jp"><code>深海の法螺貝</code></td><td class="g-sub">❄️ 梅莉艾爾</td><td class="g-desc">各敵人首次參戰吃 2 秒［冰結］與 4 層［惡寒］（每層冰傷 +8%）。★開場控場拖時間！</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="demongod"><td class="g-zh"><strong>深海詛咒</strong></td><td class="g-jp"><code>深海の呪い</code></td><td class="g-sub">❄️ 梅莉艾爾</td><td class="g-desc">選定陷阱附帶 8d8（遞增至 16d8）冰冷傷害與 6 秒［束縛］。★拖時間配寒冰陷阱！</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>梅莉艾爾的呼喚</strong></td><td class="g-jp"><code>メリエルの呼び声</code></td><td class="g-sub">❄️ 梅莉艾爾</td><td class="g-desc">選定魔物感知／魅力 +12，每 4 秒對同房敵人造成 4d8 冰傷並上惡寒。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>極海蒼晶</strong></td><td class="g-jp"><code>極海の蒼晶</code></td><td class="g-sub">❄️ 梅莉艾爾</td><td class="g-desc">冰冷傷害 +30%，暴擊時骰數 +1、骰面 +1 階。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>霜之珠</strong></td><td class="g-jp"><code>霜の珠</code></td><td class="g-sub">❄️ 梅莉艾爾</td><td class="g-desc">造成冰冷傷害疊珠，集滿 20 顆全場 20d8 冰傷。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="demongod"><td class="g-zh"><strong>灰燼王座</strong></td><td class="g-jp"><code>灰の玉座</code></td><td class="g-sub">🔥 塔妮亞</td><td class="g-desc">【v0.7.4】魔王權能傷害 +30%！並於魔王房開戰瞬間與每 10 秒對敵人造成火焰傷害與灼傷。★攻略「提升權能傷害」唯一指名！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="demongod"><td class="g-zh"><strong>白熱甲冑</strong></td><td class="g-jp"><code>白熱の甲冑</code></td><td class="g-sub">🔥 塔妮亞</td><td class="g-desc">全體獲火焰抗性、灼傷免疫，且受到敵人傷害減少 15%。★泛用減傷！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="demongod"><td class="g-zh"><strong>犧牲之炎</strong></td><td class="g-jp"><code>犠牲の炎</code></td><td class="g-sub">🔥 塔妮亞</td><td class="g-desc">獲得時及安息處解體後，下場入侵我方基本攻擊次數 +1、能力冷卻回復速度 +50%。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="demongod"><td class="g-zh"><strong>業報熔爐</strong></td><td class="g-jp"><code>業報の炉</code></td><td class="g-sub">🔥 塔妮亞</td><td class="g-desc">設施解除難度（DC）+6，解除失敗受 4d8+魔王智力火傷與炎之烙印（幫寒冰防拆！）。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>過熱心石</strong></td><td class="g-jp"><code>過熱した心石</code></td><td class="g-sub">🔥 塔妮亞</td><td class="g-desc">火炎能力疊［過熱］（每層火傷 +10%），滿 10 層攻速 +25%、受傷 +15%。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>業火之翼</strong></td><td class="g-jp"><code>業火の翼</code></td><td class="g-sub">🔥 塔妮亞</td><td class="g-desc">火焰傷害 +30%，暴擊時骰數 +1、骰面 +1 階。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>餘燼刻印羽</strong></td><td class="g-jp"><code>残り火の刻印羽</code></td><td class="g-sub">🔥 塔妮亞</td><td class="g-desc">火焰傷害附［炎之烙印］，目標死亡爆炸 8d8 火傷與灼傷。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>不滅燈芯</strong></td><td class="g-jp"><code>消えない灯芯</code></td><td class="g-sub">🔥 塔妮亞</td><td class="g-desc">灼傷持續時間 5 倍、觸發間隔減半。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>塔妮亞的呼喚</strong></td><td class="g-jp"><code>タニアの呼び声</code></td><td class="g-sub">🔥 塔妮亞</td><td class="g-desc">選定魔物力量／智力 +12，直接傷害觸發點火與過熱。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="demongod"><td class="g-zh"><strong>洗腦面具</strong></td><td class="g-jp"><code>洗脳の仮面</code></td><td class="g-sub">🩷 莉莉絲</td><td class="g-desc">全體獲精神抗性、魅惑免疫，且受到敵人傷害減少 15%。★泛用減傷！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="demongod"><td class="g-zh"><strong>寢宮面紗</strong></td><td class="g-jp"><code>寝所のヴェール</code></td><td class="g-sub">🩷 莉莉絲</td><td class="g-desc">敵人參戰必吃 8 秒［魅惑］（敵傷 -20%），我方魅力 +16。★降敵傷拖時間！</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="demongod"><td class="g-zh"><strong>秘密帳本</strong></td><td class="g-jp"><code>秘密の帳簿</code></td><td class="g-sub">🩷 莉莉絲</td><td class="g-desc">商店全商品免費，使用後每 3 關重新充能。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="demongod"><td class="g-zh"><strong>真紅借據</strong></td><td class="g-jp"><code>真紅の借用証書</code></td><td class="g-sub">🩷 莉莉絲</td><td class="g-desc">獲得 750 夢之塵（v0.7.4 已移除負面效果）。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>墮落聖杯</strong></td><td class="g-jp"><code>堕落の聖杯</code></td><td class="g-sub">🩷 莉莉絲</td><td class="g-desc">每次頭目戰勝利全魔物魅力 +2（上限 +40）。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>真紅指揮棒</strong></td><td class="g-jp"><code>真紅の指揮棒</code></td><td class="g-sub">🩷 莉莉絲</td><td class="g-desc">所有檢定加半數魅力修正，普攻追加魅力相關精神傷害。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>恍惚香爐</strong></td><td class="g-jp"><code>恍惚の香炉</code></td><td class="g-sub">🩷 莉莉絲</td><td class="g-desc">暴擊／魅惑疊 3 層［愉悅］（滿 25 層 6d8+2×魅力精神傷害）。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>破滅項圈</strong></td><td class="g-jp"><code>破滅の首輪</code></td><td class="g-sub">🩷 莉莉絲</td><td class="g-desc">魅惑狀態角色承受精神易傷。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr><tr class="g-row" data-rec="pass" data-gsec="demongod"><td class="g-zh"><strong>莉莉絲的呼喚</strong></td><td class="g-jp"><code>リリスの呼び声</code></td><td class="g-sub">🩷 莉莉絲</td><td class="g-desc">選定魔物敏捷／魅力 +8，造成／承受傷害賦予愉悅。</td><td class="g-rec"><span class="rec-pill rec-pass">⚪ 一般／略過</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="g-card" data-gsec-block="events" id="g-events">
+        <div class="g-card-head">
+          <div>
+            <h3>🎲 事件選項攻略 (23種) <span class="ver-build">攻略 5 大核心事件 ＋ Wiki 經典事件</span></h3>
+            <p class="g-card-desc">整理攻略中特別叮囑的 5 大新版本關鍵事件（v0.7.0 新增）以及日文 Wiki 收錄的經典事件對照，方便直接在戰術手冊［事件(23)］設好預設選項！</p>
+          </div>
+        </div>
+        <div class="table-wrap g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>繁中事件名</th><th>日文參考名／分類</th><th>推薦選項</th><th>選項理由與效果說明</th><th>重要度</th></tr></thead>
+            <tbody>
+              <tr class="g-row" data-rec="pick" data-gsec="events"><td class="g-zh"><strong>血色供奉台</strong></td><td class="g-jp"><code>v0.7 新事件（祭壇系）</code></td><td class="g-sub">必拿（領取等級獎勵）</td><td class="g-desc">直接多 5 等級，中後期基礎數值差距非常巨大，攻略強調「必須要拿到」！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="events"><td class="g-zh"><strong>破碎石像</strong></td><td class="g-jp"><code>v0.7 新事件（石像系）</code></td><td class="g-sub">選 1（物理減傷）</td><td class="g-desc">艾梅本身具備三屬性免疫不需要非物理減傷；選物理減傷對整體坦度幫助最大。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="events"><td class="g-zh"><strong>巨龍</strong></td><td class="g-jp"><code>v0.7 新事件（巨龍系）</code></td><td class="g-sub">選「% 減傷」（不選最大生命）</td><td class="g-desc">後期敵人傷害膨脹極大，固定加最大生命一樣被秒，百分比減傷效益遠高於加血量。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="events"><td class="g-zh"><strong>種族紛爭</strong></td><td class="g-jp"><code>v0.7 新事件（種族系）</code></td><td class="g-sub">選「互不侵犯」</td><td class="g-desc">搭配「3 死神（不死）＋ 魔王蕾亞（野獸）＋ 獨尊艾梅」混編時，互不侵犯讓單格效益最大化！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="events"><td class="g-zh"><strong>天秤</strong></td><td class="g-jp"><code>v0.7 新事件（天秤系）</code></td><td class="g-sub">必選「公正天秤」</td><td class="g-desc">大後期敵人數據碾壓、怎麼骰都是優勢，選「偏頗天秤」反而幫倒忙，必拿公正壓制敵人骰面優勢！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="events"><td class="g-zh"><strong>命運三女神</strong></td><td class="g-jp"><code>運命の三女神</code></td><td class="g-sub">依需求（過去／現在／未來）</td><td class="g-desc">［過去］埃癸斯之盾 ／ ［現在］達摩克利斯之劍 ／ ［未來］詭術師骰子。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="events"><td class="g-zh"><strong>奇美拉培養室</strong></td><td class="g-jp"><code>キメラ培養室</code></td><td class="g-sub">依需求（腦／心臟／腕）</td><td class="g-desc">［腦］S2 長老之腦 ／ ［心臟］S2 永動之心 ／ ［腕］主部件 怪獸巨螯。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="events"><td class="g-zh"><strong>禁斷手術室</strong></td><td class="g-jp"><code>禁断の手術室</code></td><td class="g-sub">［移植］或［破壞］</td><td class="g-desc">［移植］遺物解放之心（v0.7.1 降低 HP 懲罰）／ ［破壞］力量檢定 DC14 成功得 100 夢之塵。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="events"><td class="g-zh"><strong>戰略指令室設計圖</strong></td><td class="g-jp"><code>戦略指令室の設計図</code></td><td class="g-sub">［要塞化］/［砲擊］/［機動］</td><td class="g-desc">獲得專屬設施：力場發生器 ／ 軌道轟炸引導裝置 ／ 傳送門。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="events"><td class="g-zh"><strong>染血的黃金偶像</strong></td><td class="g-jp"><code>血塗られた黄金の偶像</code></td><td class="g-sub">依需求（避開誤刪核心遺物）</td><td class="g-desc">【v0.7.1 改編】［生贄］移除 1 件遺物獲黃金偶像 ／ ［獻身］魔王體質 -4 獲黃金偶像 ／ ［無視］無事。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="events"><td class="g-zh"><strong>屠殺者的末路</strong></td><td class="g-jp"><code>屠殺者の最期</code></td><td class="g-sub">［獲得］或［埋葬］</td><td class="g-desc">［獲得］S1 赤紅屠殺者面具（每 12 秒恐懼）／ ［埋葬］100 夢之塵。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="events"><td class="g-zh"><strong>賭徒的骰子</strong></td><td class="g-jp"><code>賭博師のダイス</code></td><td class="g-sub">［交易］或［賭博］（慎選強奪！）</td><td class="g-desc">［賭博］d20 DC11 成功得遺物 ／ ［交易］300 夢之塵購買 ／ ［強奪］魅力失敗會直接 Game Over！</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="events"><td class="g-zh"><strong>扭曲鏡室</strong></td><td class="g-jp"><code>歪んだ鏡の部屋</code></td><td class="g-sub">［融合］或［破壞］</td><td class="g-desc">［融合］魅力 DC14 獲得設施「破裂之鏡」（失敗魔王感知 -4）／ ［破壞］100 夢之塵。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="events"><td class="g-zh"><strong>微弱的次元門</strong></td><td class="g-jp"><code>かすかな次元門</code></td><td class="g-sub">依需求（注意會停掉無形部件）</td><td class="g-desc">【v0.7.2】僅在取得［無形本質］或［安定寶珠］時，該輪迴才不再出現一般無形部件。</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="g-card" data-gsec-block="rhea_skills" id="g-rhea_skills">
+        <div class="g-card-head">
+          <div>
+            <h3>⚡ 蕾亞權能與強化方針 <span class="ver-build">v0.7.0 射擊權能改版後</span></h3>
+            <p class="g-card-desc">v0.7.0 權能全面改編為射擊操作後，日文 Wiki 舊版《レア》頁面仍停留在舊回合制權能（審判の指揮／過負荷等），此區專門整理攻略中蕾亞物理＋雷電農場的權能與強化抓法！</p>
+          </div>
+        </div>
+        <div class="table-wrap g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>繁中名稱（攻略）</th><th>對應機制／日文參考</th><th>定位</th><th>實戰作用與強化抓法</th><th>攻略建議</th></tr></thead>
+            <tbody>
+              <tr class="g-row" data-rec="pick" data-gsec="rhea_skills"><td class="g-zh"><strong>雷霆鋼鐵</strong></td><td class="g-jp"><code>蕾亞新權能（v0.7+）</code></td><td class="g-sub">核心主力群傷</td><td class="g-desc">輸出佔全場平均 50% 以上！當魔王其他權能打出雷電或物理屬性時，會以「額外傷害」觸發極痛的群體閃電且越打越疊加（大後期 2,000～25,000+），且不吃命中檢定（無視先鋒/鐵甲 AC）！</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="rhea_skills"><td class="g-zh"><strong>避雷劍</strong></td><td class="g-jp"><code>避雷剣（v0.7.2/v0.7.3 註記）</code></td><td class="g-sub">單體破坦／協同</td><td class="g-desc">搭配艾梅隊伍處理特別坦的菁英／頭目，一劍高傷直插臉上配合艾梅三屬易傷＋電傷直接收掉整群勇者。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ban" data-gsec="rhea_skills"><td class="g-zh"><strong>閃電球</strong></td><td class="g-jp"><code>蕾亞舊主流權能</code></td><td class="g-sub">本次不選</td><td class="g-desc">本套物理雷電疊傷流改走「雷霆鋼鐵＋避雷劍」雙核心，戰術手冊直接排除閃電球。</td><td class="g-rec"><span class="rec-pill rec-ban">🔴 絕對排除</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="rhea_skills"><td class="g-zh"><strong>技能強化（抓稀有以上）</strong></td><td class="g-jp"><code>権能強化（ダメージ／持続／CD）</code></td><td class="g-sub">權能升級選項</td><td class="g-desc">場外技能練滿後只抓稀有以上；優先抓「傷害量」、「持續時間」、「冷卻縮短」。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="rhea_skills"><td class="g-zh"><strong>普技強化</strong></td><td class="g-jp"><code>基本権能強化（弾倉／ダメージ）</code></td><td class="g-sub">基本權能選項</td><td class="g-desc">盡量抓「彈倉（裝彈數）」與「傷害量」，提高觸發雷霆鋼鐵額外群傷的頻率與基數。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="g-card" data-gsec-block="trials" id="g-trials">
+        <div class="g-card-head">
+          <div>
+            <h3>🔥 試煉項目對照 <span class="ver-build">共 11 項試煉（真実開啟後）</span></h3>
+            <p class="g-card-desc">開局設定試煉難度時的中日文對照表，對應日文 Wiki［旅 → 試練の種類］。</p>
+          </div>
+        </div>
+        <div class="table-wrap g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>繁中名稱</th><th>日文 Wiki 原名</th><th>階段上限</th><th>效果說明</th><th>農場備註</th></tr></thead>
+            <tbody>
+              <tr class="g-row" data-rec="ok" data-gsec="trials"><td class="g-zh"><strong>活力試煉</strong></td><td class="g-jp"><code>活力の試練</code></td><td class="g-sub">2～12</td><td class="g-desc">敵人最大 HP 增加 30 / 60 / 100 / 220 / 400 / 640%。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="trials"><td class="g-zh"><strong>迅速試煉</strong></td><td class="g-jp"><code>迅速の試練</code></td><td class="g-sub">1～6</td><td class="g-desc">敵人移動速度 +15～130%、先攻值 +2～13（加速刷圖節奏的福利試煉）。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="pick" data-gsec="trials"><td class="g-zh"><strong>鐵甲試煉</strong></td><td class="g-jp"><code>鉄甲の試練</code></td><td class="g-sub">1～6</td><td class="g-desc">敵人 AC 與全豁免 +2 / +4 / +6 / +8 / +10 / +13（權能額外傷害不受 AC 影響）。</td><td class="g-rec"><span class="rec-pill rec-pick">🟢 必拿／優先</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="trials"><td class="g-zh"><strong>武裝試煉</strong></td><td class="g-jp"><code>武装の試練</code></td><td class="g-sub">1～3</td><td class="g-desc">菁英與頭目額外裝備 1 / 2 / 3 個隨機輔助部件。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="trials"><td class="g-zh"><strong>君臨試煉</strong></td><td class="g-jp"><code>君臨の試練</code></td><td class="g-sub">1～4</td><td class="g-desc">設施與魔物佔用的支配力增加 25 / 50 / 75 / 100%。</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="trials"><td class="g-zh"><strong>枯竭試煉</strong></td><td class="g-jp"><code>枯渇の試練</code></td><td class="g-sub">1～4</td><td class="g-desc">敵人 HP 回復量與臨時 HP 獲得量增加 25 / 50 / 75 / 100%。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="trials"><td class="g-zh"><strong>胎生試煉</strong></td><td class="g-jp"><code>胎生の試練</code></td><td class="g-sub">1～2</td><td class="g-desc">菁英與頭目獲得 1 / 2 個隨機氣質（v0.8.0 起含神話氣質）。</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="trials"><td class="g-zh"><strong>間隔試煉</strong></td><td class="g-jp"><code>間隔の試練</code></td><td class="g-sub">1</td><td class="g-desc">所有設施動作冷卻時間 +2 秒。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="trials"><td class="g-zh"><strong>能力試煉</strong></td><td class="g-jp"><code>能力の試練</code></td><td class="g-sub">1～5</td><td class="g-desc">所有敵人主要能力值 +5 / +9 / +14 / +20 / +32。</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr><tr class="g-row" data-rec="ok" data-gsec="trials"><td class="g-zh"><strong>詛咒試煉</strong></td><td class="g-jp"><code>呪いの試練</code></td><td class="g-sub">1～3</td><td class="g-desc">通關後額外獲得 1 / 2 / 3 個詛咒。</td><td class="g-rec"><span class="rec-pill rec-ok">🔵 可選／看情況</span></td></tr><tr class="g-row" data-rec="warn" data-gsec="trials"><td class="g-zh"><strong>攻勢試煉</strong></td><td class="g-jp"><code>攻勢の試練</code></td><td class="g-sub">1～4</td><td class="g-desc">敵人傷害骰增加 1 / 2 / 3 / 4 顆。</td><td class="g-rec"><span class="rec-pill rec-warn">🟡 盡量少點／留意</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <div class="empty-state" id="g-empty-state">
+        <h3>對照表中找不到相符詞條</h3>
+        <p>可嘗試改用較短的關鍵字（繁中或日文原名皆可搜尋），或重設篩選條件。</p>
+        <button class="btn" onclick="resetGlossaryFilters()" style="margin-top:10px">重設百科篩選</button>
+      </div>
+    </div>
   </div>
 
   <div class="fab-group">
@@ -2724,8 +2752,8 @@
   </div>
 
   <footer>
-    <span>《地牢深處 Dungeon Within》繁體中文非官方整理翻譯（v0.7.0 ～ v0.8.1）· 資料來源：GameCoaster Official Notion</span>
-    <span><a href="https://gamecoaster.notion.site/Release-Note-JP-32e4966ac9c3801e92d7f4e6d00462bb" target="_blank" rel="noopener noreferrer">前往官方 Release Note (JP) ↗</a></span>
+    <span>《地牢深處 Dungeon Within》繁體中文更新日誌 &amp; 戰術手冊中日對照百科 · 參考資料：GameCoaster Notion &amp; WIKIWIKI</span>
+    <span><a href="https://wikiwiki.jp/dunwith/" target="_blank" rel="noopener noreferrer">日本 Dungeon Within Wiki* ↗</a></span>
   </footer>
 
   <script>
@@ -2733,32 +2761,49 @@
     const STORAGE_THEME = 'dw_rn_theme_v1';
     const STORAGE_FONT = 'dw_rn_font_v1';
 
+    let currentMode = 'notes';
     let currentCat = 'all';
     let sortNewestFirst = true;
+    let currentGSec = 'all';
+    let currentRecFilter = 'all';
     let readSet = new Set(JSON.parse(localStorage.getItem(STORAGE_READ) || '[]'));
 
-    // Cache pristine HTML for highlight reset
     const cardBodies = new Map();
     document.querySelectorAll('.ver-card').forEach(card => {
-      const inner = card.querySelector('.ver-body-inner');
-      cardBodies.set(card.id, inner.innerHTML);
+      cardBodies.set(card.id, card.querySelector('.ver-body-inner').innerHTML);
     });
 
-    // Init preferences
     (function initPrefs() {
       const savedTheme = localStorage.getItem(STORAGE_THEME);
       if (savedTheme === 'light' || savedTheme === 'dark') {
         document.documentElement.setAttribute('data-theme', savedTheme);
       }
       updateThemeBtn();
-
-      const savedFont = localStorage.getItem(STORAGE_FONT);
-      if (savedFont === 'large') {
+      if (localStorage.getItem(STORAGE_FONT) === 'large') {
         document.documentElement.setAttribute('data-font', 'large');
       }
       updateFontBtn();
       syncReadUI();
+
+      if (location.hash === '#glossary' || location.hash.startsWith('#g-')) {
+        switchMode('glossary', false);
+      }
     })();
+
+    function switchMode(mode, updateHash = true) {
+      currentMode = mode;
+      document.getElementById('tab-notes').classList.toggle('active', mode === 'notes');
+      document.getElementById('tab-glossary').classList.toggle('active', mode === 'glossary');
+      document.getElementById('panel-notes').classList.toggle('active', mode === 'notes');
+      document.getElementById('panel-glossary').classList.toggle('active', mode === 'glossary');
+      const mBtn = document.getElementById('mobile-nav-btn');
+      if (mBtn) mBtn.style.visibility = mode === 'notes' ? 'visible' : 'hidden';
+      if (updateHash) {
+        history.replaceState(null, '', mode === 'glossary' ? '#glossary' : '#notes');
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      onScroll();
+    }
 
     function updateThemeBtn() {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
@@ -2784,118 +2829,86 @@
       updateFontBtn();
     }
 
+    /* ===== Release Notes Logic ===== */
     function toggleCard(id) {
       const el = document.getElementById(id);
       if (el) el.classList.toggle('collapsed');
     }
-
     function setAllCollapsed(collapsed) {
-      document.querySelectorAll('.ver-card').forEach(card => {
-        card.classList.toggle('collapsed', collapsed);
-      });
+      document.querySelectorAll('.ver-card').forEach(c => c.classList.toggle('collapsed', collapsed));
     }
-
     function toggleRead(id) {
       if (readSet.has(id)) readSet.delete(id);
       else readSet.add(id);
       localStorage.setItem(STORAGE_READ, JSON.stringify([...readSet]));
       syncReadUI();
     }
-
     function syncReadUI() {
       const total = document.querySelectorAll('.ver-card').length;
       document.getElementById('read-progress').textContent = `${readSet.size} / ${total}`;
       document.querySelectorAll('.read-btn').forEach(btn => {
-        const id = btn.getAttribute('data-read-id');
-        const isRead = readSet.has(id);
+        const isRead = readSet.has(btn.getAttribute('data-read-id'));
         btn.classList.toggle('is-read', isRead);
         btn.querySelector('.read-icon').textContent = isRead ? '✓' : '○';
         btn.querySelector('.read-label').textContent = isRead ? '已讀' : '未讀';
       });
       document.querySelectorAll('.nav-item').forEach(item => {
-        const id = item.getAttribute('data-nav-id');
-        item.classList.toggle('is-read', readSet.has(id));
+        item.classList.toggle('is-read', readSet.has(item.getAttribute('data-nav-id')));
       });
     }
-
     function toggleSort() {
       sortNewestFirst = !sortNewestFirst;
       const btn = document.getElementById('sort-btn');
       btn.textContent = sortNewestFirst ? '⇅ 最新優先' : '⇅ 時間順序';
       btn.classList.toggle('active', !sortNewestFirst);
-
       const feed = document.getElementById('feed');
       const empty = document.getElementById('empty-state');
-      const cards = [...feed.querySelectorAll('.ver-card')];
-      cards.sort((a, b) => {
-        const ia = Number(a.dataset.index);
-        const ib = Number(b.dataset.index);
-        return sortNewestFirst ? ia - ib : ib - ia;
-      });
-      cards.forEach(c => feed.insertBefore(c, empty));
-
+      [...feed.querySelectorAll('.ver-card')]
+        .sort((a, b) => sortNewestFirst ? a.dataset.index - b.dataset.index : b.dataset.index - a.dataset.index)
+        .forEach(c => feed.insertBefore(c, empty));
       const navList = document.getElementById('nav-list');
-      const navs = [...navList.querySelectorAll('.nav-item')];
-      navs.sort((a, b) => {
-        const ia = Number(a.dataset.index);
-        const ib = Number(b.dataset.index);
-        return sortNewestFirst ? ia - ib : ib - ia;
-      });
-      navs.forEach(n => navList.appendChild(n));
+      [...navList.querySelectorAll('.nav-item')]
+        .sort((a, b) => sortNewestFirst ? a.dataset.index - b.dataset.index : b.dataset.index - a.dataset.index)
+        .forEach(n => navList.appendChild(n));
     }
-
     function setCategory(cat) {
       currentCat = cat;
-      document.querySelectorAll('.cat-pill').forEach(p => {
-        p.classList.toggle('active', p.dataset.cat === cat);
-      });
+      document.querySelectorAll('#cat-bar .cat-pill').forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
       applyFilters();
     }
-
     function clearSearch() {
       const inp = document.getElementById('search-input');
       inp.value = '';
       applyFilters();
       inp.focus();
     }
-
     function resetFilters() {
       document.getElementById('search-input').value = '';
       setCategory('all');
     }
-
-    function escapeRegExp(s) {
-      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    }
-
+    function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
     function highlightElement(root, regex) {
       let hits = 0;
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
           if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
           const p = node.parentNode;
-          if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.classList.contains('hl')) {
-            return NodeFilter.FILTER_REJECT;
-          }
+          if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.classList.contains('hl')) return NodeFilter.FILTER_REJECT;
           return NodeFilter.FILTER_ACCEPT;
         }
       });
       const nodes = [];
       let n;
       while ((n = walker.nextNode())) nodes.push(n);
-
       nodes.forEach(textNode => {
         const val = textNode.nodeValue;
         regex.lastIndex = 0;
         if (!regex.test(val)) return;
         regex.lastIndex = 0;
         const frag = document.createDocumentFragment();
-        let lastIdx = 0;
-        let m;
+        let lastIdx = 0, m;
         while ((m = regex.exec(val)) !== null) {
-          if (m.index > lastIdx) {
-            frag.appendChild(document.createTextNode(val.slice(lastIdx, m.index)));
-          }
+          if (m.index > lastIdx) frag.appendChild(document.createTextNode(val.slice(lastIdx, m.index)));
           const mark = document.createElement('mark');
           mark.className = 'hl';
           mark.textContent = m[0];
@@ -2903,9 +2916,7 @@
           hits++;
           lastIdx = m.index + m[0].length;
         }
-        if (lastIdx < val.length) {
-          frag.appendChild(document.createTextNode(val.slice(lastIdx)));
-        }
+        if (lastIdx < val.length) frag.appendChild(document.createTextNode(val.slice(lastIdx)));
         textNode.parentNode.replaceChild(frag, textNode);
       });
       return hits;
@@ -2913,83 +2924,109 @@
 
     function applyFilters() {
       const q = document.getElementById('search-input').value.trim();
-      const clearBtn = document.getElementById('search-clear');
-      clearBtn.classList.toggle('visible', q.length > 0);
-
+      document.getElementById('search-clear').classList.toggle('visible', q.length > 0);
       const regex = q ? new RegExp(escapeRegExp(q), 'gi') : null;
-      let visibleCards = 0;
-      let totalHits = 0;
-
+      let visibleCards = 0, totalHits = 0;
       document.querySelectorAll('.ver-card').forEach(card => {
         const inner = card.querySelector('.ver-body-inner');
         inner.innerHTML = cardBodies.get(card.id);
-
-        // Filter sections by category
-        const secs = inner.querySelectorAll('.sec');
         let visibleSecs = 0;
-        secs.forEach(sec => {
-          const secCats = (sec.getAttribute('data-cat') || '').split(/\s+/);
-          const matchCat = currentCat === 'all' || secCats.includes(currentCat);
+        inner.querySelectorAll('.sec').forEach(sec => {
+          const matchCat = currentCat === 'all' || (sec.getAttribute('data-cat') || '').split(/\s+/).includes(currentCat);
           sec.classList.toggle('hidden-by-cat', !matchCat);
           if (matchCat) visibleSecs++;
         });
-
-        // Also check callouts if category is 'all'
         const catMatch = currentCat === 'all' || visibleSecs > 0;
         let searchMatch = true;
         if (regex && catMatch) {
-          // Check header text + visible body text
-          const headText = card.querySelector('.ver-head').textContent;
-          let visibleText = headText + ' ';
-          inner.querySelectorAll('.callout, .sec:not(.hidden-by-cat)').forEach(el => {
-            visibleText += el.textContent + ' ';
-          });
+          let visibleText = card.querySelector('.ver-head').textContent + ' ';
+          inner.querySelectorAll('.callout, .sec:not(.hidden-by-cat)').forEach(el => { visibleText += el.textContent + ' '; });
           regex.lastIndex = 0;
           searchMatch = regex.test(visibleText);
           if (searchMatch) {
-            inner.querySelectorAll('.callout, .sec:not(.hidden-by-cat)').forEach(el => {
-              totalHits += highlightElement(el, regex);
-            });
+            inner.querySelectorAll('.callout, .sec:not(.hidden-by-cat)').forEach(el => { totalHits += highlightElement(el, regex); });
             card.classList.remove('collapsed');
           }
         }
-
         const show = catMatch && searchMatch;
         card.classList.toggle('hidden-by-filter', !show);
         const navItem = document.querySelector(`.nav-item[data-nav-id="${card.id}"]`);
         if (navItem) navItem.classList.toggle('hidden-by-filter', !show);
         if (show) visibleCards++;
       });
-
       document.getElementById('sidebar-count').textContent = `${visibleCards} 篇`;
       document.getElementById('empty-state').classList.toggle('visible', visibleCards === 0);
-      const countEl = document.getElementById('search-count');
-      if (q) {
-        countEl.textContent = visibleCards > 0
-          ? `找到 ${visibleCards} 個版本（內文 ${totalHits} 處相符）`
-          : '無相符結果';
-      } else {
-        countEl.textContent = '';
-      }
+      document.getElementById('search-count').textContent = q ? (visibleCards > 0 ? `找到 ${visibleCards} 個版本（${totalHits} 處相符）` : '無相符結果') : '';
+    }
+
+    /* ===== Glossary Logic ===== */
+    function setGlossarySec(sec) {
+      currentGSec = sec;
+      document.querySelectorAll('#g-cat-bar .cat-pill').forEach(p => p.classList.toggle('active', p.dataset.gsec === sec));
+      applyGlossaryFilters();
+    }
+    function setRecFilter(rec) {
+      currentRecFilter = rec;
+      document.querySelectorAll('[data-rec-filter]').forEach(b => b.classList.toggle('active', b.dataset.recFilter === rec));
+      applyGlossaryFilters();
+    }
+    function clearGlossarySearch() {
+      const inp = document.getElementById('g-search-input');
+      inp.value = '';
+      applyGlossaryFilters();
+      inp.focus();
+    }
+    function resetGlossaryFilters() {
+      document.getElementById('g-search-input').value = '';
+      currentGSec = 'all';
+      currentRecFilter = 'all';
+      document.querySelectorAll('#g-cat-bar .cat-pill').forEach(p => p.classList.toggle('active', p.dataset.gsec === 'all'));
+      document.querySelectorAll('[data-rec-filter]').forEach(b => b.classList.toggle('active', b.dataset.recFilter === 'all'));
+      applyGlossaryFilters();
+    }
+    function applyGlossaryFilters() {
+      const q = document.getElementById('g-search-input').value.trim().toLowerCase();
+      document.getElementById('g-search-clear').classList.toggle('visible', q.length > 0);
+      let visibleRows = 0;
+      document.querySelectorAll('.g-card').forEach(card => {
+        const secId = card.dataset.gsecBlock;
+        const secOk = currentGSec === 'all' || secId === currentGSec;
+        let cardVisibleRows = 0;
+        card.querySelectorAll('.g-row').forEach(tr => {
+          const recOk = currentRecFilter === 'all' || tr.dataset.rec === currentRecFilter;
+          const qOk = !q || tr.textContent.toLowerCase().includes(q);
+          const show = secOk && recOk && qOk;
+          tr.classList.toggle('hidden-by-filter', !show);
+          if (show) { cardVisibleRows++; visibleRows++; }
+        });
+        card.classList.toggle('hidden-by-filter', cardVisibleRows === 0);
+      });
+      document.getElementById('g-empty-state').classList.toggle('visible', visibleRows === 0);
+      document.getElementById('g-search-count').textContent = (q || currentRecFilter !== 'all' || currentGSec !== 'all')
+        ? `顯示 ${visibleRows} 項詞條`
+        : '';
     }
 
     let searchTimer = null;
     document.getElementById('search-input').addEventListener('input', () => {
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(applyFilters, 140);
+      searchTimer = setTimeout(applyFilters, 130);
+    });
+    let gTimer = null;
+    document.getElementById('g-search-input').addEventListener('input', () => {
+      clearTimeout(gTimer);
+      gTimer = setTimeout(applyGlossaryFilters, 100);
     });
 
-    // Keyboard shortcut '/' to search
     document.addEventListener('keydown', e => {
       if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
         e.preventDefault();
-        document.getElementById('search-input').focus();
+        document.getElementById(currentMode === 'glossary' ? 'g-search-input' : 'search-input').focus();
       } else if (e.key === 'Escape') {
         closeDrawer();
       }
     });
 
-    // Mobile drawer
     function toggleDrawer() {
       document.getElementById('sidebar').classList.toggle('open');
       document.getElementById('drawer-backdrop').classList.toggle('open');
@@ -3008,22 +3045,19 @@
       }
     }
 
-    // Active nav highlight & scroll progress
     const progressBar = document.getElementById('progress-bar');
     function onScroll() {
       const h = document.documentElement;
       const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
       progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-
-      const cards = [...document.querySelectorAll('.ver-card:not(.hidden-by-filter)')];
-      let activeId = cards[0]?.id;
-      for (const c of cards) {
-        const rect = c.getBoundingClientRect();
-        if (rect.top <= 170) activeId = c.id;
+      if (currentMode === 'notes') {
+        const cards = [...document.querySelectorAll('.ver-card:not(.hidden-by-filter)')];
+        let activeId = cards[0]?.id;
+        for (const c of cards) {
+          if (c.getBoundingClientRect().top <= 170) activeId = c.id;
+        }
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.navId === activeId));
       }
-      document.querySelectorAll('.nav-item').forEach(n => {
-        n.classList.toggle('active', n.dataset.navId === activeId);
-      });
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
