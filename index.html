@@ -584,6 +584,113 @@
       .tag { white-space: normal; }
       .cheat-grid { grid-template-columns: 1fr; }
     }
+
+    /* ===== Lords & Transcended Panels ===== */
+    .adv-wrap { max-width: 1280px; margin: 0 auto; padding: 22px 24px 72px; }
+    .lord-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 18px; }
+    .lord-card, .trans-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.18s;
+    }
+    .lord-card:hover, .trans-card:hover { border-color: var(--border-strong); }
+    .lord-card.hidden-by-filter, .trans-card.hidden-by-filter { display: none !important; }
+
+    .lord-head {
+      padding: 18px 22px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(229, 184, 92, 0.06));
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .lord-card.collapsed .lord-body { display: none; }
+    .lord-card.collapsed .chev { transform: rotate(-90deg); }
+    .lord-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .lord-name { font-family: "Noto Serif TC", "Noto Sans TC", serif; font-size: 1.32rem; font-weight: 900; color: var(--text); }
+    .lord-sub { font-size: 0.82rem; color: var(--text-muted); }
+    .lord-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 18px; }
+
+    .stat-strip {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 10px 14px; border-radius: 10px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace; font-size: 0.82rem;
+    }
+    .stat-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 6px; background: var(--bg-elev); border: 1px solid var(--border); }
+    .stat-chip strong { color: var(--gold); }
+    .stat-chip.primary { border-color: var(--gold); background: var(--gold-soft); }
+
+    .sub-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .info-box {
+      padding: 14px 16px; border-radius: 11px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+    }
+    .info-box h4 { margin: 0 0 8px; font-size: 0.94rem; color: var(--gold); display: flex; align-items: center; gap: 6px; }
+    .info-box ul { margin: 0; padding-left: 18px; font-size: 0.88rem; }
+    .info-box li { margin-bottom: 5px; }
+
+    .auth-badge {
+      display: inline-block; padding: 2px 7px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap;
+    }
+    .auth-bas { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(96,165,250,0.35); }
+    .auth-skl { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(168,85,247,0.35); }
+    .auth-ult { background: var(--crimson-soft); color: var(--crimson); border: 1px solid rgba(244,63,94,0.4); }
+
+    .role-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+    }
+    .role-aura { background: var(--teal-soft); color: var(--teal); border: 1px solid rgba(45,212,191,0.35); }
+    .role-tank { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(96,165,250,0.35); }
+    .role-dps { background: var(--crimson-soft); color: var(--crimson); border: 1px solid rgba(244,63,94,0.35); }
+    .role-sup { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(168,85,247,0.35); }
+    .role-tier1 { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border-strong); }
+    .role-tier2 { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+
+    .trans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(370px, 1fr)); gap: 16px; margin-top: 18px; }
+    .trans-card { display: flex; flex-direction: column; }
+    .trans-head {
+      padding: 15px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(229, 184, 92, 0.08), rgba(45, 212, 191, 0.05));
+    }
+    .trans-head-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .trans-name { font-size: 1.08rem; font-weight: 900; color: var(--text); }
+    .trans-orig { font-size: 0.76rem; color: var(--text-dim); font-family: "JetBrains Mono", monospace; }
+    .trans-tagline { font-size: 0.86rem; color: var(--gold); font-weight: 700; margin-top: 4px; }
+    .trans-body { padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 0.87rem; flex: 1; }
+    .trans-part { padding: 8px 10px; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .trans-part-title { font-weight: 700; color: var(--text); margin-bottom: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .trans-part-passive { border-left: 3px solid var(--gold); background: rgba(229, 184, 92, 0.07); }
+    .trans-synergy {
+      margin-top: auto; padding: 9px 11px; border-radius: 8px;
+      background: var(--teal-soft); border: 1px solid rgba(45, 212, 191, 0.3);
+      font-size: 0.84rem;
+    }
+    .trans-synergy strong { color: var(--teal); }
+
+    .adv-section-title {
+      margin: 34px 0 12px;
+      font-family: "Noto Serif TC", "Noto Sans TC", serif;
+      font-size: 1.25rem; font-weight: 900;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+
+    @media (max-width: 720px) {
+      .adv-wrap { padding: 16px 14px 64px; }
+      .trans-grid { grid-template-columns: 1fr; }
+      .sub-grid-2 { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -603,13 +710,17 @@
       <div class="hero-stats">
         <span class="stat-pill">📜 更新日誌 <strong>13 篇</strong>（v0.7.0 ～ v0.8.1）</span>
         <span class="stat-pill">📖 中日對照 <strong>191 項</strong>（特性／飛升／詛咒／祝福／事件）</span>
+        <span class="stat-pill">👑 六大魔王 <strong>42 種權能</strong>（含雙究極形態對比）</span>
+        <span class="stat-pill">🧬 超越魔物 <strong>18 隻</strong>（1～2 等超越定位＆配隊）</span>
         <span class="stat-pill">🔗 <a href="https://gamecoaster.notion.site/Release-Note-JP-32e4966ac9c3801e92d7f4e6d00462bb" target="_blank" rel="noopener noreferrer">官方 Notion ↗</a></span>
         <span class="stat-pill">📚 <a href="https://wikiwiki.jp/dunwith/" target="_blank" rel="noopener noreferrer">日本 Wiki* ↗</a></span>
       </div>
 
       <div class="mode-tabs">
         <button class="mode-tab active" id="tab-notes" onclick="switchMode('notes')">📜 更新日誌（v0.7.0 ～ v0.8.1）</button>
-        <button class="mode-tab" id="tab-glossary" onclick="switchMode('glossary')">📖 中日對照＆戰術手冊百科 <span class="mode-badge">NEW</span></button>
+        <button class="mode-tab" id="tab-glossary" onclick="switchMode('glossary')">📖 戰術手冊＆中日詞條百科</button>
+        <button class="mode-tab" id="tab-lords" onclick="switchMode('lords')">👑 六大魔王＆權能形態 <span class="mode-badge">NEW</span></button>
+        <button class="mode-tab" id="tab-transcended" onclick="switchMode('transcended')">🧬 超越魔物＆進階配隊 <span class="mode-badge">v0.8.1</span></button>
       </div>
     </div>
   </header>
@@ -2746,6 +2857,861 @@
     </div>
   </div>
 
+
+  <!-- ==================== VIEW 3: SIX DEMON LORDS & AUTHORITIES ==================== -->
+  <div class="view-panel" id="panel-lords">
+    <div class="toolbar-wrap">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="l-search-input" placeholder="搜尋魔王、權能、資源或機制（如：雷霆鋼鐵、白骨要塞、三元支配、赤紅滿月、黑太陽…）" autocomplete="off">
+            <button class="search-clear" id="l-search-clear" onclick="clearLordSearch()">清除</button>
+          </div>
+          <span class="search-count" id="l-search-count"></span>
+          <div class="tool-controls">
+            <button class="btn" onclick="setAllLordsCollapsed(false)">全部展開</button>
+            <button class="btn" onclick="setAllLordsCollapsed(true)">全部收合</button>
+          </div>
+        </div>
+        <div class="cat-bar" id="l-cat-bar">
+          <button class="cat-pill active" data-lord-filter="all" onclick="setLordFilter('all')">👑 全部六大魔王（6）</button>
+          <button class="cat-pill" data-lord-filter="rhea" onclick="setLordFilter('rhea')">⚡ 蕾亞（野獸・力）</button>
+          <button class="cat-pill" data-lord-filter="desponia" onclick="setLordFilter('desponia')">💀 德斯波尼亞（不死・感）</button>
+          <button class="cat-pill" data-lord-filter="aura" onclick="setLordFilter('aura')">🌿 奧拉（精靈・敏）</button>
+          <button class="cat-pill" data-lord-filter="ostea" onclick="setLordFilter('ostea')">🦴 奧斯特亞（不死・體）</button>
+          <button class="cat-pill" data-lord-filter="quintessa" onclick="setLordFilter('quintessa')">🔮 昆特莎（精靈・智）</button>
+          <button class="cat-pill" data-lord-filter="zaria" onclick="setLordFilter('zaria')">🩸 札莉亞（野獸・敏）</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="adv-wrap">
+      <section class="g-card" id="lords-overview">
+        <div class="g-card-head">
+          <div>
+            <h3>👑 六大魔王形態與雙究極權能總覽 <span class="ver-build">同步 v0.8.1 Build 229 官方數值</span></h3>
+            <p class="g-card-desc">每位魔王皆擁有 <strong>1 個基本權能（BAS）＋ 4 個主動權能（SKL）＋ 2 種究極權能形態（ULT：通常分為「輸出／破免形態」與「領域／保排形態」）</strong>，並各自綁定一套專屬資源與飛升路線。點擊魔王名可快速跳轉詳情！</p>
+          </div>
+        </div>
+        <div class="table-wrap g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>魔王</th><th>種族</th><th>主屬性</th><th>專屬資源／狀態</th><th>核心屬性</th><th>雙究極權能形態對比</th><th>實戰定位</th></tr></thead>
+            <tbody><tr><td><a href="#lord-rhea" onclick="focusLord('rhea', event)" style="color:var(--gold);font-weight:700;text-decoration:none">⚡ 蕾亞</a></td><td>野獸</td><td><code>力量 STR</code></td><td>勇猛 ＋ 榮譽等級</td><td>物理 ＋ 雷電</td><td>諸神黃昏（雷穿暈） / 獅王咆哮（100%盾＋多動）</td><td>T0 萬能農場／物理雷電／野獸隊</td></tr><tr><td><a href="#lord-desponia" onclick="focusLord('desponia', event)" style="color:var(--gold);font-weight:700;text-decoration:none">💀 德斯波尼亞</a></td><td>不死</td><td><code>感知 WIS</code></td><td>侵蝕 ＋ 深淵爆發</td><td>死靈 ＋ 精神</td><td>黑太陽（侵蝕必觸不消） / 現實崩壞（破死靈精神免）</td><td>死靈爆發／心靈異常／獻祭連鎖</td></tr><tr><td><a href="#lord-aura" onclick="focusLord('aura', event)" style="color:var(--gold);font-weight:700;text-decoration:none">🌿 奧拉</a></td><td>精靈</td><td><code>敏捷 DEX</code></td><td>開花盛開 ＋ 自然贈禮</td><td>光輝 ＋ 治療</td><td>耀眼陽光（全隊光免+60%光傷） / 太陽光束（追蹤致盲）</td><td>高血續航／光輝領域／敏捷遠程</td></tr><tr><td><a href="#lord-ostea" onclick="focusLord('ostea', event)" style="color:var(--gold);font-weight:700;text-decoration:none">🦴 奧斯特亞</a></td><td>不死</td><td><code>體質 CON</code></td><td>骨折外骨骼 ＋ 遺骨</td><td>純物理 ＋ 臨時盾</td><td>白骨風暴（全場疊骨折破物抗） / 白骨要塞（5秒物免+60%盾）</td><td>體質轉傷數值怪／物理鐵桶平推</td></tr><tr><td><a href="#lord-quintessa" onclick="focusLord('quintessa', event)" style="color:var(--gold);font-weight:700;text-decoration:none">🔮 昆特莎</a></td><td>精靈</td><td><code>智力 INT</code></td><td>元素感應詛咒 ＋ 三元結晶</td><td>火 ＋ 冰 ＋ 雷</td><td>超元素爆發（三段核爆暈） / 三元支配（破三屬免+35%易傷）</td><td>三元元素法核／多踩非戰鬥節點</td></tr><tr><td><a href="#lord-zaria" onclick="focusLord('zaria', event)" style="color:var(--gold);font-weight:700;text-decoration:none">🩸 札莉亞</a></td><td>野獸</td><td><code>敏捷 DEX</code></td><td>出血陶醉 ＋ 狂氣</td><td>物理 ＋ 出血</td><td>刃之地獄（超高頻物理斬） / 赤紅滿月（出血凍結×1.75倍）</td><td>戰鬥節點連戰滾雪球／無限疊屬性</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="lord-grid" id="lord-grid">
+        
+        <article class="lord-card" id="lord-rhea" data-lord="rhea">
+          <div class="lord-head" onclick="this.parentElement.classList.toggle('collapsed')">
+            <div class="lord-title-wrap">
+              <span class="lord-name">⚡ 蕾亞（Rhea）</span>
+              <span class="ver-build">レア / 레아</span>
+              <span class="role-badge role-tier1">野獸</span>
+              <span class="role-badge role-sup">主屬性：STR 力量</span>
+              <span class="role-badge role-aura">物理 ＋ 雷電</span>
+            </div>
+            <button class="icon-btn chevron-btn" aria-label="展開或收合">
+              <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="lord-body">
+            <div class="stat-strip"><span class="stat-chip">HP <strong>105</strong></span><span class="stat-chip primary">STR <strong>18</strong></span><span class="stat-chip">DEX <strong>12</strong></span><span class="stat-chip primary">CON <strong>18</strong></span><span class="stat-chip">INT <strong>6</strong></span><span class="stat-chip">WIS <strong>12</strong></span><span class="stat-chip">CHA <strong>12</strong></span></div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>🧬 魔王本體戰鬥形態（固有被動 ＋ 原生部件）</h4>
+                <ul><li><span class="tag">固有被動</span> <strong>獅子王之心：</strong>入侵開始獲得 5 層［勇猛］，戰鬥中每 6 秒再獲得 2 層［勇猛］。</li><li><span class="tag">主部件 M</span> <strong>黃金雙手劍：</strong>命中時賦予全體我方［勇猛］。</li><li><span class="tag">輔助 1</span> <strong>勇猛鎧甲：</strong>每次受擊獲得 1 層［勇猛］；持有 5 層以上時命中檢定獲得優勢。</li><li><span class="tag">輔助 2</span> <strong>指揮光環：</strong>每 8 秒賦予前排我方 1 層［勇猛］；若已達上限則改為治療。</li></ul>
+              </div>
+              <div class="info-box">
+                <h4>💎 核心資源與狀態機制：勇猛 ＋ 榮譽等級（v0.8.0 強化）</h4>
+                <p style="margin:0;font-size:0.88rem"><strong>勇猛：</strong>前排於首次獲得與每 5 秒獲得每層 <code>1d4</code> 臨時 HP；攻擊命中消耗層數附加 <code>1d8</code> 雷電傷害。<br><strong>榮譽等級：</strong>全體我方與設施皆從 1 級起步（普敵 +3 經驗、頭目 +10、設施擊殺也計入），每升級永久提供 HP／防禦／傷害骰／攻速／全屬性修正加成，6 級起每級再 +4% 血與傷害骰。</p>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin:0 0 8px;color:var(--gold);font-size:0.96rem">⚡ v0.8.1 七大權能完整對照（含雙究極權能形態差異）</h4>
+              <div class="table-wrap g-table-wrap">
+                <table class="g-table">
+                  <thead><tr><th style="width:92px">階級</th><th style="width:185px">權能名稱</th><th style="width:105px">冷卻／裝填</th><th>實戰效果與形態選用差異</th></tr></thead>
+                  <tbody><tr><td><span class="auth-badge auth-bas">基本 BAS</span></td><td><strong>電流劍</strong></td><td><code>重裝 11 秒</code></td><td>發射電流劍造成物理傷害，並對命中目標與周圍 1 名敵人追加雷電傷害。</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>勇猛之劍</strong></td><td><code>重裝 8 秒</code></td><td>從魔王身後召喚穿透 2 次的劍造成物理傷害；暴擊時追加雷電傷害。</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>避雷劍</strong></td><td><code>冷卻 14 秒</code></td><td>在目標位置插下引雷之劍，7.2 秒內每 0.6 秒電擊鄰近敵人（同目標 1.2 秒間隔）。★單體破坦／配艾梅核心！</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>雷霆鋼鐵</strong></td><td><code>冷卻 23 秒</code></td><td>8 秒內全體我方造成物理或雷電傷害時，累積機率（起始 10% 疊加）落雷造成 0.8 範圍額外雷電群傷。★不吃命中檢定（無視高 AC）、主力佔比 50%+！</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>閃電球</strong></td><td><code>重裝 12 秒</code></td><td>發射持續 9 秒的電球，每 0.5 秒電擊 0.6 範圍內 1 名敵人。</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>諸神黃昏（輸出穿透形態）</strong></td><td><code>每日 1 次</code></td><td>全地牢落雷風暴造成雷傷＋2.4 秒暈眩，且<strong>魔王 10 秒內無視敵人雷電抗性與免疫</strong>。適合缺穿透、要直接灌死高雷抗頭目時使用。</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>獅王咆哮（團隊爆發護盾形態）</strong></td><td><code>每日 1 次</code></td><td>全地牢我方獲得<strong>等同 100% 最大 HP 的臨時 HP</strong>＋2 層勇猛，並於 4.8 秒內<strong>主行動 +1、基本攻擊 +1</strong>。高試煉保排＋瞬間引爆雷霆鋼鐵首選！</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>✨ 核心專屬飛升＆晉升（v0.8.0～v0.8.1 最新）</h4>
+                <ul><li><strong>雷霆巨神（傳說）：</strong>全體我方物／雷基礎傷害骰 +1（蕾亞 +3）並獲雷抗（蕾亞含物抗）。</li><li><strong>勇猛之冠（傳說）：</strong>【v0.8.0 全體化】每層勇猛物／雷傷 +3%、最大 HP +4%。</li><li><strong>王雷進軍（傳說）：</strong>【v0.8.0 全場化】每 5 秒全場交戰敵人 <code>2d8+力量+勇猛×1d4</code> 雷傷＋［雷電烙印］（每層雷傷 +2%，上限 10 層）。</li><li><strong>榮譽威光（傳說）：</strong>每級榮譽等級 HP 與傷害骰傷害 +8%。</li><li><strong>不滅榮譽（傳說）：</strong>勇猛層數衰減不會低於目前榮譽等級。</li></ul>
+              </div>
+              <div class="info-box" style="border-color:rgba(45,212,191,0.35);background:var(--teal-soft)">
+                <h4 style="color:var(--teal)">🎯 實戰定位與推薦組隊協同</h4>
+                <p style="margin:0;font-size:0.89rem"><strong>T0 泛用萬能王／農場首選。</strong>核心流派為「雷霆鋼鐵＋避雷劍」物理雷電農場，搭配 <strong>艾梅麗亞（獨尊）＋3 死神</strong>，超越掛件首選 <strong>拉塔托斯克（黃金橡果全野獸雙倍屬性）</strong>、<strong>下級風元素（物抗＋敏+12）</strong>、<strong>史萊姆（暴免＋血+30%）</strong>。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lord-card" id="lord-desponia" data-lord="desponia">
+          <div class="lord-head" onclick="this.parentElement.classList.toggle('collapsed')">
+            <div class="lord-title-wrap">
+              <span class="lord-name">💀 德斯波尼亞（Desponia）</span>
+              <span class="ver-build">デスポニア / 데스포니아</span>
+              <span class="role-badge role-tier1">不死</span>
+              <span class="role-badge role-sup">主屬性：WIS 感知</span>
+              <span class="role-badge role-aura">死靈 ＋ 精神</span>
+            </div>
+            <button class="icon-btn chevron-btn" aria-label="展開或收合">
+              <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="lord-body">
+            <div class="stat-strip"><span class="stat-chip">HP <strong>110</strong></span><span class="stat-chip">STR <strong>12</strong></span><span class="stat-chip">DEX <strong>10</strong></span><span class="stat-chip">CON <strong>16</strong></span><span class="stat-chip">INT <strong>14</strong></span><span class="stat-chip primary">WIS <strong>18</strong></span><span class="stat-chip">CHA <strong>16</strong></span></div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>🧬 魔王本體戰鬥形態（固有被動 ＋ 原生部件）</h4>
+                <ul><li><span class="tag">固有被動</span> <strong>絕對者威壓：</strong>交戰中每 5 秒強制全體敵人豁免，失敗賦予［侵蝕］。</li><li><span class="tag">主部件 M</span> <strong>深淵權杖：</strong>目標感知豁免失敗附［侵蝕］，並依侵蝕層數追加精神傷害。</li><li><span class="tag">輔助 1</span> <strong>洞察魔眼：</strong>敵人攻擊未命中時反應觸發感知豁免，失敗附［侵蝕］並依層數造成精神傷害。</li><li><span class="tag">輔助 2</span> <strong>暗影徽章：</strong>獲得遠程攻擊抗性；受擊時對全體敵人賦予［侵蝕］。</li></ul>
+              </div>
+              <div class="info-box">
+                <h4>💎 核心資源與狀態機制：侵蝕 ＋ 深淵爆發（v0.8.0 大幅全體化上修）</h4>
+                <p style="margin:0;font-size:0.88rem"><strong>侵蝕：</strong>每層感知豁免 -1，每 4 秒檢定（<code>DC 12 + 魔王感知修正</code>）失敗受每層 <code>1d4</code> 精神傷；5 層以上追加 <code>4d8+8</code> 死靈傷並［恐懼］。<br><strong>深淵爆發：</strong>我方死亡或侵蝕敵人死亡（基礎 2 次充能、5 秒回滿）引發 <code>4d10+感知</code> 死靈爆（每層侵蝕 +10%），每次觸發臨時 +1 感知。</p>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin:0 0 8px;color:var(--gold);font-size:0.96rem">⚡ v0.8.1 七大權能完整對照（含雙究極權能形態差異）</h4>
+              <div class="table-wrap g-table-wrap">
+                <table class="g-table">
+                  <thead><tr><th style="width:92px">階級</th><th style="width:185px">權能名稱</th><th style="width:105px">冷卻／裝填</th><th>實戰效果與形態選用差異</th></tr></thead>
+                  <tbody><tr><td><span class="auth-badge auth-bas">基本 BAS</span></td><td><strong>深淵之箭</strong></td><td><code>重裝 6 秒</code></td><td>發射穿透 2 次的深淵之箭，造成死靈傷害並賦予 1 層［侵蝕］。</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>深淵之霧</strong></td><td><code>冷卻 14 秒</code></td><td>在目標位置生成 1.6 範圍霧氣 6 秒，每 1.2 秒造成死靈傷害＋1 層［侵蝕］。</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>深淵裂隙</strong></td><td><code>重裝 10 秒</code></td><td>2.4 秒後在 2.4 超大範圍引爆死靈傷害＋1 層［侵蝕］。</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>侵蝕波動</strong></td><td><code>冷卻 16 秒</code></td><td>緩慢擴散波動造成死靈傷害＋3 層［侵蝕］；對已滿層敵人傷害翻倍！</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>徘徊亡靈</strong></td><td><code>重裝 12 秒</code></td><td>召喚持續 8 秒的亡靈追蹤隨機敵人造成死靈傷害。</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>黑太陽（持續輸出／不斷層形態）</strong></td><td><code>每日 1 次</code></td><td>持續 12 秒：期間<strong>侵蝕效果免豁免必定觸發且不再消耗層數</strong>！配合高層侵蝕＋深淵爆發直接融化高豁免頭目。</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>現實崩壞（破免控場形態）</strong></td><td><code>每日 1 次</code></td><td>全地牢敵人受死靈傷害＋1.8 秒暈眩，且<strong>12 秒內移除所有敵人的死靈與精神免疫</strong>！對免疫死靈／心靈的使徒與頭目是救命解藥。</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>✨ 核心專屬飛升＆晉升（v0.8.0～v0.8.1 最新）</h4>
+                <ul><li><strong>深淵同化（傳說）：</strong>【v0.8.0 全體化】侵蝕敵死亡時全隊共享 8 秒層數（上限 50 層），每層最大 HP +2%、死靈／精神傷 +2%。</li><li><strong>深淵迴響（傳說）：</strong>權能裝填時對所有侵蝕敵人造成 <code>2d6+感知</code>＋每層侵蝕 <code>+1d6</code> 死靈傷。</li><li><strong>死靈波動（傳說）：</strong>每 4 秒對全場交戰敵人掛 2 層侵蝕＋死靈傷，且侵蝕敵人承受死靈傷 +15%。</li><li><strong>侵蝕增幅／無盡侵蝕（傳說）：</strong>侵蝕傷害 +100% 且每層全傷害易傷 +1%；侵蝕上限 +5 且全隊傷害骰 +8%。</li><li><strong>死亡與愉悅／死之糧（晉升）：</strong>深淵爆發範圍內我方獲額外行動＋回血 6%，並疊加至入侵結束的傷害＆血量 +4%（上限 25 層）。</li></ul>
+              </div>
+              <div class="info-box" style="border-color:rgba(45,212,191,0.35);background:var(--teal-soft)">
+                <h4 style="color:var(--teal)">🎯 實戰定位與推薦組隊協同</h4>
+                <p style="margin:0;font-size:0.89rem"><strong>死靈＋心靈雙核心魔王。</strong>v0.8.0 大上修後強度翻身！絕配 <strong>超越體（心靈連結）、悲嘆元素、死神、巫妖女王、菲西斯</strong>；超越魔物首選 <strong>夢境元素（全場精神異常 +20% 傷＋降感知豁免 -6）</strong>、<strong>骸骨戰馬（全不死先攻+6、死靈+15%）</strong>、<strong>吸血鬼衍體（單房死靈巨幅增傷）</strong>。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lord-card" id="lord-aura" data-lord="aura">
+          <div class="lord-head" onclick="this.parentElement.classList.toggle('collapsed')">
+            <div class="lord-title-wrap">
+              <span class="lord-name">🌿 奧拉（Aura）</span>
+              <span class="ver-build">アウラ / 아우라</span>
+              <span class="role-badge role-tier1">精靈</span>
+              <span class="role-badge role-sup">主屬性：DEX 敏捷（v0.7.7 改編）</span>
+              <span class="role-badge role-aura">光輝 ＋ 治療／物理</span>
+            </div>
+            <button class="icon-btn chevron-btn" aria-label="展開或收合">
+              <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="lord-body">
+            <div class="stat-strip"><span class="stat-chip">HP <strong>80</strong></span><span class="stat-chip">STR <strong>10</strong></span><span class="stat-chip primary">DEX <strong>18</strong></span><span class="stat-chip">CON <strong>14</strong></span><span class="stat-chip">INT <strong>10</strong></span><span class="stat-chip">WIS <strong>16</strong></span><span class="stat-chip">CHA <strong>14</strong></span></div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>🧬 魔王本體戰鬥形態（固有被動 ＋ 原生部件）</h4>
+                <ul><li><span class="tag">固有被動</span> <strong>風之引導：</strong>每 6 秒賦予全體我方 2 層［開花］。</li><li><span class="tag">主部件 M</span> <strong>世界樹之弓：</strong>對目標賦予［妖精之火］（破隱形／易命中）。</li><li><span class="tag">輔助 1</span> <strong>森林低語：</strong>因［開花］回復 HP 時進入［光合作用］狀態。</li><li><span class="tag">輔助 2</span> <strong>風精之靴：</strong>自身進入［盛開］狀態時反應致盲所有敵人。</li></ul>
+              </div>
+              <div class="info-box">
+                <h4>💎 核心資源與狀態機制：開花・盛開 ＋ 自然贈禮（v0.8.0 無上限化）</h4>
+                <p style="margin:0;font-size:0.88rem"><strong>開花／盛開：</strong>每 2 秒依層數回血並擲魅力檢定（<code>DC 20 - 層數</code>），成功轉為［盛開］（回 3 倍血＋遠程與魅力檢定優勢＋攻擊附 <code>1d8</code> 光輝傷）。<br><strong>自然贈禮：</strong>開局 3 個、安息處 4～6 個（無上限），每個提供全隊最大 HP +12%、受治療 +6%；換關損 30% 但保留本輪最高持有量 50% 保護線。</p>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin:0 0 8px;color:var(--gold);font-size:0.96rem">⚡ v0.8.1 七大權能完整對照（含雙究極權能形態差異）</h4>
+              <div class="table-wrap g-table-wrap">
+                <table class="g-table">
+                  <thead><tr><th style="width:92px">階級</th><th style="width:185px">權能名稱</th><th style="width:105px">冷卻／裝填</th><th>實戰效果與形態選用差異</th></tr></thead>
+                  <tbody><tr><td><span class="auth-badge auth-bas">基本 BAS</span></td><td><strong>光輝之箭</strong></td><td><code>重裝 9 秒</code></td><td>發射光輝箭造成光傷，命中後治療隨機我方並賦予 1 層［開花］。（敏捷補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>治癒之雨</strong></td><td><code>冷卻 10 秒</code></td><td>8 秒內每 0.8 秒治療最低血我方，結束時全地牢我方獲得 3 層［開花］。</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>陽光射線</strong></td><td><code>重裝 8 秒</code></td><td>發射光線造成光輝傷害；處於［盛開］狀態時造成額外傷害。（敏捷補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>回復妖精</strong></td><td><code>冷卻 14 秒</code></td><td>召喚持續 7 秒的妖精飛向受傷友軍並治療接觸到的我方。</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>花種爆發</strong></td><td><code>重裝 11 秒</code></td><td>向目標區域發射 5 顆花種，落地各造成 0.6 範圍光輝爆炸。（敏捷補正）</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>耀眼陽光（全隊光輝領域形態）</strong></td><td><code>每日 1 次</code></td><td>持續 12 秒：全隊<strong>光輝免疫＋光輝傷害 +60%＋每秒 +1 開花</strong>，且每當我方進入盛開即延長持續時間！光輝隊核心爆發領域。</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>太陽光束（持續追蹤致盲形態）</strong></td><td><code>每日 1 次</code></td><td>持續 9 秒的巨型追蹤雷射，每 0.6 秒造成光輝傷害並<strong>持續致盲</strong>敵人。適合控場與補單體輸出。</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>✨ 核心專屬飛升＆晉升（v0.8.0～v0.8.1 最新）</h4>
+                <ul><li><strong>完美盛開（傳說）：</strong>【v0.8.0 全體化】全地牢我方盛開期間獲物理抗性、<strong>全承受傷害 -20%</strong>、最大 HP +50%。</li><li><strong>太陽庭園（傳說）：</strong>【v0.8.0 全場化】每 5 秒全場敵人 <code>2d8</code> 光傷＋2 秒致盲＋［太陽烙印］（每層光傷 +2%，上限 10 層）。</li><li><strong>完美循環（傳說）：</strong>【v0.8.0 全體化】全體我方物／光基礎傷害骰 +1（奧拉 +3），且全體最大 HP 增加魔王魅力修正×8。</li><li><strong>自然聖物箱／自然足跡（傳說）：</strong>所有非戰鬥節點皆可累積自然贈禮，每 8 個傷害骰 +8%、每 3 個物／光傷 +12%。</li></ul>
+              </div>
+              <div class="info-box" style="border-color:rgba(45,212,191,0.35);background:var(--teal-soft)">
+                <h4 style="color:var(--teal)">🎯 實戰定位與推薦組隊協同</h4>
+                <p style="margin:0;font-size:0.89rem"><strong>光輝／高敏捷遠程／高血量續航魔王。</strong>v0.8.0 把完美盛開與完美循環全體化、且解除自然贈禮上限後，後期坦度與光傷倍增大幅好轉（但若開高階枯竭試煉壓治療需注意）。適合搭 <strong>感官天馬（高敏遠程）、光輝屬性魔物</strong>，超越魔物推 <strong>寧芙（全地牢回血＋鎖血無敵）</strong>、<strong>下級風元素（敏+12）</strong>、<strong>新芽士兵（保後排分傷）</strong>。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lord-card" id="lord-ostea" data-lord="ostea">
+          <div class="lord-head" onclick="this.parentElement.classList.toggle('collapsed')">
+            <div class="lord-title-wrap">
+              <span class="lord-name">🦴 奧斯特亞（Ostea）</span>
+              <span class="ver-build">オステア / 오스테아</span>
+              <span class="role-badge role-tier1">不死</span>
+              <span class="role-badge role-sup">主屬性：CON 體質（v0.7.7 改編）</span>
+              <span class="role-badge role-aura">純物理 ＋ 臨時護盾</span>
+            </div>
+            <button class="icon-btn chevron-btn" aria-label="展開或收合">
+              <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="lord-body">
+            <div class="stat-strip"><span class="stat-chip">HP <strong>120</strong></span><span class="stat-chip">STR <strong>16</strong></span><span class="stat-chip">DEX <strong>10</strong></span><span class="stat-chip primary">CON <strong>18</strong></span><span class="stat-chip">INT <strong>12</strong></span><span class="stat-chip">WIS <strong>14</strong></span><span class="stat-chip">CHA <strong>10</strong></span></div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>🧬 魔王本體戰鬥形態（固有被動 ＋ 原生部件）</h4>
+                <ul><li><span class="tag">固有被動</span> <strong>骨架強化：</strong>每 6 秒賦予全體我方［外骨骼］。</li><li><span class="tag">主部件 M</span> <strong>白骨處決：</strong>使目標暈眩並賦予 1 層［骨折］。</li><li><span class="tag">輔助 1</span> <strong>棘骨：</strong>受到近戰攻擊時反應反擊物理傷害並賦予 2 層［骨折］。</li><li><span class="tag">輔助 2</span> <strong>白骨鎧甲：</strong>獲得物理抗性；受到近戰攻擊時反應獲得 1 層［外骨骼］。</li></ul>
+              </div>
+              <div class="info-box">
+                <h4>💎 核心資源與狀態機制：骨折・外骨骼 ＋ 遺骨（體質轉傷＆護盾堡壘）</h4>
+                <p style="margin:0;font-size:0.88rem"><strong>骨折：</strong>每層受物理傷 +2%，10 層以上<strong>移除物理抗性</strong>！<strong>外骨骼：</strong>每層物傷 +2%、受物傷 -1。<br><strong>遺骨：</strong>友軍死亡或擊殺敵人獲 1 個，每個提供全隊最大 HP +10%（戰鬥中增幅轉為累積型臨時 HP）；每 30 秒自然衰減 1 個。</p>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin:0 0 8px;color:var(--gold);font-size:0.96rem">⚡ v0.8.1 七大權能完整對照（含雙究極權能形態差異）</h4>
+              <div class="table-wrap g-table-wrap">
+                <table class="g-table">
+                  <thead><tr><th style="width:92px">階級</th><th style="width:185px">權能名稱</th><th style="width:105px">冷卻／裝填</th><th>實戰效果與形態選用差異</th></tr></thead>
+                  <tbody><tr><td><span class="auth-badge auth-bas">基本 BAS</span></td><td><strong>迴旋斧</strong></td><td><code>重裝 3 秒</code></td><td>超高頻發射穿透 4 次的旋轉骨斧，造成物理傷害＋1 層［骨折］。（體質補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>白骨炸彈</strong></td><td><code>重裝 9 秒</code></td><td>投擲立即引爆的骨彈，1 範圍物理傷害＋2 層［骨折］。（體質補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>內爆</strong></td><td><code>冷卻 11 秒</code></td><td>1.2 範圍粉碎物理傷害，每層骨折增傷 +6%，6 層以上直接暈眩 1.2 秒且<strong>不消耗骨折</strong>！（體質補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>白骨護甲</strong></td><td><code>冷卻 18 秒</code></td><td>全地牢我方獲得 3 層［外骨骼］與 <strong>18% 最大 HP 的臨時 HP</strong>。</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>骨片霰彈</strong></td><td><code>重裝 9 秒</code></td><td>扇形發射 5 枚骨片（可重複命中同一目標！貼臉爆發極高），每枚物傷＋1 層［骨折］。（體質補正）</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>白骨風暴（持續疊骨折輸出形態）</strong></td><td><code>每日 1 次</code></td><td>9 秒內每 0.6 秒對隨機敵人射出 2 道骨光束造成物理傷害＋1 層［骨折］，快速將全場敵人疊破 10 層骨折拆掉物抗！</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>白骨要塞（全隊物理無敵形態）</strong></td><td><code>每日 1 次</code></td><td>全地牢我方 <strong>5 秒物理傷害完全免疫</strong>，並獲得 <strong>60% 最大 HP 的臨時 HP</strong>！配合遺骨增幅（+300% 臨時盾）直接變身不死鐵桶。</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>✨ 核心專屬飛升＆晉升（v0.8.0～v0.8.1 最新）</h4>
+                <ul><li><strong>遺骨回收（傳說）：</strong>【v0.8.0】每 1 個遺骨全隊最大 HP +10%，戰鬥中增幅直接累積成臨時 HP。</li><li><strong>遺骨增幅（傳說）：</strong>【v0.8.0】每層全隊臨時 HP 獲得量 +50%（6 層高達 <strong>+300%</strong>）！</li><li><strong>沉重打擊（傳說）：</strong>全體我方與設施的傷害骰傷害依自身<strong>體質修正值 × 5%</strong>提升！（純體質數值怪核心）</li><li><strong>骨髓增殖／不屈骨架（晉升）：</strong>每 4 個遺骨設施耐久 +2、全體物傷 +10%；遺骨 ≥10 時全隊 AC 與豁免 +3、敵暴擊門檻 +2。</li></ul>
+              </div>
+              <div class="info-box" style="border-color:rgba(45,212,191,0.35);background:var(--teal-soft)">
+                <h4 style="color:var(--teal)">🎯 實戰定位與推薦組隊協同</h4>
+                <p style="margin:0;font-size:0.89rem"><strong>最強數值坦克＋物理破甲魔王。</strong>權能全吃體質、又靠體質傳播讓全地牢血量翻天，10 層骨折自帶剝離物理抗性！適合搭 <strong>高體質物理近戰／多狩獵場平推流</strong>，超越魔物推 <strong>骷髏（近戰減傷＋全隊骨盾）</strong>、<strong>死亡士兵（前排吸血流＋必暴印記）</strong>、<strong>史萊姆（暴免＋血+30% 吃滿臨時盾倍率）</strong>、<strong>殭屍（全不死留 1 血）</strong>。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lord-card" id="lord-quintessa" data-lord="quintessa">
+          <div class="lord-head" onclick="this.parentElement.classList.toggle('collapsed')">
+            <div class="lord-title-wrap">
+              <span class="lord-name">🔮 昆特莎（Quintessa）</span>
+              <span class="ver-build">クインテッサ / 퀸테사</span>
+              <span class="role-badge role-tier1">精靈</span>
+              <span class="role-badge role-sup">主屬性：INT 智力（火智／冰感／雷魅）</span>
+              <span class="role-badge role-aura">火焰 ＋ 冰冷 ＋ 雷電（三元）</span>
+            </div>
+            <button class="icon-btn chevron-btn" aria-label="展開或收合">
+              <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="lord-body">
+            <div class="stat-strip"><span class="stat-chip">HP <strong>85</strong></span><span class="stat-chip">STR <strong>10</strong></span><span class="stat-chip">DEX <strong>10</strong></span><span class="stat-chip">CON <strong>14</strong></span><span class="stat-chip primary">INT <strong>18</strong></span><span class="stat-chip">WIS <strong>12</strong></span><span class="stat-chip">CHA <strong>16</strong></span></div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>🧬 魔王本體戰鬥形態（固有被動 ＋ 原生部件）</h4>
+                <ul><li><span class="tag">固有被動</span> <strong>元素連鎖：</strong>我方使用火／冰／雷能力時，目標與自身皆獲得 1 層［元素感應］。</li><li><span class="tag">主部件 M</span> <strong>元素釋放：</strong>消耗［元素感應］同時造成火、冰、雷三屬性傷害；無層數時隨機打一屬性。</li><li><span class="tag">輔助 1</span> <strong>元素反應：</strong>敵人使用火／冰／雷能力時，賦予其 1 層［元素詛咒］並使自身獲 1 層［元素感應］。</li><li><span class="tag">輔助 2</span> <strong>元素詛咒：</strong>交戰中每 4 秒賦予全體敵人 1 層［元素詛咒］。</li></ul>
+              </div>
+              <div class="info-box">
+                <h4>💎 核心資源與狀態機制：元素感應・元素詛咒 ＋ 三元結晶學</h4>
+                <p style="margin:0;font-size:0.88rem"><strong>元素感應：</strong>每層火／冰／雷傷 +3%。<strong>元素詛咒：</strong>每層承受火／冰／雷傷 +4%。<br><strong>三元結晶學：</strong>非戰鬥節點隨機附帶火／冰／雷，進入拿 1～3 顆對應結晶，每顆全隊對應屬性傷 +10%！換關損 30% 但保留各屬性最高持有量 50% 保護線。</p>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin:0 0 8px;color:var(--gold);font-size:0.96rem">⚡ v0.8.1 七大權能完整對照（含雙究極權能形態差異）</h4>
+              <div class="table-wrap g-table-wrap">
+                <table class="g-table">
+                  <thead><tr><th style="width:92px">階級</th><th style="width:185px">權能名稱</th><th style="width:105px">冷卻／裝填</th><th>實戰效果與形態選用差異</th></tr></thead>
+                  <tbody><tr><td><span class="auth-badge auth-bas">基本 BAS</span></td><td><strong>三元彈</strong></td><td><code>重裝 9 秒</code></td><td>同時發射火／冰／雷 3 顆彈藥並賦予 1 層［元素詛咒］（火吃智力、冰吃感知、雷吃魅力）。</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>火柱</strong></td><td><code>重裝 12 秒</code></td><td>2 秒後在 1 範圍引爆火焰＋1 層元素詛咒，火柱殘留 4 秒每秒追加火傷。（智力補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>冰冷爆發</strong></td><td><code>冷卻 10 秒</code></td><td>1.2 範圍冰冷爆炸並<strong>束縛敵人 2 秒</strong>。（智力補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>連鎖閃電</strong></td><td><code>重裝 12 秒</code></td><td>對隨機敵人落雷並最多彈射 4 次，每次造成雷傷＋1 層［元素詛咒］。（智力補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>三元衛星</strong></td><td><code>冷卻 17 秒</code></td><td>召喚火／冰／雷 3 顆衛星公轉 6 秒，每 0.6 秒輪流對最近敵人發射元素光束。</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>超元素爆發（全場三段核爆控場形態）</strong></td><td><code>每日 1 次</code></td><td>全地牢引爆火、冰、雷各一次傷害，賦予 <strong>4 層元素詛咒＋1.8 秒暈眩</strong>！清場與疊詛咒首選。</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>三元支配（全場三屬破免增傷形態）</strong></td><td><code>每日 1 次</code></td><td>持續 10 秒：全地牢所有敵人<strong>失去火／冰／雷抗性與免疫，且三系受傷 +35%</strong>！元素流打高抗頭目的終極破防神技。</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>✨ 核心專屬飛升＆晉升（v0.8.0～v0.8.1 最新）</h4>
+                <ul><li><strong>三元結晶學（傳說）：</strong>【v0.8.0】非戰鬥節點拿 1～3 顆，每顆全隊對應屬性 +10%，換關保護線 50%。</li><li><strong>結晶化輸出：火／冰／雷（傳說）：</strong>【v0.8.0 門檻降至 8 顆、上限 3 層】火 8 顆全隊傷害骰 +1；冰 8 顆權能冷卻／裝填 +15%；雷 8 顆全隊暴擊範圍 +1！</li><li><strong>三元素融合體（傳說）：</strong>不分屬性每持有 5 顆結晶，全隊最大 HP 與傷害骰 +10%。</li><li><strong>覺醒稜鏡／結晶之波（晉升）：</strong>總結晶 ≥9 時權能射速＆冷卻 +15%；開戰依最少結晶數全隊上元素感應、全敵上元素詛咒。</li></ul>
+              </div>
+              <div class="info-box" style="border-color:rgba(45,212,191,0.35);background:var(--teal-soft)">
+                <h4 style="color:var(--teal)">🎯 實戰定位與推薦組隊協同</h4>
+                <p style="margin:0;font-size:0.89rem"><strong>三屬性元素法核／高射擊權能火力王。</strong>路由規劃多踩非戰鬥節點養結晶！絕配 <strong>艾梅麗亞（三屬核心）、火焰君主、鳳凰</strong>；超越魔物簡直是為昆特莎量身訂做——<strong>下級火元素（全隊火免＋火骰+3）</strong>＋<strong>下級水元素（全隊冰免＋冰骰+3＋群補）</strong>，直接把三元元素隊傷害拉到天花板！</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lord-card" id="lord-zaria" data-lord="zaria">
+          <div class="lord-head" onclick="this.parentElement.classList.toggle('collapsed')">
+            <div class="lord-title-wrap">
+              <span class="lord-name">🩸 札莉亞（Zaria）</span>
+              <span class="ver-build">ザリア / 자리아</span>
+              <span class="role-badge role-tier1">野獸</span>
+              <span class="role-badge role-sup">主屬性：DEX 敏捷（v0.7.7 改編）</span>
+              <span class="role-badge role-aura">物理 ＋ 出血／死靈</span>
+            </div>
+            <button class="icon-btn chevron-btn" aria-label="展開或收合">
+              <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="lord-body">
+            <div class="stat-strip"><span class="stat-chip">HP <strong>95</strong></span><span class="stat-chip">STR <strong>16</strong></span><span class="stat-chip primary">DEX <strong>18</strong></span><span class="stat-chip">CON <strong>10</strong></span><span class="stat-chip">INT <strong>12</strong></span><span class="stat-chip">WIS <strong>10</strong></span><span class="stat-chip">CHA <strong>14</strong></span></div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>🧬 魔王本體戰鬥形態（固有被動 ＋ 原生部件）</h4>
+                <ul><li><span class="tag">固有被動</span> <strong>流血慶典：</strong>每 4 秒賦予全體我方［血之陶醉］。</li><li><span class="tag">主部件 M</span> <strong>利刃長鞭：</strong>使目標進入［出血］並賦予［過量出血］。</li><li><span class="tag">輔助 1</span> <strong>血色迷霧：</strong>交戰中每 7 秒使全體敵人陷入［出血］。</li><li><span class="tag">輔助 2</span> <strong>血色狂氣：</strong>每次受到傷害皆獲得［血之陶醉］。</li></ul>
+              </div>
+              <div class="info-box">
+                <h4>💎 核心資源與狀態機制：出血・過量出血・血之陶醉 ＋ 狂氣（戰鬥節點滾雪球）</h4>
+                <p style="margin:0;font-size:0.88rem"><strong>過量出血：</strong>每層使敵人承受出血傷害 +10%。<strong>血之陶醉：</strong>每層追加行動機率 +1%、權能射速 +1%。<br><strong>狂氣：</strong>通關戰鬥節點獲得（普通 2 / 菁英 3 / 頭目 5，無上限），每 1 點提供全隊傷害骰與出血傷害 +8%；換關減半但保留本輪最高 50% 保護線。</p>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin:0 0 8px;color:var(--gold);font-size:0.96rem">⚡ v0.8.1 七大權能完整對照（含雙究極權能形態差異）</h4>
+              <div class="table-wrap g-table-wrap">
+                <table class="g-table">
+                  <thead><tr><th style="width:92px">階級</th><th style="width:185px">權能名稱</th><th style="width:105px">冷卻／裝填</th><th>實戰效果與形態選用差異</th></tr></thead>
+                  <tbody><tr><td><span class="auth-badge auth-bas">基本 BAS</span></td><td><strong>利刃彈</strong></td><td><code>重裝 6 秒</code></td><td>伸長鏈劍橫斬 0.6 範圍造成物理傷害＋2.4 秒［出血］＋1 層［過量出血］。（敏捷補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>血之風暴</strong></td><td><code>重裝 20 秒</code></td><td>命中首敵生成 1 範圍緩慢前進的血風暴 7 秒，每秒造成物理傷害＋2 秒［出血］。（敏捷補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>沸騰之血</strong></td><td><code>冷卻 12 秒</code></td><td>生成 2 範圍血池 5 秒，每秒對出血敵人造成死靈傷害（每層過量出血 +8%，不消耗層數）。（敏捷補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>交叉斬擊</strong></td><td><code>重裝 11 秒</code></td><td>左右發射兩道穿透 1 次的鏈刃交叉斬（可同目標雙hit），各造成物傷＋2.4 秒出血＋1 層過量出血。（敏捷補正）</td></tr><tr><td><span class="auth-badge auth-skl">主動 SKL</span></td><td><strong>血之束縛</strong></td><td><code>冷卻 13 秒</code></td><td>1.2 範圍血鏈束縛 3 秒；對原已出血敵人額外追加 2 層［過量出血］。</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>刃之地獄（高頻物理斬殺形態）</strong></td><td><code>每日 1 次</code></td><td>12 秒內每 0.4 秒高速斬擊隨機敵人造成物理傷害並掛出血（同目標 0.8 秒間隔），極致高頻觸發物理與出血連動！</td></tr><tr><td><span class="auth-badge auth-ult">究極 ULT</span></td><td><strong>赤紅滿月（出血凍結倍傷形態）</strong></td><td><code>每日 1 次</code></td><td>持續 8 秒：所有敵人的<strong>出血剩餘時間凍結不減少，且出血傷害放大至 1.75 倍</strong>！打超高血量頭目時配合高層過量出血瞬間融血。</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="sub-grid-2">
+              <div class="info-box">
+                <h4>✨ 核心專屬飛升＆晉升（v0.8.0～v0.8.1 最新）</h4>
+                <ul><li><strong>血之遠征（傳說）：</strong>【v0.8.0】狂氣無上限，每 1 點全隊傷害骰＆出血傷 +8%，換關保護 50%。</li><li><strong>血之刻印（傳說）：</strong>擊殺關卡頭目時，每持有 5 點狂氣，全體我方<strong>本輪永久全主要能力值 +1</strong>！無限關卡極限滾雪球神技。</li><li><strong>狂亂頂點（傳說）：</strong>狂氣帶來的傷害增幅再提高 25%。</li><li><strong>狂氣疾走／渴望韁繩（晉升）：</strong>開戰全隊獲得「狂氣×2」層血之陶醉（開局滿攻速＋額外行動！）；每關首戰額外 +3 狂氣。</li></ul>
+              </div>
+              <div class="info-box" style="border-color:rgba(45,212,191,0.35);background:var(--teal-soft)">
+                <h4 style="color:var(--teal)">🎯 實戰定位與推薦組隊協同</h4>
+                <p style="margin:0;font-size:0.89rem"><strong>極致進攻型／戰鬥節點連戰滾雪球魔王。</strong>路線與昆特莎相反——盡量多打戰鬥／菁英節點衝狂氣，靠「血之刻印」在無限關卡疊出天文數字屬性！絕配 <strong>菲西斯（血之君臨出血追傷）、高攻速物理暴擊／野獸隊</strong>；超越魔物首選 <strong>拉塔托斯克（野獸 2 倍黃金橡果）</strong>、<strong>老虎（殘血必暴連斬）</strong>、<strong>鷹身女妖（先攻轉物傷）</strong>、<strong>下級風元素（敏+12＋物抗）</strong>。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-state" id="l-empty-state">
+        <h3>找不到相符的魔王或權能</h3>
+        <p>請嘗試更換關鍵字或切回「全部六大魔王」。</p>
+        <button class="btn" onclick="resetLordFilters()" style="margin-top:10px">重設篩選</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 4: TRANSCENDED MONSTERS & ADVANCED META ==================== -->
+  <div class="view-panel" id="panel-transcended">
+    <div class="toolbar-wrap">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="t-search-input" placeholder="搜尋超越魔物、光環、部件或流派（如：史萊姆、黃金橡果、火免、屍爆、寧芙、夢境、死靈…）" autocomplete="off">
+            <button class="search-clear" id="t-search-clear" onclick="clearTransSearch()">清除</button>
+          </div>
+          <span class="search-count" id="t-search-count"></span>
+          <div class="rec-filter-bar">
+            <button class="btn active" data-t-tier="all" onclick="setTransTier('all')">全部（18）</button>
+            <button class="btn" data-t-tier="1" onclick="setTransTier('1')">⭐ 1等超越（9）</button>
+            <button class="btn" data-t-tier="2" onclick="setTransTier('2')">🌟 2等超越（9）</button>
+          </div>
+        </div>
+        <div class="cat-bar" id="t-cat-bar">
+          <button class="cat-pill active" data-t-role="all" onclick="setTransRole('all')">🧬 全部定位</button>
+          <button class="cat-pill" data-t-role="aura" onclick="setTransRole('aura')">🌐 全地牢光環掛件</button>
+          <button class="cat-pill" data-t-role="tank" onclick="setTransRole('tank')">🛡️ 前排坦＆保排</button>
+          <button class="cat-pill" data-t-role="dps" onclick="setTransRole('dps')">⚔️ 核心輸出／爆發</button>
+          <button class="cat-pill" data-t-role="sup" onclick="setTransRole('sup')">✨ 增傷／控場／補師</button>
+          <span style="color:var(--border-strong);margin:0 2px">|</span>
+          <button class="cat-pill" data-t-race="undead" onclick="toggleTransRace('undead')">💀 不死族（7）</button>
+          <button class="cat-pill" data-t-race="elemental" onclick="toggleTransRace('elemental')">🌿 精靈族（7）</button>
+          <button class="cat-pill" data-t-race="beast" onclick="toggleTransRace('beast')">🐾 野獸族（4）</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="adv-wrap">
+      <section class="cheat-card" id="trans-quick-matrix">
+        <div class="cheat-head" onclick="document.getElementById('trans-quick-matrix').classList.toggle('collapsed')">
+          <div>
+            <div class="hero-eyebrow" style="margin-bottom:6px">🧬 超越魔物配隊速查指南（v0.8.1 全 18 隻）</div>
+            <h3 style="margin:0;font-size:1.12rem">我現在組隊缺什麼？一眼挑對超越魔物！</h3>
+          </div>
+          <button class="icon-btn chevron-btn" aria-label="展開或收合">
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+        <div class="cheat-body">
+          <div class="cheat-grid">
+            <div class="mini-box">
+              <h4>🌐 全地牢萬用光環三巨頭（什麼隊都能塞）</h4>
+              <ul>
+                <li><strong>史萊姆·超越：</strong>全地牢<strong>暴擊免疫 ＋ 最大 HP +30%</strong>（防暴斃第一神卡）</li>
+                <li><strong>下級風元素·超越：</strong>全地牢<strong>物理抗性 ＋ 敏捷 +12</strong>（泛用坦度＋速度拐）</li>
+                <li><strong>寧芙·超越：</strong>全地牢每 4 秒回 8% 血 ＋ 同房<strong>致死鎖 1 血 4 秒無敵</strong></li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>🔥❄️ 元素／昆特莎／火焰君主隊必綁</h4>
+              <ul>
+                <li><strong>下級火元素·超越：</strong>全地牢<strong>火免 ＋ 火骰 +3</strong>（徹底解決火焰君主燒隊友！）＋ 普攻 +1 次</li>
+                <li><strong>下級水元素·超越：</strong>全地牢<strong>冰免 ＋ 冰骰 +3</strong> ＋ 挨打就全隊群補</li>
+                <li><strong>骷髏法師·超越：</strong>塞在後方非戰鬥房＝全地牢<strong>魔法抵抗 ＋ 定時刷護盾</strong></li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>💀 死靈＆心靈隊（德斯波尼亞／死神／超越體）</h4>
+              <ul>
+                <li><strong>骸骨戰馬·超越：</strong>全地牢不死族<strong>先攻 +6、死靈傷 +15%</strong></li>
+                <li><strong>吸血鬼衍體·超越：</strong>單房雙重核彈拐（死靈 +30%+魅力%、普攻 +2%×魅力）</li>
+                <li><strong>夢境元素·超越：</strong>全地牢對精神異常敵 +20% 傷 ＋ 敵大招<strong>打斷催眠 3 秒</strong></li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>🐾 物理／野獸／高難度對策特化</h4>
+              <ul>
+                <li><strong>拉塔托斯克·超越：</strong>黃金橡果全能力膨脹（野獸 2 倍、自身 4 倍，蕾亞／札莉亞神拐）</li>
+                <li><strong>食屍鬼·超越：</strong>12% 最大 HP <strong>無限連鎖屍爆</strong> ＋ 瞬間削半敵人臨時 HP</li>
+                <li><strong>死亡士兵／芽苗士兵·超越：</strong>前排吸血＋必暴印記／替後排分攤 50% 傷害＋三系減半</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trans-grid" id="trans-grid">
+        
+        <article class="trans-card" data-tier="1" data-race="undead" data-roles="aura tank">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">殭屍 · 超越 <span class="trans-orig">좀비 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">不死 · 主屬性 CON 體質 · 物理／自然 · HP 325–405｜STR 44–48｜CON 46–50</div>
+              </div>
+              <span class="role-badge role-tier1">⭐ 1等超越 → 10等</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-aura">🌐 全地牢光環</span><span class="role-badge role-tank">🛡️ 前排坦控</span></div>
+            <div class="trans-tagline">💡 不死族全地牢防暴斃保命光環 ＋ 前排斷普攻肉盾</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 不死軍勢</div>
+              <div>入侵開始時，賦予<strong>全地牢所有我方不死族</strong>［不死堅韌］（承受非光輝／非暴擊致死傷時，過體質豁免 <code>DC 10+存活次數×2</code> 留 1 血存活）。</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 亡者束縛</div><div>對前排敵人造成物理傷害（力量×2），賦予［束縛］並<strong>直接消耗目標 1 次未使用的基本攻擊</strong>。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 疫病噴發</div><div>受近戰攻擊時反應對所有敵人造成自然傷害（體質×0.5）。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 不滅肉身</div><div>獲得［暈眩］免疫，且 AC +4。</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>不死純隊／奧斯特亞／德斯波尼亞保命掛件。</strong>只要隊伍主力是不死族（死神、巫妖女王、菲西斯、吸血鬼），塞一隻在後備或前排就能幫全體不死多一條命；主部件還能扒掉前排勇者的普攻次數。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="1" data-race="undead" data-roles="tank sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">骷髏 · 超越 <span class="trans-orig">해골 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">不死 · 主屬性 DEX 敏捷 · 物理 · HP 225–285｜DEX 46–50｜CON 30–34</div>
+              </div>
+              <span class="role-badge role-tier1">⭐ 1等超越 → 10等</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-tank">🛡️ 近戰減傷坦</span><span class="role-badge role-sup">✨ 群暈＆骨盾</span></div>
+            <div class="trans-tagline">💡 全隊近戰減傷光環 ＋ 每 11 秒全體 4 層骨盾 ＋ 前排群暈</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 白骨前衛</div>
+              <div>我方成為近戰攻擊目標時，減少該友軍承受的傷害（係數：敏捷修正×0.5）。</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 白骨盾擊</div><div>盾擊前排敵人造成物理傷害（敏捷×2）並賦予［暈眩］。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 空虛全身</div><div>獲得<strong>精神傷害免疫</strong>，且力量 +8、敏捷 +8。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 亡者骨盾</div><div>每 11 秒賦予全體我方 <strong>4 層［骨盾］</strong>。</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>防近戰高傷隊／奧斯特亞體系副坦。</strong>本身自帶精神免疫＋前排群暈，搭奧斯特亞的外骨骼或高敏流派能大幅減緩前排被勇者近戰砍爆的壓力。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="1" data-race="undead" data-roles="aura sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">骷髏法師 · 超越 <span class="trans-orig">해골 마법사 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">不死 · 主屬性 INT 智力 · 死靈／力場 · HP 200–250｜INT 46–50｜WIS 40–44</div>
+              </div>
+              <span class="role-badge role-tier1">⭐ 1等超越 → 10等</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-aura">🌐 全地牢光環</span><span class="role-badge role-sup">✨ 禁療＆沉默</span></div>
+            <div class="trans-tagline">💡 全地牢常駐魔法抵抗 ＋ 備戰房全場護盾掛件 ＋ 禁療沉默控制</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 對魔法帷幕</div>
+              <div>每 8～12 秒賦予<strong>全地牢所有我方</strong>［魔法抵抗］（對所有法術效果豁免獲得優勢）。</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 墓地之手</div><div>對全體敵人造成死靈傷害（智力×2）並賦予<strong>［禁止治療］</strong>。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 靈魂安息處</div><div><strong>自身處於非戰鬥狀態時</strong>，每 8 秒賦予全地牢所有我方臨時 HP（智力×1，上限 60）。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 亡者怨念</div><div>地牢內每有我方魔物死亡時，對全地牢敵人造成力場傷害（智力×0.25）並賦予<strong>［沉默］</strong>。</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>極品後備工具人！</strong>故意放在不會開戰的後方房間，就能同時觸發「全地牢魔法抵抗」＋「非戰鬥全地牢刷護盾」；搭德斯波尼亞獻祭流或高法術壓力試煉非常實用。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="1" data-race="elemental" data-roles="aura sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">下級水元素 · 超越 <span class="trans-orig">하급 물의 정령 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">精靈 · 主屬性 INT 智力 · 冰冷 · HP 225–285｜INT 46–50｜WIS 36–40</div>
+              </div>
+              <span class="role-badge role-tier1">⭐ 1等超越 → 10等</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-aura">🌐 全地牢光環</span><span class="role-badge role-sup">✨ 冰隊增傷＆群奶</span></div>
+            <div class="trans-tagline">💡 全地牢冰冷免疫 ＋ 全隊冰傷骰 +3 顆 ＋ 反應全隊補血機</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 水之形態</div>
+              <div>入侵開始時賦予<strong>全地牢所有我方</strong>［水之形態］：獲得<strong>冰冷傷害免疫</strong>，且自身造成的冰冷傷害<strong>傷害骰 +3 顆</strong>！</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 深海束縛</div><div>對後排敵人造成冰傷（智力×2）並［束縛］；對已無法移動的目標追加冰傷（智力×1）。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 水膜迴廊</div><div>每 7 秒治療與自身<strong>同縱列</strong>的所有我方（智力×1）並賦予［水膜護盾］。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 生命之波</div><div>我方受擊時反應治療該目標（智力×1）並<strong>額外治療全體我方</strong>（智力×0.5）。</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>冰隊＆昆特莎核心光環！</strong>全隊直接 +3 顆冰冷傷害骰＋冰免疫，本身又是頂級反應群補（S2 隊友挨打就全隊回血），配寒冰陷阱或昆特莎三元流效益爆表。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="1" data-race="elemental" data-roles="aura dps">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">下級火元素 · 超越 <span class="trans-orig">하급 불의 정령 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">精靈 · 主屬性 STR 力量 · 火焰 · HP 265–335｜STR 46–50｜CON 38–42</div>
+              </div>
+              <span class="role-badge role-tier1">⭐ 1等超越 → 10等</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-aura">🌐 全地牢光環</span><span class="role-badge role-dps">⚔️ 火隊＆普攻增次</span></div>
+            <div class="trans-tagline">💡 火焰君主隊救世主（全地牢火免＋火骰 +3）＋ 全隊普攻次數 +1</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 火之形態</div>
+              <div>入侵開始時賦予<strong>全地牢所有我方</strong>［火之形態］：獲得<strong>火焰傷害免疫</strong>，且自身造成的火焰傷害<strong>傷害骰 +3 顆</strong>！</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 灼熱貫穿</div><div>貫穿目標與後方敵人造成火傷（力量×2）；對灼傷目標追加火傷（力量×1）。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 欲裂之心</div><div>每 13 秒賦予全體我方［欲裂之心］：期間<strong>基本攻擊機會上限 +1 次</strong>！</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 爆炎之盾</div><div>成為攻擊目標時反應減傷（體質×0.5）並對所有敵人造成火傷（力量×0.5）。</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>火焰君主隊／昆特莎必綁核心！</strong>直接解決火焰君主「全場燒隊友」的內鬼痛點，還白送全隊 +3 顆火焰骰；就算不玩火隊，S1「欲裂之心」也能塞給普攻隊加次數。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="1" data-race="elemental" data-roles="aura sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">下級風元素 · 超越 <span class="trans-orig">하급 바람의 정령 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">精靈 · 主屬性 DEX 敏捷 · 物理／雷電 · HP 200–250｜DEX 46–50｜WIS 34–38</div>
+              </div>
+              <span class="role-badge role-tier1">⭐ 1等超越 → 10等</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-aura">🌐 全地牢光環</span><span class="role-badge role-sup">✨ 敏拐＆防遠程</span></div>
+            <div class="trans-tagline">💡 萬用全地牢「物理抗性 ＋ 敏捷 +12」神級光環 ＋ 禁反應控制</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 風之形態</div>
+              <div>入侵開始時賦予<strong>全地牢所有我方</strong>［風之形態］：獲得<strong>物理傷害抗性</strong>，且<strong>敏捷 +12</strong>！</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 暴風一擊</div><div>重擊造成物傷（敏捷×2），命中後對後排全敵追加物傷（感知×1）並機率［暈眩］。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 風之披風</div><div>每 7 秒全隊給臨時 HP（敏捷×1），且敵方遠程攻擊我方時命中檢定獲<strong>劣勢</strong>。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 雷鳴逆流</div><div>受近戰攻擊時反應對所有敵人造成雷傷（敏捷×0.5）並賦予<strong>［無法反應行動］</strong>。</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>全遊戲最萬用的光環掛件之一！</strong>全地牢物理抗性（直接省下大量生存壓力）＋ 全隊敏捷 +12（對奧拉、札莉亞、天馬、高先攻隊收益巨大），S2 還能幫蕾亞隊觸發雷電與封鎖敵方反應。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="1" data-race="elemental" data-roles="aura tank">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">史萊姆 · 超越 <span class="trans-orig">슬라임 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">精靈 · 主屬性 CON 體質 · 自然（酸） · HP 360–440｜CON 46–50｜STR 32–36</div>
+              </div>
+              <span class="role-badge role-tier1">⭐ 1等超越 → 10等</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-aura">🌐 全地牢光環</span><span class="role-badge role-tank">🛡️ 頂級生存光環</span></div>
+            <div class="trans-tagline">💡 全遊戲第一泛用生存光環：全地牢「暴擊免疫 ＋ 最大 HP +30%」！</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 黏性祝福</div>
+              <div>入侵開始時賦予<strong>全地牢所有我方</strong>［黏性祝福］：獲得<strong>暴擊免疫</strong>，且<strong>最大 HP +30%</strong>！</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 溶蝕萬物之液</div><div>對前排敵人噴酸造成自然傷害（體質×2）並賦予［腐蝕］（降 AC）。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 無瑕黏性膜</div><div>每 7 秒賦予全體我方［無瑕黏性膜］，獲得<strong>自然傷害免疫</strong>。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 酸液炸裂</div><div>受近戰攻擊時反應對攻擊者所在<strong>橫排所有敵人</strong>造成自然傷害（體質×1）。</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>無腦百搭 T0 掛件！</strong>高試煉／無限關卡／吃［看破祝福］時，敵人一發暴擊就能秒殺後排，帶一隻超越史萊姆直接讓全地牢暴擊免疫＋血量 +30%（連奧斯特亞的臨時盾上限也跟著 +30%！），幾乎任何隊伍都能塞。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="1" data-race="beast" data-roles="aura dps">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">拉塔托斯克 · 超越 <span class="trans-orig">라타토스크 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">野獸 · 主屬性 DEX 敏捷 · 物理 · HP 190–240｜DEX 46–50｜WIS 40–44</div>
+              </div>
+              <span class="role-badge role-tier1">⭐ 1等超越 → 10等</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-aura">🌐 經濟數值光環</span><span class="role-badge role-dps">⚔️ 先攻物理＆加防</span></div>
+            <div class="trans-tagline">💡 野獸隊無限滾雪球數值神拐：黃金橡果全能力常駐膨脹（v0.8.0 重製）</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 黃金橡果</div>
+              <div>探索中可拾取［黃金橡果］，每顆常駐<strong>全能力 +2、最大 HP +10</strong>。倍率：魔王 1 倍（傳播給非野獸／設施 1 倍）、<strong>我方野獸合計 2 倍</strong>、<strong>持有本能力者合計 4 倍</strong>！</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 橡果豪雨</div><div>對後排敵人傾瀉物理傷害（敏捷×2）並賦予［挑釁］。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 銳敏感覺</div><div>先攻值 +8；攻擊命中時追加等同自身目前先攻值的物理傷害。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 群體迴避</div><div>成為攻擊目標時反應閃避該攻擊，並賦予全體我方 <strong>AC +12</strong>！</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>蕾亞／札莉亞／純野獸隊無限關卡必備！</strong>v0.8.0 改為常駐屬性後不再受開戰刷新限制，橡果撿越多、全地牢屬性越誇張（野獸隊友吃 2 倍、自己吃 4 倍），還能順便全隊加 12 點 AC。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="1" data-race="beast" data-roles="aura sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">海豹人 · 超越 <span class="trans-orig">셀키 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">野獸 · 主屬性 WIS 感知 · 冰冷／精神 · HP 230–290｜WIS 46–50｜CHA 40–44</div>
+              </div>
+              <span class="role-badge role-tier1">⭐ 1等超越 → 10等</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-aura">🌐 全地牢光環</span><span class="role-badge role-sup">✨ 淨化奶＆全場控</span></div>
+            <div class="trans-tagline">💡 全地牢冰抗＋敏體雙豁免優勢 ＋ 前排受擊自動淨化異常＋補血</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 大海之懷</div>
+              <div>入侵開始時賦予<strong>全地牢所有我方</strong>［大海加護］：獲得冰冷抗性，且<strong>敏捷豁免與體質豁免獲得優勢</strong>。</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 冬海之歌</div><div>對全體敵人造成冰冷傷害（感知×2），豁免失敗者陷入［捆綁］。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 波濤恩寵</div><div>自身 AC +6、敏捷豁免 +8、魅力豁免 +8。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 淨化水霧</div><div>前排友軍受擊時反應解除前排全體的<strong>灼傷、出血、中毒</strong>並治療。</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>對策型生存＆淨化輔助。</strong>面對高持續異常傷害（灼傷／出血／中毒）或大量陷阱／體質檢定關卡時非常穩健，與感官天馬、奧拉、冰隊都能順手搭配。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="2" data-race="undead" data-roles="dps sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">食屍鬼 · 超越 <span class="trans-orig">구울 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">不死 · 主屬性 DEX 敏捷 · 自然／死靈 · HP 275–345｜DEX 46–50｜CON 38–42</div>
+              </div>
+              <span class="role-badge role-tier2">🌟 2等超越 (v0.8.0)</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-dps">⚔️ 連鎖屍爆清場</span><span class="role-badge role-sup">✨ 破盾＆自然易傷</span></div>
+            <div class="trans-tagline">💡 【v0.8.0】12% 最大 HP 無限連鎖屍爆核彈 ＋ 瞬間削半敵方臨時 HP！</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 屍體盛宴</div>
+              <div>同房敵人死亡時屍體爆炸，對剩餘所有敵人造成<strong>死者最大 HP 12% 的自然傷害</strong>，且<strong>被炸死的敵人會繼續連鎖引爆</strong>！</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 活屍爆裂</div><div>啃咬射程內目前血量最低敵人造成死靈傷害，命中後毒氣爆裂對同房全敵造成自然傷害。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 腐敗追蹤</div><div>暴擊命中時，使同房所有敵人陷入 6 秒<strong>［自然傷害易傷］</strong>。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 骨髓榨取</div><div>普攻命中持有臨時 HP 的敵人時，立即<strong>削減其 50% 臨時 HP</strong>！</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>無限關卡清群怪＆拆護盾奇兵！</strong>後期敵人血量破萬時，12% 最大 HP 連鎖屍爆能直接清光整間房的雜兵；S2 專門克制靠高額臨時護盾拖時間的勇者，配自然／毒傷隊或德斯波尼亞極強。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="2" data-race="undead" data-roles="tank sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">死亡士兵 · 超越 <span class="trans-orig">죽음의 병사 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">不死 · 主屬性 CON 體質 · 死靈／物理 · HP 300–380｜CON 46–50｜STR 44–48</div>
+              </div>
+              <span class="role-badge role-tier2">🌟 2等超越 (v0.8.0)</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-tank">🛡️ 吸血挑釁主坦</span><span class="role-badge role-sup">✨ 回普攻＆必暴拐</span></div>
+            <div class="trans-tagline">💡 【v0.8.0】前排普攻吸血光環 ＋ 幫前排回普攻次數 ＋ 標記下擊必暴！</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 亡者前衛</div>
+              <div>同房前排友軍每次普攻命中回復<strong>已損 HP 6%</strong>（自身站前排雙倍＝<strong>12%</strong>）。</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 黑旗進軍</div><div>斬擊前排敵人造成死靈傷害，並讓同房前排友軍<strong>回復 1 次已消耗的基本攻擊機會</strong>！</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 葬送鎧甲</div><div>普攻命中賦予目標 6 秒［挑釁］，受到挑釁目標傷害 <strong>-30%</strong>。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 亡者軍法</div><div>同房友軍受擊時反應對攻擊者刻下 4 秒［死亡印記］：<strong>對其發動的攻擊必定暴擊</strong>！</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>最強前排綜合體系坦！</strong>集吸血續航、挑釁減傷、幫隊友回普攻次數、挨打就讓全隊必暴於一身。配 <strong>奧斯特亞、死神、老虎、暴擊隊</strong>（甚至把 S2 印記給高爆傷主力吃）都超神。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="2" data-race="undead" data-roles="aura dps">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">骸骨戰馬 · 超越 <span class="trans-orig">해골마 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">不死 · 主屬性 STR 力量 · 死靈／物理 · HP 275–345｜STR 46–50｜DEX 40–44</div>
+              </div>
+              <span class="role-badge role-tier2">🌟 2等超越 (v0.8.0)</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-aura">🌐 不死全場光環</span><span class="role-badge role-dps">⚔️ 穿後排＆禁反應</span></div>
+            <div class="trans-tagline">💡 【v0.8.0】全地牢不死族「先攻 +6、死靈傷 +15%」光環 ＋ 物理霧化閃避</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 黃泉先導</div>
+              <div><strong>全地牢所有不死族魔物</strong>獲得先攻 +6、所有死靈傷害 <strong>+15%</strong>（自身享雙倍：先攻 +12、死靈 +30%）。</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 往返黃泉路</div><div>先衝穿後排造成死靈傷，2 秒後折返撞擊前排造成物傷並機率［擊倒 3 秒］。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 霧之鬃毛</div><div>交戰中即將承受物理傷害時化霧<strong>直接無效化該次傷害</strong>並獲 4 秒霧鬃。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 奔騰馬蹄</div><div>同房敵人結束主行動時反應踐踏該排全敵造成物傷並賦予 <strong>4 秒［無法反應行動］</strong>。</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>死靈隊（德斯波尼亞／死神／巫妖女王／菲西斯）必帶光環！</strong>全地牢加先攻確保我方不死主力先手清場，再外掛 15% 死靈增傷；自身還有物理無效與踩踏禁反應。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="2" data-race="undead" data-roles="sup dps">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">吸血鬼衍體 · 超越 <span class="trans-orig">뱀파이어 시종 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">不死 · 主屬性 CHA 魅力 · 死靈 · HP 230–290｜CHA 46–50｜DEX 36–40</div>
+              </div>
+              <span class="role-badge role-tier2">🌟 2等超越 (v0.8.0)</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-sup">✨ 頂級死靈＆普攻拐</span><span class="role-badge role-dps">⚔️ 烙印追傷</span></div>
+            <div class="trans-tagline">💡 【v0.8.0】同房雙重巨幅增傷輔助：死靈傷 +30%+魅力% ＆ 全房普攻傷 +2%×魅力！</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 血杯誓約</div>
+              <div>同房友軍結束基本攻擊時，賦予其 8 秒［血之貢品］：下次行動<strong>死靈傷害 +(30% + 衍體魅力修正%)</strong>！</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 赤紅聖餐</div><div>對同房全敵造成死靈傷並刻下 6 秒［血紅烙印］：<strong>每被友軍普攻命中一次就追加一次死靈傷害</strong>！</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 滿溢聖杯</div><div>每次普攻命中疊 1 層（上限 8 層），每層魅力 +4、死靈傷 +4%（滿層魅力 +32！）。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 血之祝酒</div><div>行動結束時反應賦予同房全體友軍 6 秒增益：<strong>基本攻擊傷害 +(魅力修正 × 2%)</strong>！</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>死靈隊＆高頻普攻隊的天花板單房大拐！</strong>把牠跟 <strong>死神、巫妖女王、菲西斯、德斯波尼亞</strong> 放在同一房（再配骸骨戰馬全場光環），光是疊滿聖杯魅力就能讓全房普攻與死靈傷害翻倍暴衝！</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="2" data-race="elemental" data-roles="aura sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">夢境元素 · 超越 <span class="trans-orig">꿈의 정령 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">精靈 · 主屬性 WIS 感知 · 精神 · HP 210–265｜WIS 46–50｜CHA 40–44</div>
+              </div>
+              <span class="role-badge role-tier2">🌟 2等超越 (v0.8.0)</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-aura">🌐 全地牢光環</span><span class="role-badge role-sup">✨ 降豁免＆打斷睡眠</span></div>
+            <div class="trans-tagline">💡 【v0.8.0】心靈隊夢幻拼圖：全地牢對異常敵增傷 +20% ＋ 敵主行動直接打斷催眠！</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 夢幻狩獵場</div>
+              <div><strong>全地牢所有我方</strong>對處於魅惑／恐懼／混亂／睡眠等精神異常的敵人<strong>造成傷害 +20%</strong>（自身雙倍 +40%）。</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 深眠之波</div><div>對同房全敵造成精神傷害，感知豁免失敗者陷入 <strong>4 秒［睡眠］</strong>。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 夢幻帷幕</div><div>同房所有敵人常駐<strong>感知豁免 -6、承受精神傷害 +25%</strong>！</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 剎那之夢</div><div>同房敵人<strong>開始主行動時反應強制感知豁免</strong>，失敗直接<strong>取消該行動、消耗行動次數並睡眠 3 秒</strong>！</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>心靈隊（超越體＋悲嘆元素）＆德斯波尼亞恐懼流 T0 核心！</strong>S1 降感知豁免 -6 完美幫德斯波尼亞的侵蝕＆超越體的連結提升命中率，S2 直接把勇者大招打斷催眠，堪稱控場神卡。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="2" data-race="elemental" data-roles="aura sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">寧芙 · 超越 <span class="trans-orig">님프 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">精靈 · 主屬性 CHA 魅力 · 精神／治療 · HP 200–250｜CHA 46–50｜WIS 40–44</div>
+              </div>
+              <span class="role-badge role-tier2">🌟 2等超越 (v0.8.0)</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-aura">🌐 全地牢回血</span><span class="role-badge role-sup">✨ 鎖血無敵保排神輔</span></div>
+            <div class="trans-tagline">💡 【v0.8.0】全地牢每 4 秒回 8% 血 ＋ 同房致死鎖 1 血＋4 秒無敵（自帶滿潮珍珠）！</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 花之庭園</div>
+              <div>自身交戰中，每 4 秒使<strong>全地牢所有我方回復各自身已損 HP 的 8%</strong>！</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 薔薇聖域</div><div>治療同房全體我方，並賦予<strong>免疫下 1 次負面狀態</strong>的聖域保護。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 傷口綻放之花</div><div>普攻命中種花 8 秒，下一位打中該敵的友軍採花回血並<strong>回復 1 次基本攻擊機會</strong>。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 第二個春天</div><div>同房友軍即將被敵方攻擊擊倒時反應觸發：<strong>鎖血留 1 HP ＋ 4 秒無敵 ＋ 每秒回復已損 HP 8%</strong>！</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>全遊戲最強保命奶輔（百搭所有高試煉／無限隊）！</strong>光靠 S2「第二個春天」就能防止魔王或核心主 C（如獨尊艾梅以外的多人王房）被高難度勇者秒殺，同時全地牢掛機回血、幫隊友回普攻次數。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="2" data-race="elemental" data-roles="tank sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">芽苗士兵 · 超越 <span class="trans-orig">봉오리 병사 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">精靈 · 主屬性 CON 體質 · 物理／自然 · HP 315–395｜CON 46–50｜STR 44–48</div>
+              </div>
+              <span class="role-badge role-tier2">🌟 2等超越 (v0.8.0)</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-tank">🛡️ 幫後排分傷主坦</span><span class="role-badge role-sup">✨ 全房三系 -50% 傷</span></div>
+            <div class="trans-tagline">💡 【v0.8.0】站前排幫後排分攤 50% 傷害 ＋ 反應全房物／光／自然傷害減半！</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 根之城壁</div>
+              <div>自身站前排時，<strong>替同房後排友軍分攤 50% 承受傷害</strong>（自身至少留 1 血，分攤傷害不再二次分攤）。</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 分裂荊棘槍</div><div>對單敵造成物理傷害並插槍 6 秒，期間我方每次普攻命中皆引爆全房自然傷害（最多爆 2 次）。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 成長之根</div><div>免疫［倒地］與［暈眩］；交戰中每 5 秒疊加成長之根。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 盾花綻放</div><div>同房友軍成為攻擊目標時反應展開盾花，使同房全體我方承受<strong>物理、光輝、自然傷害 -50%</strong>！</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>極致保後排防突臉主坦！</strong>當你的脆皮法師／後排核心（如昆特莎、奧拉、超越體、悲嘆元素）怕被遠程／刺客勇者直接點死時，前排放一隻超越芽苗士兵直接分攤一半傷害＋全房物光自然減半。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="2" data-race="beast" data-roles="dps sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">鷹身女妖 · 超越 <span class="trans-orig">하피 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">野獸 · 主屬性 DEX 敏捷 · 物理 · HP 230–290｜DEX 46–50｜CHA 42–46</div>
+              </div>
+              <span class="role-badge role-tier2">🌟 2等超越 (v0.8.0)</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-dps">⚔️ 先攻轉物理刺客</span><span class="role-badge role-sup">✨ 抓後排＆擊倒前排</span></div>
+            <div class="trans-tagline">💡 【v0.8.0】每 1 點先攻物理傷 +3%（高先攻爆發怪物）＋ 抓後排雙倍重摔全房！</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 風暴獵手</div>
+              <div>對敵人造成的物理傷害依<strong>每 1 點先攻 +3%</strong>大幅提升（代價是承受遠程傷害增加一半幅度）。</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 俯衝狩獵</div><div>優先抓取後排敵人 3 秒，結束時重摔造成同房全敵物理傷害，<strong>被抓主目標吃雙倍傷害</strong>！</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 強烈氣流</div><div>結束主行動時反應吹倒前排全敵（力量豁免失敗造成物傷＋［倒地］）。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 高空飛行</div><div>成為近戰攻擊目標時反應<strong>完全閃避</strong>並疊加高度提升。</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>高先攻物理隊／戰術作戰室／札莉亞＆蕾亞物理爆發手！</strong>先攻撐到 30～50+ 就是 +90%～+150% 物理增傷，搭拉塔托斯克（+8 先攻＋橡果）與下級風元素（遠程劣勢補掉怕遠程的弱點）可秒殺敵方後排奶媽與法師。</div>
+          </div>
+        </article>
+        <article class="trans-card" data-tier="2" data-race="beast" data-roles="dps sup">
+          <div class="trans-head">
+            <div class="trans-head-top">
+              <div>
+                <div class="trans-name">老虎 · 超越 <span class="trans-orig">호랑이 · 초월</span></div>
+                <div class="trans-orig" style="margin-top:2px">野獸 · 主屬性 STR 力量 · 物理 · HP 290–360｜STR 46–50｜DEX 40–44｜CON 40–44</div>
+              </div>
+              <span class="role-badge role-tier2">🌟 2等超越 (v0.8.0)</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="role-badge role-dps">⚔️ 殘血必暴連殺核</span><span class="role-badge role-sup">✨ 半血禁療＆群暈</span></div>
+            <div class="trans-tagline">💡 【v0.8.0】鎖定最低血 +35% 傷且受他敵 -30% 傷 ＋ 擊殺連斬第二擊必暴！</div>
+          </div>
+          <div class="trans-body">
+            <div class="trans-part trans-part-passive">
+              <div class="trans-part-title"><span class="tag">固有被動</span> 山之獵物</div>
+              <div>開戰鎖定目前血量最低敵人為獵物：<strong>對獵物直接傷害 +35%，受其他敵人直接傷害 -30%</strong>；獵物死後立刻切換下一個最低血目標。</div>
+            </div>
+            <div class="trans-part"><div class="trans-part-title"><span class="tag">M 主部件</span> 虎紋狩獵</div><div>撲向最低血敵人造成物理傷害；<strong>若擊殺則立即再撲殺下一個最低血目標，且必定暴擊</strong>！</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S1 輔助 1</span> 致命獠牙</div><div>每次擊殺或暴擊時疊加［致命獠牙］強化自身。</div></div><div class="trans-part"><div class="trans-part-title"><span class="tag">S2 輔助 2</span> 山之咆哮</div><div>首次將敵人血量壓至 50% 以下時咆哮：該敵 <strong>6 秒禁療</strong>，同房其餘敵人感知豁免失敗<strong>暈眩 1.5 秒</strong>！</div></div>
+            <div class="trans-synergy"><strong>🔗 搭配與組合定位：</strong><strong>物理單體收割機器（蕾亞／札莉亞／奧斯特亞皆適配）！</strong>搭高群傷隊友先把敵人血線壓低，超越老虎就能像收割機一樣連撲必暴＋觸發半血禁療群暈；配「獨尊」或「戰鬥機械」神話效果更是鬼神級單核。</div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-state" id="t-empty-state">
+        <h3>找不到相符的超越魔物</h3>
+        <p>請嘗試清空關鍵字或重設階級／定位／種族篩選。</p>
+        <button class="btn" onclick="resetTransFilters()" style="margin-top:10px">重設篩選</button>
+      </div>
+
+      <!-- ===== ADVANCED ENDGAME META SECTION ===== -->
+      <h2 class="adv-section-title">🏆 進階玩家組隊必備百科（v0.8.0～v0.8.1 最新機制）</h2>
+
+      <div class="meta-grid">
+        <div class="info-box">
+          <h4>🧬 超越系統養成＆拆件規則（v0.7.8～v0.8.1）</h4>
+          <ul>
+            <li><strong>大幅降門檻：</strong>超越所需變種點數已由 3 點降至 <strong>1 點</strong>，改為額外消耗原魔物精髓 <code>6,000</code>（記憶／覺醒／訓練滿後仍可累積至 9,999）。</li>
+            <li><strong>不浪費養成：</strong>v0.8.0 起超越過程中普通魔物會自動轉變種並保留較高階氣質；記憶方舟已開放至 <strong>2 等級魔物超越</strong>（共 18 隻 10 等級超越形態）。</li>
+            <li><strong>拆解刷專屬部件：</strong>想拿超越怪的 3 個專屬無形部件給其他主力裝，可在準備好變種後拆解超越體（滿記憶階段有機會一次全掉）。</li>
+            <li><strong>v0.8.0 屬性傳播大改：</strong>移除「取較低者減半」舊規，改為<strong>魔物自身修正值 ＋ 魔王修正值直接相加</strong>！高屬性魔王（如奧斯特亞體質、拉塔托斯克橡果）收益暴增。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>⚔️ 四大主流高難度／無限關卡配隊模板</h4>
+          <ul>
+            <li><strong>1. 蕾亞物理雷電農場：</strong>蕾亞（雷霆鋼鐵＋避雷劍）＋ 獨尊艾梅麗亞 ＋ 3 死神 ＋ 拉塔托斯克／下級風元素／史萊姆（吃滿先鋒／鐵甲詛咒無感刷圖）。</li>
+            <li><strong>2. 火焰君主免內鬼隊：</strong>昆特莎（三元支配）＋ 火焰君主 ＋ <strong>下級火元素·超越（必備全隊火免＋火骰+3）</strong>＋ 史萊姆／寧芙保命。</li>
+            <li><strong>3. 心靈打斷控制隊：</strong>德斯波尼亞（黑太陽／現實崩壞）＋ 超越體（超越連結）＋ 悲嘆元素 ＋ <strong>夢境元素·超越（降感知-6＋打斷催眠）</strong>。</li>
+            <li><strong>4. 死靈雙拐爆發隊：</strong>德斯波尼亞／奧斯特亞 ＋ 死神＆巫妖女王／菲西斯 ＋ <strong>骸骨戰馬·超越（全場先攻+死靈15%）</strong>＋ <strong>吸血鬼衍體·超越（同房魅力巨額增傷）</strong>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="g-card" style="margin-top:20px">
+        <div class="g-card-head">
+          <div>
+            <h3>👑 10 種神話等級氣質速查表 <span class="ver-build">v0.8.0 新增・記憶等級 29 解鎖</span></h3>
+            <p class="g-card-desc">魔物達記憶等級 29 解鎖神話氣質（支配力 <code>4.8</code>、傳承成本 2 倍，可用［交織血統］自傳說昇階重骰）。<strong>核心價值：</strong>9 種屬性氣質直接<strong>無視目標抗性與免疫</strong>；<strong>無形王冠</strong>直接乘算減少 30% 支配力，是後期多塞超越光環怪的必刷神器！</p>
+          </div>
+        </div>
+        <div class="table-wrap g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>繁中名稱</th><th>韓文原名</th><th>屬性分類</th><th>神話氣質效果</th><th>推薦適用流派／魔物</th></tr></thead>
+            <tbody><tr><td><strong>破碎化身</strong></td><td><code>파쇄의 화신</code></td><td><span class="tag">物理</span></td><td>物理傷害 +15%，無視目標物理抗性與免疫</td><td>蕾亞物理流、奧斯特亞、札莉亞、老虎、鷹身女妖</td></tr><tr><td><strong>業火之主</strong></td><td><code>업화의 주인</code></td><td><span class="tag">火焰</span></td><td>火焰傷害 +20%，無視目標火焰抗性與免疫</td><td>火焰君主隊、昆特莎火核、下級火元素</td></tr><tr><td><strong>絕對零度</strong></td><td><code>절대영도</code></td><td><span class="tag">冰冷</span></td><td>冰冷傷害 +20%，無視目標冰冷抗性與免疫</td><td>昆特莎冰核、下級水元素、溫迪戈／冰隊</td></tr><tr><td><strong>天罰雷帝</strong></td><td><code>천벌의 뇌제</code></td><td><span class="tag">雷電</span></td><td>雷電傷害 +20%，無視目標雷電抗性與免疫</td><td>蕾亞雷電農場、艾梅麗亞（獨尊）、昆特莎雷核</td></tr><tr><td><strong>太古掠食者</strong></td><td><code>태고의 포식자</code></td><td><span class="tag">自然</span></td><td>自然傷害 +20%，無視目標自然抗性與免疫</td><td>食屍鬼屍爆隊、史萊姆、九頭蛇、毒／自然流</td></tr><tr><td><strong>太陽審判者</strong></td><td><code>태양의 심판자</code></td><td><span class="tag">光輝</span></td><td>光輝傷害 +20%，無視目標光輝抗性與免疫</td><td>奧拉光輝隊、光輝輸出核心</td></tr><tr><td><strong>終末死神</strong></td><td><code>종말의 사신</code></td><td><span class="tag">死靈</span></td><td>死靈傷害 +20%，無視目標死靈抗性與免疫</td><td>德斯波尼亞、死神、巫妖女王、菲西斯、吸血鬼衍體</td></tr><tr><td><strong>次元切斷者</strong></td><td><code>차원 절단자</code></td><td><span class="tag">力場</span></td><td>力場傷害 +20%，無視目標力場抗性與免疫</td><td>力場法術核心、骷髏法師怨念流</td></tr><tr><td><strong>狂氣君主</strong></td><td><code>광기의 군주</code></td><td><span class="tag">精神</span></td><td>精神傷害 +20%，無視目標精神抗性與免疫</td><td>超越體、悲嘆元素、夢境元素、心靈隊</td></tr><tr><td><strong>無形王冠</strong></td><td><code>무형의 왕관</code></td><td><span class="tag">泛用神話</span></td><td>支配力消耗 <strong>-30%（乘算）</strong>，且 6 大主要能力值永久 <strong>+4</strong></td><td>所有高階主力＆10 級超越魔物（省支配塞更多光環神技！）</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="g-card" style="margin-top:20px">
+        <div class="g-card-head">
+          <div>
+            <h3>🏛️ 神話英雄們：5 大神話效果配隊定位 <span class="ver-build">v0.8.0 全階段上修版</span></h3>
+            <p class="g-card-desc">［神話英雄們］戰役核心構築選擇（階段：起源 → 英雄 → 傳說 → 神話），v0.8.0 修復了巨人之王、命運調律者、戰鬥機械的判定並全面上修第 1～4 階段數值。</p>
+          </div>
+        </div>
+        <div class="table-wrap g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th>神話名稱</th><th>韓文原名</th><th>定位</th><th>核心機制（v0.8.0）</th><th>推薦綁定魔物與流派</th></tr></thead>
+            <tbody><tr><td><strong>群體（Swarm）</strong></td><td><code>군집</code></td><td><span class="tag">同種魔物海</span></td><td>依場上同種魔物數量提供生命／主屬性／全屬性／全檢定加成，神話本體享 <strong>2 倍</strong>（10 等級單隻加成最高）。</td><td>適合 3 死神、多隻同種高階怪或低費人海流。</td></tr><tr><td><strong>獨尊（Solitary）</strong></td><td><code>독존</code></td><td><span class="tag">單房單核王</span></td><td>允許單獨配置於戰鬥房：巨型化、大幅加血、主行動＆普攻次數＋傷害骰＋全屬性＆反應次數全面拉滿。</td><td><strong>獨尊艾梅麗亞</strong>、單核老虎、單核超越體的絕對首選！</td></tr><tr><td><strong>巨人之王（Giant King）</strong></td><td><code>거인의 왕</code></td><td><span class="tag">巨型坦核</span></td><td>預設獲得［巨型化］並大幅強化巨型化相關 HP、坦度與攻擊加成（v0.8.0 修復同隊維持並上修）。</td><td>前排巨型主坦、菲西斯、奧斯特亞體系核心。</td></tr><tr><td><strong>命運調律者（Fate Weaver）</strong></td><td><code>운명의 조율자</code></td><td><span class="tag">必暴／骰運核</span></td><td>強化全檢定骰面、暴擊／大失敗控制，並附帶上限 4 次的致命存活與 20% HP 回復。</td><td>芬里爾重擊暴擊隊、需要高檢定穩定度的核心輸出。</td></tr><tr><td><strong>戰鬥機械（War Machine）</strong></td><td><code>전투 기계</code></td><td><span class="tag">極致多動核</span></td><td>大幅增加主行動、基本攻擊與反應次數；v0.8.0 第 4 階段新增每執行一定次數行動即自動回復行動機會！</td><td>普攻連動流（配吸血鬼衍體／死亡士兵／蕾亞雷霆鋼鐵）。</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
   <div class="fab-group">
     <button class="fab" id="mobile-nav-btn" onclick="toggleDrawer()" title="開啟版本目錄">☰</button>
     <button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂部">↑</button>
@@ -2753,7 +3719,7 @@
 
   <footer>
     <span>《地牢深處 Dungeon Within》繁體中文更新日誌 &amp; 戰術手冊中日對照百科 · 參考資料：GameCoaster Notion &amp; WIKIWIKI</span>
-    <span><a href="https://wikiwiki.jp/dunwith/" target="_blank" rel="noopener noreferrer">日本 Dungeon Within Wiki* ↗</a></span>
+    <span><a href="https://wikiwiki.jp/dunwith/" target="_blank" rel="noopener noreferrer">日本 Wiki* ↗</a> · <a href="https://dungeon-within-guide.gamemap09.chatgpt.site/" target="_blank" rel="noopener noreferrer">韓文 v0.8.1 圖鑑資料庫 ↗</a></span>
   </footer>
 
   <script>
@@ -2787,19 +3753,23 @@
 
       if (location.hash === '#glossary' || location.hash.startsWith('#g-')) {
         switchMode('glossary', false);
+      } else if (location.hash === '#lords' || location.hash.startsWith('#lord-')) {
+        switchMode('lords', false);
+      } else if (location.hash === '#transcended') {
+        switchMode('transcended', false);
       }
     })();
 
     function switchMode(mode, updateHash = true) {
       currentMode = mode;
-      document.getElementById('tab-notes').classList.toggle('active', mode === 'notes');
-      document.getElementById('tab-glossary').classList.toggle('active', mode === 'glossary');
-      document.getElementById('panel-notes').classList.toggle('active', mode === 'notes');
-      document.getElementById('panel-glossary').classList.toggle('active', mode === 'glossary');
+      ['notes', 'glossary', 'lords', 'transcended'].forEach(m => {
+        document.getElementById('tab-' + m)?.classList.toggle('active', mode === m);
+        document.getElementById('panel-' + m)?.classList.toggle('active', mode === m);
+      });
       const mBtn = document.getElementById('mobile-nav-btn');
       if (mBtn) mBtn.style.visibility = mode === 'notes' ? 'visible' : 'hidden';
       if (updateHash) {
-        history.replaceState(null, '', mode === 'glossary' ? '#glossary' : '#notes');
+        history.replaceState(null, '', '#' + mode);
       }
       window.scrollTo({ top: 0, behavior: 'instant' });
       onScroll();
@@ -3021,7 +3991,8 @@
     document.addEventListener('keydown', e => {
       if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
         e.preventDefault();
-        document.getElementById(currentMode === 'glossary' ? 'g-search-input' : 'search-input').focus();
+        const map = { notes: 'search-input', glossary: 'g-search-input', lords: 'l-search-input', transcended: 't-search-input' };
+        document.getElementById(map[currentMode] || 'search-input')?.focus();
       } else if (e.key === 'Escape') {
         closeDrawer();
       }
@@ -3061,6 +4032,116 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    /* ===== Lords Panel Logic ===== */
+    let currentLordFilter = 'all';
+    function setLordFilter(lid) {
+      currentLordFilter = lid;
+      document.querySelectorAll('#l-cat-bar .cat-pill').forEach(p => p.classList.toggle('active', p.dataset.lordFilter === lid));
+      applyLordFilters();
+    }
+    function clearLordSearch() {
+      const inp = document.getElementById('l-search-input');
+      inp.value = '';
+      applyLordFilters();
+      inp.focus();
+    }
+    function resetLordFilters() {
+      document.getElementById('l-search-input').value = '';
+      setLordFilter('all');
+    }
+    function setAllLordsCollapsed(collapsed) {
+      document.querySelectorAll('.lord-card').forEach(c => c.classList.toggle('collapsed', collapsed));
+    }
+    function focusLord(lid, e) {
+      if (e) e.preventDefault();
+      setLordFilter('all');
+      const el = document.getElementById('lord-' + lid);
+      if (el) {
+        el.classList.remove('collapsed');
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    function applyLordFilters() {
+      const q = (document.getElementById('l-search-input')?.value || '').trim().toLowerCase();
+      document.getElementById('l-search-clear')?.classList.toggle('visible', q.length > 0);
+      let visible = 0;
+      document.querySelectorAll('.lord-card').forEach(card => {
+        const matchLord = currentLordFilter === 'all' || card.dataset.lord === currentLordFilter;
+        const matchQ = !q || card.textContent.toLowerCase().includes(q);
+        const show = matchLord && matchQ;
+        card.classList.toggle('hidden-by-filter', !show);
+        if (show) { visible++; if (q) card.classList.remove('collapsed'); }
+      });
+      document.getElementById('l-empty-state')?.classList.toggle('visible', visible === 0);
+      const cnt = document.getElementById('l-search-count');
+      if (cnt) cnt.textContent = (q || currentLordFilter !== 'all') ? `顯示 ${visible} 位魔王` : '';
+    }
+    let lTimer = null;
+    document.getElementById('l-search-input')?.addEventListener('input', () => {
+      clearTimeout(lTimer);
+      lTimer = setTimeout(applyLordFilters, 100);
+    });
+
+    /* ===== Transcended Panel Logic ===== */
+    let currentTransTier = 'all';
+    let currentTransRole = 'all';
+    let currentTransRace = 'all';
+    function setTransTier(tier) {
+      currentTransTier = tier;
+      document.querySelectorAll('[data-t-tier]').forEach(b => b.classList.toggle('active', b.dataset.tTier === tier));
+      applyTransFilters();
+    }
+    function setTransRole(role) {
+      currentTransRole = role;
+      document.querySelectorAll('[data-t-role]').forEach(b => b.classList.toggle('active', b.dataset.tRole === role));
+      applyTransFilters();
+    }
+    function toggleTransRace(race) {
+      currentTransRace = (currentTransRace === race) ? 'all' : race;
+      document.querySelectorAll('[data-t-race]').forEach(b => b.classList.toggle('active', b.dataset.tRace === currentTransRace));
+      applyTransFilters();
+    }
+    function clearTransSearch() {
+      const inp = document.getElementById('t-search-input');
+      inp.value = '';
+      applyTransFilters();
+      inp.focus();
+    }
+    function resetTransFilters() {
+      document.getElementById('t-search-input').value = '';
+      currentTransTier = 'all';
+      currentTransRole = 'all';
+      currentTransRace = 'all';
+      document.querySelectorAll('[data-t-tier]').forEach(b => b.classList.toggle('active', b.dataset.tTier === 'all'));
+      document.querySelectorAll('[data-t-role]').forEach(b => b.classList.toggle('active', b.dataset.tRole === 'all'));
+      document.querySelectorAll('[data-t-race]').forEach(b => b.classList.remove('active'));
+      applyTransFilters();
+    }
+    function applyTransFilters() {
+      const q = (document.getElementById('t-search-input')?.value || '').trim().toLowerCase();
+      document.getElementById('t-search-clear')?.classList.toggle('visible', q.length > 0);
+      let visible = 0;
+      document.querySelectorAll('.trans-card').forEach(card => {
+        const tierOk = currentTransTier === 'all' || card.dataset.tier === currentTransTier;
+        const raceOk = currentTransRace === 'all' || card.dataset.race === currentTransRace;
+        const roleOk = currentTransRole === 'all' || (card.dataset.roles || '').split(/\s+/).includes(currentTransRole);
+        const qOk = !q || card.textContent.toLowerCase().includes(q);
+        const show = tierOk && raceOk && roleOk && qOk;
+        card.classList.toggle('hidden-by-filter', !show);
+        if (show) visible++;
+      });
+      document.getElementById('t-empty-state')?.classList.toggle('visible', visible === 0);
+      const cnt = document.getElementById('t-search-count');
+      if (cnt) cnt.textContent = (q || currentTransTier !== 'all' || currentTransRole !== 'all' || currentTransRace !== 'all')
+        ? `顯示 ${visible} / 18 隻超越魔物` : '';
+    }
+    let tTimer = null;
+    document.getElementById('t-search-input')?.addEventListener('input', () => {
+      clearTimeout(tTimer);
+      tTimer = setTimeout(applyTransFilters, 100);
+    });
+
   </script>
 </body>
 </html>
